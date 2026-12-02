@@ -6,3 +6,4 @@ __pycache__/
 .hyperframes/
 node_modules/
 Проект/nol/assets/audio/*.wav
+Проект/nol/renders/
