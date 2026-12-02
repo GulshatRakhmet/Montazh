@@ -1,7 +1,7 @@
 """Фондық музыка мен SFX синтезі (детерминді). Іске қосу: python3 scripts/make_audio.py
 Нәтиже: assets/audio/music.wav, assets/audio/sfx.wav (48 kHz, stereo)."""
 import numpy as np, wave, os
-SR = 48000; DUR = 39.6; N = int(SR * DUR)
+SR = 48000; DUR = 40.45; N = int(SR * DUR)
 rng = np.random.default_rng(42)
 t_all = np.arange(N) / SR
 
@@ -32,8 +32,11 @@ def env(n, a, r):
     if R: e[-R:] *= np.linspace(1, 0, R) ** 2
     return e
 
+WARP = [[0, 0], [6.15, 5.45], [7.0, 6.3], [14.0, 13.15], [15.0, 14.15], [20.1, 21.0], [21.55, 22.3], [22.3, 23.05], [24.8, 25.5], [26.95, 28.0], [27.6, 28.65], [28.8, 29.45], [29.6, 30.15], [30.6, 31.3], [33.15, 34.0], [34.0, 34.85], [39.6, 40.45]]
+def warp(o):  # анимацияның "ескі" уақыты -> дауыс уақыты (index.html-дегі WARP)
+    return float(np.interp(o, [w[0] for w in WARP], [w[1] for w in WARP]))
 def add(buf, t0, sig):
-    i = int(t0 * SR); j = min(len(buf), i + len(sig))
+    i = int(warp(t0) * SR); j = min(len(buf), i + len(sig))
     if j > i: buf[i:j] += sig[: j - i]
 
 def hz(m): return 440 * 2 ** ((m - 69) / 12)

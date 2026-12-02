@@ -201,7 +201,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="39.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.45" data-width="1080" data-height="1920">
       <!-- ===================== SCENE 1 ===================== -->
       <section class="scene" id="s1">
         <div class="full bg"></div>
@@ -331,11 +331,11 @@
       <div id="fontwarm"><span style="font-family: Mont; font-weight: 900">ӘҒҚҢӨҰҮІ</span><span style="font-family: Corm; font-style: italic">Бұрын</span><span style="font-family: Deva">०१२</span><span style="font-family: InterD; font-weight: 700">ә</span></div>
 
       <!-- ===================== AUDIO =====================
-           Дыбыс жолдары бөлек. Озвучка дайын болғанда assets/audio/voice.wav салып,
-           төмендегі voice жолын қосыңыз (комментарийден шығарыңыз). -->
-      <audio id="a-music" src="assets/audio/music.wav" data-start="0" data-duration="39.6" data-volume="0.55" data-fade-out="1.5"></audio>
-      <audio id="a-sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="39.6" data-volume="0.9"></audio>
-      <!-- VOICE -->
+           Дыбыс жолдары бөлек. Дауыс: assets/audio/voice.wav (scripts/clean_voice.py арқылы тазартылған).
+           Музыка мен SFX: scripts/make_audio.py. -->
+      <audio id="a-music" src="assets/audio/music.wav" data-start="0" data-duration="40.45" data-volume="0.3" data-fade-out="1.5"></audio>
+      <audio id="a-sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="40.45" data-volume="0.6"></audio>
+      <audio id="a-voice" src="assets/audio/voice.wav" data-start="0" data-duration="40.45" data-volume="1"></audio>
     </div>
 
     <script>
@@ -344,18 +344,13 @@
       // ---------------------------------------------------------------
       const DUR = 39.6;
       const SC = { s1: [0, 6.9], s2: [6.4, 15.0], s3: [14.5, 22.3], s4: [21.9, 27.6], s5: [27.1, 34.0], s6: [33.6, 39.6] };
-      // Озвучка сөйлемдері: [басы, соңы, мәтін]. Соңғы сөйлем экранда жазылғандықтан субтитрсіз.
-      const VO = [
-        [0.3, 3.4, "Бір ғана нөл бүкіл әлемді өзгерткенін білесің бе?"],
-        [3.6, 6.4, "Бүгінде біз нөлді кәдімгі сан деп қабылдаймыз."],
-        [6.7, 10.6, "Ал бір кездері адамдар үшін оның өзі үлкен математикалық жаңалық болған!"],
-        [10.9, 14.5, "Ежелгі адамдар нөлді алдымен бос орынды белгілеу үшін қолданған."],
-        [14.8, 19.2, "Бірақ оны толыққанды сан ретінде дамытуға ежелгі Үндістан үлкен үлес қосты."],
-        [19.4, 24.6, "VII ғасырда үнді математигі Брахмагупта нөлмен амалдар орындау ережелерін жазып қалдырды."],
-        [24.8, 27.0, "Содан бері математика жаңа деңгейге көтерілді."],
-        [27.3, 32.2, "Ал қазір нөлсіз компьютерді, смартфонды, тіпті интернетті елестету мүмкін емес!"],
-        [32.5, 33.4, "Қызық, иә?"],
-      ];
+      // Озвучка (тазартылған дауыс assets/audio/voice.wav) — сөйлемдер және әр сөздің басталу уақыты (Whisper).
+      // Соңғы сөйлем экранда жазылғандықтан субтитрсіз.
+      const VO = [[0.24, 2.92, "Бір ғана нөл бүкіл әлемді өзгерткенін білесің бе?", [0.24, 0.47, 0.75, 0.98, 1.3, 1.67, 2.27, 2.69]], [3.32, 5.8, "Бүгінде біз нөлді кәдімгі сан деп қабылдаймыз.", [3.32, 3.73, 3.96, 4.28, 4.7, 4.93, 5.16]], [6.04, 9.76, "Ал бір кездері адамдар үшін оның өзі үлкен математикалық жаңалық болған!", [6.04, 6.2, 6.36, 6.72, 7.22, 7.44, 7.64, 8.06, 8.34, 8.9, 9.42]], [10.3, 13.72, "Ежелгі адамдар нөлді алдымен бос орынды белгілеу үшін қолданған.", [10.3, 10.67, 11.09, 11.41, 11.83, 12.06, 12.43, 12.89, 13.17]], [13.72, 18.6, "Бірақ оны толыққанды сан ретінде дамытуға ежелгі Үндістан үлкен үлес қосты.", [13.72, 14.11, 14.39, 15.07, 15.35, 15.85, 16.41, 16.86, 17.42, 17.81, 18.15]], [19.18, 25.14, "VII ғасырда үнді математигі Брахмагупта нөлмен амалдар орындау ережелерін жазып қалдырды.", [19.18, 19.52, 20.04, 20.3, 21.14, 22.22, 22.82, 23.48, 23.84, 24.44, 24.74]], [25.5, 28.02, "Содан бері математика жаңа деңгейге көтерілді.", [25.5, 25.83, 26.12, 26.69, 26.97, 27.45]], [28.54, 33.02, "Ал қазір нөлсіз компьютерді, смартфонды, тіпті интернетті елестету мүмкін емес!", [28.54, 28.74, 29.09, 29.49, 30.18, 30.83, 31.18, 31.78, 32.27, 32.67]], [33.02, 34.14, "Қызық, иә?", [33.02, 33.96]]];
+      // Анимация "ескі" уақытта құрылған; WARP оны дауыс уақытына сәйкестендіреді: [ескі, жаңа]
+      const WARP = [[0, 0], [6.15, 5.45], [7.0, 6.3], [14.0, 13.15], [15.0, 14.15], [20.1, 21.0], [21.55, 22.3], [22.3, 23.05], [24.8, 25.5], [26.95, 28.0], [27.6, 28.65], [28.8, 29.45], [29.6, 30.15], [30.6, 31.3], [33.15, 34.0], [34.0, 34.85], [39.6, 40.45]];
+      const NEWDUR = 40.45;
+      function toOld(n) { for (let i = 1; i < WARP.length; i++) { const [o0, n0] = WARP[i - 1], [o1, n1] = WARP[i]; if (n <= n1 || i === WARP.length - 1) return o0 + ((Math.min(n, n1) - n0) * (o1 - o0)) / (n1 - n0); } return n; }
       const KEY = /^(нөл|нөлді|нөлсіз|нөлмен|VII|Брахмагупта|Үндістан|0|1)/i;
 
       // deterministic PRNG
@@ -643,14 +638,11 @@
       flash(33.55, "rgba(255,236,190,1)", 1.0, 0.7);
 
       // ================= SUBTITLES =================
+      const ml = gsap.timeline({ paused: true });
       (function buildSubs() {
         const box = $("#subs");
-        VO.forEach(([a, b, text], si) => {
+        VO.forEach(([a, b, text, wt]) => {
           const words = text.split(" ");
-          const weights = words.map((w) => w.length + 2);
-          const tot = weights.reduce((x, y) => x + y, 0);
-          let acc = 0; const wt = words.map((w, i) => { const s = a + ((b - a) * acc) / tot; acc += weights[i]; return s; });
-          // chunk greedily (max ~24 chars, max 3 words)
           const chunks = []; let cur = [];
           words.forEach((w, i) => { const len = cur.reduce((x, j) => x + words[j].length + 1, 0) + w.length; if (cur.length && (len > 24 || cur.length >= 3)) { chunks.push(cur); cur = []; } cur.push(i); });
           if (cur.length) chunks.push(cur);
@@ -658,11 +650,11 @@
             const el = document.createElement("div"); el.className = "chunk";
             el.innerHTML = idx.map((j) => `<span class="w${KEY.test(words[j]) ? " k" : ""}">${words[j]}</span>`).join("");
             box.appendChild(el);
-            const t0 = wt[idx[0]] - 0.05;
-            const t1 = ci < chunks.length - 1 ? wt[chunks[ci + 1][0]] - 0.05 : b + 0.25;
-            tl.fromTo(el, { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, t0);
-            tl.to(el, { opacity: 0, duration: 0.1 }, t1 - 0.1);
-            el.querySelectorAll(".w").forEach((w, k) => tl.fromTo(w, { opacity: 0.3, y: 6 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out", immediateRender: false }, Math.max(t0, wt[idx[k]] - 0.05)));
+            const t0 = wt[idx[0]] - 0.06;
+            const t1 = ci < chunks.length - 1 ? wt[chunks[ci + 1][0]] - 0.06 : b + 0.3;
+            ml.fromTo(el, { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t0);
+            ml.to(el, { opacity: 0, duration: 0.1 }, t1 - 0.1);
+            el.querySelectorAll(".w").forEach((w, k) => ml.fromTo(w, { opacity: 0.3, y: 6 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, Math.max(t0, wt[idx[k]] - 0.06)));
           });
         });
       })();
@@ -811,11 +803,13 @@
         }
       }
 
+      tl.set({}, {}, DUR);
       const proxy = { t: 0 };
-      tl.to(proxy, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+      ml.to(proxy, { t: NEWDUR, duration: NEWDUR, ease: "none", onUpdate: () => { const o = toOld(proxy.t); tl.seek(o, false); draw(o); } }, 0);
 
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
+      window.__timelines["main"] = ml;
+      ml.seek(0);
       tl.seek(0);
       draw(0);
     </script>
