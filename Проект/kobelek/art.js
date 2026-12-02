@@ -198,56 +198,83 @@
       <path d="M${x1},${y1 - w * 0.25} Q${(x1 + x2) / 2},${(y1 + y2) / 2 - 60 - w * 0.25} ${x2},${y2 - w * 0.25}" stroke="#b07c4e" stroke-opacity=".6" stroke-width="${w * 0.2}" stroke-linecap="round" fill="none"/>
     </g>`;
 
-  /* ---------- мұғалім ---------- */
+  /* ---------- мұғалім (пайдаланушының суреті бойынша) ---------- */
   A.teacher = (id) => `<g id="${id}">
-      <ellipse cx="0" cy="760" rx="260" ry="40" fill="#000" opacity=".22"/>
-      <!-- шаш (артқы) -->
-      <path d="M-150,-40 C-170,-200 -60,-270 10,-262 C110,-255 170,-180 155,-40 C150,40 120,90 100,120 L-110,120 C-140,80 -152,20 -150,-40 Z" fill="url(#gHair)"/>
-      <!-- дене -->
-      <path d="M-230,760 C-240,520 -220,300 -150,240 C-100,200 -40,190 0,190 C40,190 100,200 150,240 C220,300 240,520 230,760 Z" fill="url(#gBlouse)"/>
-      <path d="M-60,200 L0,290 L60,200" fill="#f6f1e7"/>
-      <path d="M-60,200 L0,290 L60,200" fill="none" stroke="#195a57" stroke-width="5"/>
-      <circle cx="0" cy="330" r="9" fill="#f6d36b"/><circle cx="0" cy="400" r="9" fill="#f6d36b"/><circle cx="0" cy="470" r="9" fill="#f6d36b"/>
-      <!-- мойын -->
-      <path d="M-42,150 L-40,215 Q0,240 40,215 L42,150 Z" fill="#e3a07b"/>
-      <!-- сол қол (төмен) -->
-      <path d="M-190,280 C-235,380 -230,500 -200,600" stroke="url(#gBlouse)" stroke-width="78" stroke-linecap="round" fill="none"/>
-      <circle cx="-198" cy="625" r="36" fill="url(#gSkin)"/>
-      <!-- оң қол (көрсеткіш) -->
-      <g class="t-arm" transform="translate(170,280)">
-        <path d="M0,0 C-60,40 -150,40 -230,-10" stroke="url(#gBlouse)" stroke-width="78" stroke-linecap="round" fill="none"/>
-        <g class="t-hand" transform="translate(-245,-18)">
-          <line class="t-stick" x1="0" y1="0" x2="-330" y2="-250" stroke="#7b4a24" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="-330" cy="-250" r="10" fill="#ff5a3c"/>
-          <circle r="38" fill="url(#gSkin)"/>
+      <defs>
+        <linearGradient id="gHairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5634"/><stop offset="1" stop-color="#5a331d"/></linearGradient>
+        <linearGradient id="gShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f0"/></linearGradient>
+        <linearGradient id="gHat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#121317"/></linearGradient>
+      </defs>
+      <ellipse cx="0" cy="760" rx="260" ry="40" fill="#000" opacity=".2"/>
+      <!-- шаш (артқы, ұзын толқынды) -->
+      <g class="t-hairback">
+        <path d="M-130,-70 C-200,-10 -175,60 -205,120 C-235,180 -190,230 -220,290 C-250,350 -200,400 -225,450 C-180,490 -130,460 -110,410 C-95,350 -120,300 -100,240 C-85,170 -110,100 -90,40 Z" fill="url(#gHairB)"/>
+        <path d="M130,-70 C200,-10 175,60 205,120 C235,180 190,230 220,290 C250,350 200,400 225,450 C180,490 130,460 110,410 C95,350 120,300 100,240 C85,170 110,100 90,40 Z" fill="url(#gHairB)"/>
+      </g>
+      <!-- дене: ақ көйлек -->
+      <path d="M-235,760 C-245,520 -225,310 -160,250 C-110,205 -45,195 0,195 C45,195 110,205 160,250 C225,310 245,520 235,760 Z" fill="url(#gShirt)" stroke="#c8d0dc" stroke-width="3"/>
+      <!-- аспа бау -->
+      <path d="M-120,235 C-125,400 -120,600 -115,760" stroke="#8a4f26" stroke-width="22" fill="none"/>
+      <path d="M120,235 C125,400 120,600 115,760" stroke="#8a4f26" stroke-width="22" fill="none"/>
+      <!-- мойын + жаға + галстук -->
+      <path d="M-40,140 L-40,210 Q0,232 40,210 L40,140 Z" fill="#eab08e"/>
+      <path d="M-62,205 L-8,232 L-40,288 Z" fill="#fff" stroke="#c8d0dc" stroke-width="3"/>
+      <path d="M62,205 L8,232 L40,288 Z" fill="#fff" stroke="#c8d0dc" stroke-width="3"/>
+      <path d="M-14,228 L14,228 L18,262 L-18,262 Z" fill="#1f2a4d"/>
+      <path d="M-18,262 L18,262 L34,560 L0,600 L-34,560 Z" fill="#22305a"/>
+      <path d="M-4,270 L2,560" stroke="#3a4c80" stroke-width="5" opacity=".6"/>
+      <!-- шаш (алдыңғы бұрымдар иыққа түседі) -->
+      <path d="M-116,-60 C-165,20 -125,90 -160,160 C-190,225 -140,280 -170,350 C-185,400 -150,440 -160,470 C-120,450 -105,400 -115,350 C-125,290 -95,240 -110,180 C-122,120 -92,70 -96,20 Z" fill="url(#gHairB)"/>
+      <path d="M116,-60 C165,20 125,90 160,160 C190,225 140,280 170,350 C185,400 150,440 160,470 C120,450 105,400 115,350 C125,290 95,240 110,180 C122,120 92,70 96,20 Z" fill="url(#gHairB)"/>
+      <path d="M-140,60 C-150,120 -128,170 -140,230" stroke="#a8714a" stroke-width="6" fill="none" opacity=".6"/>
+      <path d="M140,60 C150,120 128,170 140,230" stroke="#a8714a" stroke-width="6" fill="none" opacity=".6"/>
+      <!-- кеудедегі қол -->
+      <g class="t-chest">
+        <path d="M200,300 C235,400 210,470 120,430" stroke="url(#gShirt)" stroke-width="80" stroke-linecap="round" fill="none"/>
+        <path d="M200,300 C235,400 210,470 120,430" stroke="#c8d0dc" stroke-width="3" fill="none" opacity=".0"/>
+        <path d="M110,395 C80,385 40,380 20,395 C10,405 20,415 40,412 C30,425 35,438 55,432 C50,447 62,455 78,447 C95,452 120,445 130,430 Z" fill="url(#gSkin)" stroke="#d99a77" stroke-width="2"/>
+      </g>
+      <!-- көрсеткіш ұстаған қол -->
+      <g class="t-arm" transform="translate(-170,285)">
+        <path d="M0,0 C-30,90 -60,150 -110,170" stroke="url(#gShirt)" stroke-width="80" stroke-linecap="round" fill="none"/>
+        <g class="t-hand" transform="translate(-125,170)">
+          <line class="t-stick" x1="0" y1="0" x2="-260" y2="-330" stroke="#7b4a24" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="-260" cy="-330" r="10" fill="#ff5a3c"/>
+          <circle r="36" fill="url(#gSkin)"/>
         </g>
       </g>
       <!-- бас -->
       <g class="t-head">
-        <ellipse cx="0" cy="0" rx="120" ry="142" fill="url(#gSkin)"/>
-        <ellipse cx="-122" cy="10" rx="20" ry="30" fill="#e7a682"/><ellipse cx="122" cy="10" rx="20" ry="30" fill="#e7a682"/>
-        <circle cx="-122" cy="40" r="8" fill="#f6d36b"/><circle cx="122" cy="40" r="8" fill="#f6d36b"/>
-        <!-- шаш (алдыңғы) -->
-        <path d="M-125,-20 C-130,-130 -50,-160 10,-150 C80,-145 130,-100 125,-20 C100,-80 40,-110 -20,-100 C-70,-95 -110,-60 -125,-20 Z" fill="url(#gHair)"/>
-        <circle cx="60" cy="-170" r="62" fill="url(#gHair)"/>
+        <ellipse cx="0" cy="10" rx="106" ry="128" fill="url(#gSkin)"/>
+        <!-- маңдай шашы -->
+        <path d="M-112,-40 C-100,-95 -40,-105 0,-95 C50,-105 105,-90 112,-40 C90,-70 50,-75 20,-62 C-10,-80 -70,-78 -112,-40 Z" fill="url(#gHairB)"/>
+        <!-- панама -->
+        <g class="t-hat">
+          <path d="M-96,-88 C-100,-165 -60,-196 0,-196 C60,-196 100,-165 96,-88 Z" fill="url(#gHat)"/>
+          <path d="M-97,-112 Q0,-126 97,-112" stroke="#3c3f47" stroke-width="5" fill="none"/>
+          <path d="M-96,-100 C-135,-94 -170,-62 -186,-22 C-140,-44 -80,-60 0,-60 C80,-60 140,-44 186,-22 C170,-62 135,-94 96,-100 C40,-108 -40,-108 -96,-100 Z" fill="url(#gHat)"/>
+          <path d="M-180,-28 C-140,-48 -80,-63 0,-63 C80,-63 140,-48 180,-28" stroke="#3c3f47" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+          <path d="M-60,-190 C-30,-200 20,-200 50,-188" stroke="#fff" stroke-opacity=".15" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <g transform="translate(38,-150) scale(.09)"><path d="M0,0 C-60,-90 -180,-90 -170,-10 C-160,60 -60,40 0,0 C60,40 160,60 170,-10 C180,-90 60,-90 0,0 Z" fill="#d9283a"/></g>
+        </g>
         <!-- қастар -->
-        <path class="brow" d="M-78,-42 Q-50,-58 -22,-44" stroke="#2a160e" stroke-width="9" stroke-linecap="round" fill="none"/>
-        <path class="brow" d="M22,-44 Q50,-58 78,-42" stroke="#2a160e" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path class="brow" d="M-74,-28 Q-50,-42 -24,-32" stroke="#5a331d" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path class="brow" d="M24,-32 Q50,-42 74,-28" stroke="#5a331d" stroke-width="8" stroke-linecap="round" fill="none"/>
         <!-- көздер -->
         <g class="t-eyes">
-          <ellipse cx="-50" cy="-6" rx="22" ry="26" fill="#fff"/><ellipse cx="50" cy="-6" rx="22" ry="26" fill="#fff"/>
-          <circle cx="-46" cy="-2" r="15" fill="#4a2a17"/><circle cx="54" cy="-2" r="15" fill="#4a2a17"/>
-          <circle cx="-46" cy="-2" r="7" fill="#120804"/><circle cx="54" cy="-2" r="7" fill="#120804"/>
-          <circle cx="-41" cy="-8" r="5" fill="#fff"/><circle cx="59" cy="-8" r="5" fill="#fff"/>
-          <rect class="t-lid" x="-76" y="-34" width="152" height="0" fill="url(#gSkin)"/>
+          <ellipse cx="-48" cy="10" rx="22" ry="24" fill="#fff"/><ellipse cx="48" cy="10" rx="22" ry="24" fill="#fff"/>
+          <circle cx="-46" cy="13" r="17" fill="#6b3f22"/><circle cx="50" cy="13" r="17" fill="#6b3f22"/>
+          <circle cx="-46" cy="13" r="8" fill="#1c0e06"/><circle cx="50" cy="13" r="8" fill="#1c0e06"/>
+          <circle cx="-40" cy="6" r="6" fill="#fff"/><circle cx="56" cy="6" r="6" fill="#fff"/>
+          <rect class="t-lid" x="-76" y="-16" width="152" height="0" fill="url(#gSkin)"/>
         </g>
-        <path d="M-74,-28 Q-50,-40 -26,-28" stroke="#2a160e" stroke-width="5" fill="none"/>
-        <path d="M26,-28 Q50,-40 74,-28" stroke="#2a160e" stroke-width="5" fill="none"/>
-        <path d="M0,10 Q-10,40 2,50" stroke="#c97f5c" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <ellipse cx="-72" cy="45" rx="22" ry="12" fill="#ff8f86" opacity=".55"/><ellipse cx="72" cy="45" rx="22" ry="12" fill="#ff8f86" opacity=".55"/>
+        <path d="M-74,0 Q-50,-18 -24,-4 L-20,-10" stroke="#2a160e" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M24,-4 Q50,-18 74,0 L80,-6" stroke="#2a160e" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M2,30 Q-6,52 6,58" stroke="#d08c68" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="-68" cy="58" rx="22" ry="12" fill="#ff8f86" opacity=".5"/><ellipse cx="68" cy="58" rx="22" ry="12" fill="#ff8f86" opacity=".5"/>
         <g class="t-mouth">
-          <path class="m-open" d="M-34,76 Q0,112 34,76 Q0,88 -34,76 Z" fill="#9c2f3a"/>
-          <path d="M-36,74 Q0,96 36,74" stroke="#a8453f" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path class="m-open" d="M-30,84 Q0,116 30,84 Q0,94 -30,84 Z" fill="#a9363f"/>
+          <path d="M-32,82 Q0,102 32,82" stroke="#b5544b" stroke-width="6" stroke-linecap="round" fill="none"/>
         </g>
       </g>
     </g>`;

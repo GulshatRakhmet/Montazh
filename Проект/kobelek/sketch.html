@@ -9,14 +9,17 @@
 body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M}
 .frame{position:relative;width:1080px;height:1920px;overflow:hidden}
 svg{position:absolute;inset:0}
-.label{position:absolute;left:0;right:0;top:250px;text-align:center}
-.label span{display:inline-block;padding:22px 46px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(18px);border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:66px;letter-spacing:2px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.sub{position:absolute;left:70px;right:70px;top:1330px;text-align:center}
-.sub span{display:inline;padding:10px 22px;line-height:1.55;border-radius:18px;background:rgba(10,30,15,.55);color:#fff;font-weight:800;font-size:54px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.label{position:absolute;left:60px;right:120px;top:290px;text-align:center}
+.label span{position:relative;display:inline-block;padding:24px 56px;color:#fff;font-weight:900;font-size:60px;letter-spacing:1px;text-shadow:0 3px 16px rgba(0,0,0,.35)}
+.label span:before{content:"";position:absolute;inset:0;border-radius:999px;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.26) 22%,rgba(255,255,255,.30) 50%,rgba(255,255,255,.26) 78%,rgba(255,255,255,0) 100%);filter:blur(6px)}
+.band{position:absolute;left:0;right:0;bottom:400px;height:560px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.26) 45%,rgba(0,0,0,.26) 60%,rgba(0,0,0,0) 100%)}
+.sub{position:absolute;left:70px;right:130px;bottom:540px;text-align:center;color:#fff;font-weight:800;font-size:56px;line-height:1.3;text-shadow:0 2px 4px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.45)}
 .sub b{color:#ffd23f}
-.title{position:absolute;left:60px;right:60px;top:200px;text-align:center;color:#fff;font-weight:900;font-size:74px;line-height:1.12;text-shadow:0 6px 24px rgba(0,40,20,.5)}
+.title{position:absolute;left:60px;right:120px;top:270px;text-align:center;color:#fff;font-weight:900;font-size:72px;line-height:1.12;text-shadow:0 3px 6px rgba(0,40,20,.25),0 6px 28px rgba(0,40,20,.45)}
 .title i{font-style:normal;color:#ffd23f}
-.handle{position:absolute;left:0;right:0;top:1620px;text-align:center;color:#fff;font-weight:700;font-size:40px;opacity:.85}
+.handle{position:absolute;left:70px;right:130px;top:1430px;text-align:center;color:#fff;font-weight:700;font-size:38px;opacity:.9;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.safe{position:absolute;inset:0;pointer-events:none}
+.safe div{position:absolute;background:rgba(255,0,60,.28)}
 </style></head><body>
 <div class="frame" id="f"></div>
 <script src="art.js"></script>
@@ -24,7 +27,7 @@ svg{position:absolute;inset:0}
 const A = ART, P = +(new URLSearchParams(location.search).get('p') || 1);
 const f = document.getElementById('f');
 const sky = (a, b) => `<rect width="1080" height="1920" fill="url(#sky)"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
-const sub = (t) => `<div class="sub"><span>${t}</span></div>`;
+const sub = (t) => `<div class="band"></div><div class="sub">${t}</div>`;
 const lab = (t) => `<div class="label"><span>${t}</span></div>`;
 const handle = `<div class="handle">@zhusupovna.g</div>`;
 let svg = '', html = '';
@@ -32,7 +35,7 @@ if (P === 1) {
   svg = sky('#bfe9ff', '#fdf3d8') + `
   <rect x="0" y="1380" width="1080" height="540" fill="#e9d7b5"/>
   <rect x="0" y="1370" width="1080" height="18" fill="#c9a77a"/>
-  <g transform="translate(60,520)">
+  <g transform="translate(60,540) scale(.74)">
     <rect x="-14" y="-14" width="988" height="748" rx="38" fill="#2d3a4a"/>
     <rect width="960" height="720" rx="26" fill="#9fd8ff"/>
     <clipPath id="bc"><rect width="960" height="720" rx="26"/></clipPath>
@@ -46,7 +49,7 @@ if (P === 1) {
       <g transform="translate(300,250) rotate(-15)">${A.butterfly('bb', .35)}</g>
     </g>
   </g>
-  <g transform="translate(790,1130) scale(.78)">${A.teacher('t')}</g>`;
+  <g transform="translate(770,960) scale(.95)">${A.teacher('t')}</g>`;
   html = `<div class="title">Егер мен <i>биология</i><br>пәнінің мұғалімі болсам…</div>` + sub('көбелектің пайда болуын <b>былай</b> түсіндірер едім');
 } else if (P === 2) {
   svg = sky('#1f5a2a', '#0b2a14') + `<g filter="url(#b30)">${A.bokeh(22, 3, ['#c9ff8a', '#fff2a8', '#7fe08a'], 40, 120, .45)}</g>
@@ -69,29 +72,29 @@ if (P === 1) {
   <circle cx="540" cy="1000" r="420" fill="url(#gSun)" opacity=".55"/>
   ${A.branch('br', -60, 560, 1140, 520, 46)}
   <g transform="translate(540,720) scale(2.4)">${A.chrysalis('ch')}</g>
-  <g transform="translate(800,1260) scale(.5)">${A.caterpillar('cj', 7, 34)}</g>`;
+  <g transform="translate(830,1110) scale(.45)">${A.caterpillar('cj', 7, 34)}</g>`;
   html = lab('3. ҚУЫРШАҚ') + sub('Сырттай қарағанда, <b>ұйықтап</b> жатқан сияқты');
 } else if (P === 5) {
   svg = sky('#ffd27a', '#ff8fb1') + `<circle cx="760" cy="520" r="520" fill="url(#gSun)"/>
   <g filter="url(#b30)">${A.bokeh(22, 13, ['#fff6c8', '#ffffff', '#ffb3d1'], 40, 120, .5)}</g>
   ${A.branch('br', -60, 470, 700, 430, 40)}
   <g transform="translate(330,490) scale(1.6)"><path d="M0,-120 C40,-115 70,-60 66,10 C62,80 30,130 0,140 L-10,40 Z" fill="#cfe9d2" opacity=".55"/></g>
-  <g transform="translate(560,1010) rotate(-8)">${A.butterfly('bf', 1.45)}</g>
+  <g transform="translate(560,900) rotate(-8)">${A.butterfly("bf", 1.3)}</g>
   <g transform="translate(160,1620)">${A.flower('f1', '#ff5d8f', '#ffd1e0', 6, 90)}</g>
   <g transform="translate(900,1700)">${A.flower('f2', '#b86bff', '#ecd9ff', 6, 80)}</g>
   <g transform="translate(560,1800)">${A.flower('f3', '#ffffff', '#ffe6f0', 7, 70)}</g>`;
   html = lab('4. ЕРЕСЕК КӨБЕЛЕК') + sub('Ішінен әдемі <b>көбелек</b> шығады!');
 } else {
   svg = sky('#6fd3a0', '#1f6f68') + `<g filter="url(#b30)">${A.bokeh(18, 17, ['#ffffff', '#fff2a8'], 40, 110, .35)}</g>
-  ${[0, 1, 2, 3].map(i => { const x = 150 + (i % 2) * 520, y = 560 + Math.floor(i / 2) * 470; return `<g transform="translate(${x},${y})"><rect x="-20" y="-20" width="300" height="340" rx="40" fill="#fff" opacity=".22"/><rect x="-20" y="-20" width="300" height="340" rx="40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/></g>`; }).join('')}
-  <g transform="translate(280,700) scale(1.2)">${A.egg('e')}</g>
-  <g transform="translate(860,700) scale(.55)">${A.caterpillar('c', 7, 34)}</g>
-  <g transform="translate(290,1180) scale(1)">${A.chrysalis('ch')}</g>
-  <g transform="translate(800,1180) rotate(-8)">${A.butterfly('bf', .5)}</g>
-  <g stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"><path d="M470,700 L560,700 M540,680 L560,700 L540,720"/><path d="M800,880 L800,960 M780,940 L800,960 L820,940"/><path d="M600,1180 L500,1180 M520,1160 L500,1180 L520,1200"/></g>
-  <g transform="translate(540,1520) scale(1.1) rotate(-10)">${A.butterfly('bfz', .9)}</g>`;
-  html = `<div class="title" style="top:240px;font-size:58px">ЖҰМЫРТҚА → ДЕРНӘСІЛ →<br>ҚУЫРШАҚ → <i>ЕРЕСЕК КӨБЕЛЕК</i></div>`
-    + `<div class="sub" style="top:1690px"><span>Маған <b>жазыл!</b> @zhusupovna.g</span></div>`;
+  ${[0, 1, 2, 3].map(i => { const x = 150 + (i % 2) * 500, y = 500 + Math.floor(i / 2) * 400; return `<g transform="translate(${x},${y})"><rect x="-20" y="-20" width="300" height="340" rx="40" fill="#fff" opacity=".22"/><rect x="-20" y="-20" width="300" height="340" rx="40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/></g>`; }).join('')}
+  <g transform="translate(280,670) scale(1.2)">${A.egg('e')}</g>
+  <g transform="translate(840,670) scale(.55)">${A.caterpillar('c', 7, 34)}</g>
+  <g transform="translate(290,1080) scale(.85)">${A.chrysalis('ch')}</g>
+  <g transform="translate(780,1070) rotate(-8)">${A.butterfly('bf', .5)}</g>
+  <g stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"><path d="M465,670 L545,670 M525,650 L545,670 L525,690"/><path d="M780,845 L780,885 M760,865 L780,885 L800,865"/><path d="M575,1070 L495,1070 M515,1050 L495,1070 L515,1090"/></g>
+  `;
+  html = `<div class="title" style="top:280px;font-size:56px">ЖҰМЫРТҚА → ДЕРНӘСІЛ →<br>ҚУЫРШАҚ → <i>ЕРЕСЕК КӨБЕЛЕК</i></div>`
+    + `<div class="band"></div><div class="sub" style="bottom:470px">Маған <b>жазыл!</b><br>@zhusupovna.g</div>`;
 }
-f.innerHTML = `<svg viewBox="0 0 1080 1920" width="1080" height="1920">${A.defs()}${svg}</svg>${html}${P < 6 ? handle : ''}`;
+f.innerHTML = `<svg viewBox="0 0 1080 1920" width="1080" height="1920">${A.defs()}${svg}</svg>${html}${P < 6 ? handle : ''}` + (location.search.includes('safe') ? `<div class="safe"><div style="left:0;right:0;top:0;height:250px"></div><div style="left:0;right:0;bottom:0;height:400px"></div><div style="right:0;width:120px;top:250px;bottom:400px"></div></div>` : '');
 </script></body></html>
