@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-Medium.ttf);font-weight:500}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-Bold.ttf);font-weight:700}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-Black.ttf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden}
+svg{position:absolute;inset:0}
+.label{position:absolute;left:0;right:0;top:250px;text-align:center}
+.label span{display:inline-block;padding:22px 46px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(18px);border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:66px;letter-spacing:2px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.sub{position:absolute;left:70px;right:70px;top:1330px;text-align:center}
+.sub span{display:inline;padding:10px 22px;line-height:1.55;border-radius:18px;background:rgba(10,30,15,.55);color:#fff;font-weight:800;font-size:54px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub b{color:#ffd23f}
+.title{position:absolute;left:60px;right:60px;top:200px;text-align:center;color:#fff;font-weight:900;font-size:74px;line-height:1.12;text-shadow:0 6px 24px rgba(0,40,20,.5)}
+.title i{font-style:normal;color:#ffd23f}
+.handle{position:absolute;left:0;right:0;top:1620px;text-align:center;color:#fff;font-weight:700;font-size:40px;opacity:.85}
+</style></head><body>
+<div class="frame" id="f"></div>
+<script src="art.js"></script>
+<script>
+const A = ART, P = +(new URLSearchParams(location.search).get('p') || 1);
+const f = document.getElementById('f');
+const sky = (a, b) => `<rect width="1080" height="1920" fill="url(#sky)"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const sub = (t) => `<div class="sub"><span>${t}</span></div>`;
+const lab = (t) => `<div class="label"><span>${t}</span></div>`;
+const handle = `<div class="handle">@zhusupovna.g</div>`;
+let svg = '', html = '';
+if (P === 1) {
+  svg = sky('#bfe9ff', '#fdf3d8') + `
+  <rect x="0" y="1380" width="1080" height="540" fill="#e9d7b5"/>
+  <rect x="0" y="1370" width="1080" height="18" fill="#c9a77a"/>
+  <g transform="translate(60,520)">
+    <rect x="-14" y="-14" width="988" height="748" rx="38" fill="#2d3a4a"/>
+    <rect width="960" height="720" rx="26" fill="#9fd8ff"/>
+    <clipPath id="bc"><rect width="960" height="720" rx="26"/></clipPath>
+    <g clip-path="url(#bc)">
+      <circle cx="780" cy="130" r="80" fill="#fff3b0"/>
+      <path d="M0,430 Q240,330 480,420 T960,400 L960,720 L0,720Z" fill="#7cc96a"/>
+      <path d="M0,520 Q300,440 600,520 T960,500 L960,720 L0,720Z" fill="#4ea84a"/>
+      ${A.flower('bf1', '#ff6fae', '#ffd1e6', 6, 28).replace('<g ', '<g transform="translate(160,560)" ')}
+      ${A.flower('bf2', '#ffb02e', '#fff0b3', 6, 24).replace('<g ', '<g transform="translate(330,610)" ')}
+      ${A.flower('bf3', '#b86bff', '#ecd9ff', 6, 26).replace('<g ', '<g transform="translate(520,580)" ')}
+      <g transform="translate(300,250) rotate(-15)">${A.butterfly('bb', .35)}</g>
+    </g>
+  </g>
+  <g transform="translate(790,1130) scale(.78)">${A.teacher('t')}</g>`;
+  html = `<div class="title">Егер мен <i>биология</i><br>пәнінің мұғалімі болсам…</div>` + sub('көбелектің пайда болуын <b>былай</b> түсіндірер едім');
+} else if (P === 2) {
+  svg = sky('#1f5a2a', '#0b2a14') + `<g filter="url(#b30)">${A.bokeh(22, 3, ['#c9ff8a', '#fff2a8', '#7fe08a'], 40, 120, .45)}</g>
+  <g transform="translate(560,1000) rotate(-12)" filter="url(#shadow)">${A.leaf('lf', 1300, 760)}</g>
+  <g transform="translate(470,930) scale(1.9)">${A.egg('e1')}</g>
+  <g transform="translate(700,960) scale(1.5)">${A.egg('e2')}</g>
+  <g transform="translate(610,1010) scale(.55)">${A.caterpillar('baby', 5, 30)}</g>
+  <g filter="url(#b14)" opacity=".8">${A.bokeh(5, 9, ['#e8ffb0'], 30, 60, .8)}</g>`;
+  html = lab('1. ЖҰМЫРТҚА') + sub('Алдымен жапырақтың үстіне кішкентай <b>жұмыртқа</b> салынады');
+} else if (P === 3) {
+  svg = sky('#8fd8ff', '#d9f7c0') + `<g filter="url(#b30)">${A.bokeh(20, 5, ['#ffffff', '#fff6b0', '#b8f08a'], 40, 110, .5)}</g>
+  <g transform="translate(540,1080) rotate(4)" filter="url(#shadow)">${A.leaf('lf', 1400, 800)}</g>
+  <path d="M960,880 q-40,30 -20,70 q-50,10 -40,60 q-50,0 -30,60 L1100,1100 L1100,860Z" fill="#0f3b18" opacity=".0"/>
+  <g transform="translate(250,880) scale(.45)">${A.caterpillar('c1', 6, 34)}</g>
+  <g transform="translate(560,980) scale(.75)">${A.caterpillar('c2', 8, 34)}</g>
+  <g transform="translate(860,1120) scale(1.05)">${A.caterpillar('c3', 9, 34)}</g>`;
+  html = lab('2. ДЕРНӘСІЛ') + sub('Жұлдызқұрттың негізгі жұмысы – <b>тамақ жеу!</b>');
+} else if (P === 4) {
+  svg = sky('#2b3f6b', '#0e1b33') + `<g filter="url(#b30)">${A.bokeh(18, 11, ['#9fb8ff', '#ffe08a', '#7ad6c8'], 40, 120, .35)}</g>
+  <circle cx="540" cy="1000" r="420" fill="url(#gSun)" opacity=".55"/>
+  ${A.branch('br', -60, 560, 1140, 520, 46)}
+  <g transform="translate(540,720) scale(2.4)">${A.chrysalis('ch')}</g>
+  <g transform="translate(800,1260) scale(.5)">${A.caterpillar('cj', 7, 34)}</g>`;
+  html = lab('3. ҚУЫРШАҚ') + sub('Сырттай қарағанда, <b>ұйықтап</b> жатқан сияқты');
+} else if (P === 5) {
+  svg = sky('#ffd27a', '#ff8fb1') + `<circle cx="760" cy="520" r="520" fill="url(#gSun)"/>
+  <g filter="url(#b30)">${A.bokeh(22, 13, ['#fff6c8', '#ffffff', '#ffb3d1'], 40, 120, .5)}</g>
+  ${A.branch('br', -60, 470, 700, 430, 40)}
+  <g transform="translate(330,490) scale(1.6)"><path d="M0,-120 C40,-115 70,-60 66,10 C62,80 30,130 0,140 L-10,40 Z" fill="#cfe9d2" opacity=".55"/></g>
+  <g transform="translate(560,1010) rotate(-8)">${A.butterfly('bf', 1.45)}</g>
+  <g transform="translate(160,1620)">${A.flower('f1', '#ff5d8f', '#ffd1e0', 6, 90)}</g>
+  <g transform="translate(900,1700)">${A.flower('f2', '#b86bff', '#ecd9ff', 6, 80)}</g>
+  <g transform="translate(560,1800)">${A.flower('f3', '#ffffff', '#ffe6f0', 7, 70)}</g>`;
+  html = lab('4. ЕРЕСЕК КӨБЕЛЕК') + sub('Ішінен әдемі <b>көбелек</b> шығады!');
+} else {
+  svg = sky('#6fd3a0', '#1f6f68') + `<g filter="url(#b30)">${A.bokeh(18, 17, ['#ffffff', '#fff2a8'], 40, 110, .35)}</g>
+  ${[0, 1, 2, 3].map(i => { const x = 150 + (i % 2) * 520, y = 560 + Math.floor(i / 2) * 470; return `<g transform="translate(${x},${y})"><rect x="-20" y="-20" width="300" height="340" rx="40" fill="#fff" opacity=".22"/><rect x="-20" y="-20" width="300" height="340" rx="40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/></g>`; }).join('')}
+  <g transform="translate(280,700) scale(1.2)">${A.egg('e')}</g>
+  <g transform="translate(860,700) scale(.55)">${A.caterpillar('c', 7, 34)}</g>
+  <g transform="translate(290,1180) scale(1)">${A.chrysalis('ch')}</g>
+  <g transform="translate(800,1180) rotate(-8)">${A.butterfly('bf', .5)}</g>
+  <g stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"><path d="M470,700 L560,700 M540,680 L560,700 L540,720"/><path d="M800,880 L800,960 M780,940 L800,960 L820,940"/><path d="M600,1180 L500,1180 M520,1160 L500,1180 L520,1200"/></g>
+  <g transform="translate(540,1520) scale(1.1) rotate(-10)">${A.butterfly('bfz', .9)}</g>`;
+  html = `<div class="title" style="top:240px;font-size:58px">ЖҰМЫРТҚА → ДЕРНӘСІЛ →<br>ҚУЫРШАҚ → <i>ЕРЕСЕК КӨБЕЛЕК</i></div>`
+    + `<div class="sub" style="top:1690px"><span>Маған <b>жазыл!</b> @zhusupovna.g</span></div>`;
+}
+f.innerHTML = `<svg viewBox="0 0 1080 1920" width="1080" height="1920">${A.defs()}${svg}</svg>${html}${P < 6 ? handle : ''}`;
+</script></body></html>
