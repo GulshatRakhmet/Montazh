@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-Black.ttf);font-weight:900}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:60px;right:120px;top:300px;text-align:center;color:#fff;font-weight:900;font-size:104px;line-height:1.05;text-shadow:0 6px 30px rgba(120,40,0,.45)}
+.t b{color:#fff3a0;display:block;font-size:80px;margin-top:14px}
+.s{position:absolute;left:60px;right:120px;top:1290px;text-align:center}
+.s span{display:inline-block;padding:16px 44px;border-radius:999px;background:rgba(8,28,18,.42);color:#fff;font-weight:800;font-size:44px}
+</style></head><body>
+<script src="art.js"></script>
+<script>
+const A=ART;
+document.body.innerHTML=`<svg viewBox="0 0 1080 1920" width="1080" height="1920">${A.defs()}
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf73"/><stop offset=".55" stop-color="#ffb27e"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="url(#sk)"/>
+<circle cx="540" cy="980" r="620" fill="url(#gSun)"/>
+<g filter="url(#b30)">${A.bokeh(22,13,["#fff6c8","#ffffff","#ffb3d1"],40,120,.5)}</g>
+<g transform="translate(540,920) rotate(-6)">${A.butterfly("b",1.25)}</g>
+<g transform="translate(150,1180) scale(1.1)">${A.egg("e")}</g>
+<g transform="translate(400,1210) scale(.5)">${A.caterpillar("c",7,34)}</g>
+<g transform="translate(900,1100) scale(.75)">${A.chrysalis("ch")}</g>
+<g transform="translate(120,1620)">${A.flower("f1","#ff5d8f","#ffd1e0",6,90)}</g>
+<g transform="translate(900,1640)">${A.flower("f2","#b86bff","#ecd9ff",6,80)}</g>
+<g transform="translate(520,1780)">${A.flower("f3","#ffffff","#ffe6f0",7,76)}</g>
+</svg><div class="t">КӨБЕЛЕК<b>қалай пайда болады?</b></div><div class="s"><span>@zhusupovna.g</span></div>`;
+</script></body></html>

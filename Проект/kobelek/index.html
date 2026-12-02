@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="kk" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="art.js"></script>
+    <style>
+      @font-face { font-family: "M"; src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "M"; src: url("assets/fonts/Montserrat-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "M"; src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+      @font-face { font-family: "M"; src: url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight: 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b2a14; font-family: "M", sans-serif; color: #fff; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      /* --- мәтін қабаттары (Instagram қауіпсіз аймағы: жоғары 250, төмен 400, оң 120) --- */
+      .label { position: absolute; left: 60px; right: 120px; top: 290px; text-align: center; opacity: 0; }
+      .label span { position: relative; display: inline-block; padding: 24px 56px; font-weight: 900; font-size: 60px; letter-spacing: 1px; text-shadow: 0 3px 16px rgba(0,0,0,.35); }
+      .label span:before { content: ""; position: absolute; inset: 0; border-radius: 999px; z-index: -1; filter: blur(6px);
+        background: linear-gradient(90deg, rgba(8,28,18,0) 0%, rgba(8,28,18,.34) 20%, rgba(8,28,18,.4) 50%, rgba(8,28,18,.34) 80%, rgba(8,28,18,0) 100%); }
+      .label b { color: #ffd23f; font-weight: 900; }
+      #band { position: absolute; left: 0; right: 0; bottom: 520px; height: 520px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.34) 42%, rgba(0,0,0,.34) 62%, rgba(0,0,0,0) 100%); }
+      #subs { position: absolute; left: 70px; right: 130px; bottom: 640px; text-align: center; font-weight: 800; font-size: 56px; line-height: 1.3;
+        text-shadow: 0 2px 4px rgba(0,0,0,.35), 0 4px 22px rgba(0,0,0,.45); }
+      #subs .w { display: inline-block; opacity: 0; transform: translateY(14px); margin: 0 7px; }
+      #subs .k { color: #ffd23f; }
+      #handle { position: absolute; left: 70px; right: 130px; top: 418px; text-align: center; font-weight: 700; font-size: 34px; opacity: .9; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+      #cta { position: absolute; left: 60px; right: 120px; top: 900px; text-align: center; }
+      #btn { display: inline-block; padding: 26px 64px; border-radius: 999px; font-weight: 900; font-size: 60px; color: #2a1600;
+        background: linear-gradient(180deg, #ffe27a 0%, #ffc21f 100%); box-shadow: 0 14px 40px rgba(120,70,0,.35), inset 0 -6px 0 rgba(180,110,0,.35); opacity: 0; }
+      #cta .h { display: inline-block; padding: 8px 34px; border-radius: 999px; background: rgba(8,28,18,.45); margin-top: 18px; font-weight: 800; font-size: 50px; text-shadow: 0 3px 16px rgba(0,0,0,.4); opacity: 0; }
+      #flash { position: absolute; inset: 0; background: #fffbe8; opacity: 0; pointer-events: none; }
+      #fontwarm { position: absolute; left: -2000px; top: 0; font-family: "M"; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.6" data-width="1080" data-height="1920">
+      <svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+      <div class="label" id="lab1"><span>1. <b>ЖҰМЫРТҚА</b></span></div>
+      <div class="label" id="lab2"><span>2. <b>ДЕРНӘСІЛ</b></span></div>
+      <div class="label" id="lab3"><span>3. <b>ҚУЫРШАҚ</b></span></div>
+      <div class="label" id="lab4"><span>4. <b>ЕРЕСЕК КӨБЕЛЕК</b></span></div>
+      <div class="label" id="lab0"><span>Биология <b>сабағы</b></span></div>
+      <div class="label" id="lab5"><span><b>ТОЛЫҚ</b> ТҮРЛЕНУ</span></div>
+      <div id="band"></div>
+      <div id="subs"></div>
+      <div id="handle"><span style="display:inline-block;padding:6px 26px;border-radius:999px;background:rgba(8,28,18,.42)">@zhusupovna.g</span></div>
+      <div id="cta"><div id="btn">Маған жазыл!</div><div class="h" id="ctah">@zhusupovna.g</div></div>
+      <div id="flash"></div>
+      <div id="fontwarm" data-layout-allow-safe-zone><span style="font-weight:500">ӘҒҚҢӨҰҮІ</span><span style="font-weight:700">ӘҒҚҢӨҰҮІ</span><span style="font-weight:800">ӘҒҚҢӨҰҮІ</span><span style="font-weight:900">ӘҒҚҢӨҰҮІ</span></div>
+
+      <audio id="a-music" src="assets/audio/music.wav" data-start="0" data-duration="44.6" data-volume="0.28"></audio>
+      <audio id="a-sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="44.6" data-volume="0.55"></audio>
+      <audio id="a-voice" src="assets/audio/voice.wav" data-start="0" data-duration="42.9" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const DUR = 44.6;
+      // Дауыс: сөйлем бөліктері [басы, соңы, мәтін, [әр сөздің басы]] (Whisper, сценариймен түзетілген)
+      const VO = [[0.2, 2.4, "Егер мен биология пәнінің мұғалімі болсам,", [0.2, 0.42, 0.54, 1.08, 1.52, 1.88]], [2.46, 4.9, "көбелектің пайда болуын былай түсіндірер едім.", [2.46, 3.12, 3.34, 3.8, 4.06, 4.52]], [5.02, 6.86, "Көбелек бірден көбелек", [5.02, 5.88, 6.36]], [6.86, 7.62, "болып тумайды.", [6.86, 7.12]], [7.7, 9.4, "Алдымен жапырақтың үстіне", [7.7, 8.54, 9.12]], [9.4, 10.94, "кішкентай жұмыртқа салынады.", [9.4, 9.94, 10.38]], [11.2, 12.44, "Біраз уақыттан кейін", [11.2, 11.64, 12.12]], [12.44, 13.84, "одан жұлдызқұрт шығады.", [12.44, 12.84, 13.42]], [14.34, 15.92, "Жұлдызқұрттың негізгі жұмысы –", [14.34, 15.2, 15.6]], [15.92, 16.72, "тамақ жеу!", [15.92, 16.48]], [17.06, 18.64, "Күндіз-түні жапырақ жеп,", [17.06, 17.94, 18.44]], [18.64, 19.56, "үлкейе береді.", [18.64, 19.08]], [19.56, 20.74, "Содан кейін ол", [19.56, 20.28, 20.58]], [20.74, 21.78, "қуыршаққа айналады.", [20.74, 21.16]], [21.78, 23.1, "Сырттай қарағанда,", [21.78, 22.5]], [23.1, 24.18, "ұйықтап жатқан сияқты.", [23.1, 23.42, 23.8]], [24.3, 25.16, "Бірақ ішінде", [24.3, 24.76]], [25.16, 26.68, "үлкен өзгеріс жүріп жатыр.", [25.16, 25.52, 26.06, 26.34]], [27.15, 28.78, "Бір күні қуыршақ ашылып,", [27.15, 27.54, 27.74, 28.3]], [28.78, 30.68, "ішінен әдемі көбелек шығады!", [28.78, 29.16, 29.7, 30.26]], [30.76, 32.5, "Міне, бұл – көбелектің", [30.76, 31.48, 31.84]], [32.5, 34.22, "толық түрленіп даму процесі.", [32.5, 32.96, 33.44, 33.68]], [34.52, 36.46, "Сенде өз сабағына осындай", [34.52, 35.3, 35.56, 36.0]], [36.46, 37.72, "әдемі видеолар жасап", [36.46, 36.82, 37.36]], [37.72, 38.46, "үйренгің келсе,", [37.72, 38.1]], [38.54, 39.66, "маған жазыл!", [38.54, 39.28]], [39.66, 41.94, "Менде түрлі идеялар бар!", [39.66, 40.44, 41.04, 41.76]]];
+      const KEY = /^(жұмыртқа|жұлдызқұрт|тамақ|жеу|үлкейе|қуыршақ|өзгеріс|көбелек|әдемі|толық|түрленіп|жазыл|идеялар|биология)/i;
+      // Сахна терезелері [кіру, шығу]
+      const SC = { s1: [0, 7.7], s2: [7.2, 14.5], s3: [14.1, 19.9], s4: [19.5, 27.4], s5: [27.0, 31.6], s6: [31.2, 35.2], s7: [34.85, 99] };
+      const XF = 0.5;
+
+      const A = ART, NS = "http://www.w3.org/2000/svg";
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const eo = (x) => 1 - Math.pow(1 - x, 3);
+      const ei = (x) => x * x * x;
+      const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      const tr = (el, s) => el && el.setAttribute("transform", s);
+      const op = (el, v) => el && el.setAttribute("opacity", v.toFixed(3));
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const sceneK = (t, id) => { const [a, b] = SC[id]; return Math.min(seg(t, a, a + XF), 1 - seg(t, b - XF, b)); };
+      const flap = (t, f, lo = 0.2) => lo + (1 - lo) * Math.abs(Math.cos(t * f * Math.PI));
+
+      const sky = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+      const rays = (id, n, cx, cy, len, col, o) => { let s = `<g id="${id}" opacity="${o}">`; for (let i = 0; i < n; i++) { const a = (360 / n) * i; s += `<path d="M0,0 L${len},-${len * 0.06} L${len},${len * 0.06} Z" fill="${col}" transform="rotate(${a})"/>`; } return s + `</g>`; };
+      const petals = (id, n, seed, cols) => { const r = rng(seed); let s = `<g id="${id}">`; for (let i = 0; i < n; i++) s += `<ellipse class="pt" cx="0" cy="0" rx="${10 + r() * 8}" ry="${5 + r() * 4}" fill="${cols[i % cols.length]}" opacity=".85"/>`; return s + `</g>`; };
+
+      /* =================== SVG ҚҰРУ =================== */
+      const st = $("#stage");
+      st.innerHTML = A.defs() + `
+      <defs>
+        ${sky("sk1", ["#bfe9ff", "#e8f7ff", "#fdf3d8"])}
+        ${sky("sk2", ["#2f7a36", "#123d1b", "#08210f"])}
+        ${sky("sk3", ["#8fd8ff", "#c8f0ff", "#e2f9c8"])}
+        ${sky("sk3n", ["#071330", "#122452", "#1d3a5e"])}
+        ${sky("sk4", ["#2b3f6b", "#1a2a4d", "#0e1b33"])}
+        ${sky("sk5", ["#ffcf73", "#ffb27e", "#ff8fb1"])}
+        ${sky("sk6", ["#6fd3a0", "#3aa68a", "#1f6f68"])}
+        ${sky("sk7", ["#d8f7e6", "#a9e6c8", "#5fbf9a"])}
+        <linearGradient id="gRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff9d0" stop-opacity="0"/></linearGradient>
+        <radialGradient id="gGlowO" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gGlowG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d6ffb0" stop-opacity=".9"/><stop offset="1" stop-color="#7cff8a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gVig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+        <mask id="biteMask" maskUnits="userSpaceOnUse" x="-900" y="-700" width="1800" height="1400"><rect x="-900" y="-700" width="1800" height="1400" fill="#fff"/><g id="bites"></g></mask>
+        <clipPath id="boardClip"><rect width="960" height="720" rx="26"/></clipPath>
+        <path id="edge3" d="M-750,0 C-450,-562 412,-495 750,0"/>
+        <linearGradient id="gTf" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <mask id="tFade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gTf)"/></mask>
+      </defs>
+
+      <!-- ================= S1: КІРІСПЕ ================= -->
+      <g id="s1" class="sc"><g id="cam1">
+        <rect width="1080" height="1920" fill="url(#sk1)"/>
+        <g filter="url(#b30)" id="bk1">${A.bokeh(14, 21, ["#ffffff", "#fff2b0"], 50, 120, 0.5)}</g>
+        <rect x="0" y="1520" width="1080" height="400" fill="#e9d7b5"/><rect x="0" y="1508" width="1080" height="16" fill="#c9a77a"/>
+        <g transform="translate(60,520) scale(.74)">
+          <rect x="-14" y="-14" width="988" height="748" rx="38" fill="#2d3a4a"/>
+          <rect width="960" height="720" rx="26" fill="#9fd8ff"/>
+          <g clip-path="url(#boardClip)">
+            <g transform="translate(790,140)">${rays("bRays", 14, 0, 0, 260, "#fff6c0", 0.45)}<circle r="78" fill="#fff3b0"/></g>
+            <g id="cloud1" opacity=".9"><ellipse cx="0" cy="0" rx="80" ry="34" fill="#fff"/><ellipse cx="50" cy="-18" rx="56" ry="38" fill="#fff"/><ellipse cx="-40" cy="-12" rx="46" ry="30" fill="#fff"/></g>
+            <g id="cloud2" opacity=".8"><ellipse cx="0" cy="0" rx="64" ry="26" fill="#fff"/><ellipse cx="34" cy="-14" rx="44" ry="28" fill="#fff"/></g>
+            <path d="M0,430 Q240,330 480,420 T960,400 L960,720 L0,720Z" fill="#7cc96a"/>
+            <path d="M0,520 Q300,440 600,520 T960,500 L960,720 L0,720Z" fill="#4ea84a"/>
+            <g id="bPlant" transform="translate(250,600)">
+              <path d="M0,120 Q-10,40 6,-40" stroke="#2f7a2a" stroke-width="10" fill="none"/>
+              <g id="bLeaf" transform="translate(6,-40) rotate(-30)">${A.leaf("bLeafIn", 220, 120)}</g>
+            </g>
+            <g class="bfl" transform="translate(470,600)">${A.flower("bf2", "#ffb02e", "#fff0b3", 6, 26)}</g>
+            <g class="bfl" transform="translate(640,570)">${A.flower("bf3", "#b86bff", "#ecd9ff", 6, 28)}</g>
+            <g class="bfl" transform="translate(820,620)">${A.flower("bf1", "#ff6fae", "#ffd1e6", 6, 30)}</g>
+            <g id="bBf">${A.butterfly("bbf", 0.32)}</g>
+          </g>
+        </g>
+        <g id="teach1"><image mask="url(#tFade)" href="assets/img/teacher.png" x="0" y="0" width="600" height="894"/></g>
+      </g></g>
+
+      <!-- ================= S2: ЖҰМЫРТҚА ================= -->
+      <g id="s2" class="sc"><g id="cam2">
+        <rect width="1080" height="1920" fill="url(#sk2)"/>
+        <g filter="url(#b30)" id="bk2">${A.bokeh(26, 3, ["#c9ff8a", "#fff2a8", "#7fe08a"], 40, 120, 0.45)}</g>
+        <g id="rays2" opacity=".5"><path d="M180,-100 L420,-100 L760,1900 L300,1900Z" fill="url(#gRay)"/><path d="M560,-100 L700,-100 L1100,1900 L820,1900Z" fill="url(#gRay)" opacity=".7"/></g>
+        <g transform="translate(560,1060) rotate(-10)" filter="url(#shadow)">${A.leaf("lf2", 1500, 860)}</g>
+        <g id="dew"><circle cx="300" cy="1180" r="16" fill="#e9fff0" opacity=".55"/><circle cx="296" cy="1175" r="5" fill="#fff"/><circle cx="790" cy="900" r="11" fill="#e9fff0" opacity=".55"/><circle cx="787" cy="896" r="4" fill="#fff"/></g>
+        <g id="egg" transform="translate(540,950) scale(2.4)">
+          <ellipse cx="4" cy="58" rx="46" ry="12" fill="#0d3b12" opacity=".35"/>
+          <g id="eggIn">
+            <g id="baby" transform="translate(6,20) scale(.42)">${A.caterpillar("babyC", 5, 30)}</g>
+            <g id="eggBot"><path d="M-40,0 C-44,40 -22,60 0,60 C22,60 44,40 40,0 L28,-8 L16,6 L4,-10 L-8,5 L-20,-9 L-32,4 Z" fill="url(#gEgg)"/>
+              <path d="M-27,8 Q-30,30 -18,48 M-9,6 Q-11,34 -5,58 M9,6 Q10,34 6,58 M27,6 Q30,30 19,48" stroke="#c9b06a" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g>
+            <g id="eggTop"><path d="M-40,0 C-38,-45 -18,-68 0,-68 C18,-68 38,-45 40,0 L28,-8 L16,6 L4,-10 L-8,5 L-20,-9 L-32,4 Z" fill="url(#gEgg)"/>
+              <path d="M-27,-4 Q-26,-40 -10,-62 M-9,-6 Q-10,-40 -3,-66 M9,-6 Q10,-40 4,-66 M27,-4 Q26,-40 12,-62" stroke="#c9b06a" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+              <ellipse cx="-14" cy="-34" rx="10" ry="16" fill="#fff" opacity=".7"/></g>
+            <path id="crack" d="M-40,0 L-32,4 L-20,-9 L-8,5 L4,-10 L16,6 L28,-8 L40,0" stroke="#6d5426" stroke-width="3" fill="none" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          </g>
+        </g>
+        <g id="mom">${A.butterfly("momB", 0.55)}</g>
+        <g id="chips" fill="url(#gEgg)"></g>
+        <rect width="1080" height="1920" fill="url(#gVig)"/>
+      </g></g>
+
+      <!-- ================= S3: ДЕРНӘСІЛ ================= -->
+      <g id="s3" class="sc">
+        <rect width="1080" height="1920" fill="url(#sk3)"/>
+        <g id="sun3"><circle r="220" fill="url(#gSun)"/><circle r="70" fill="#fff6c4"/></g>
+        <g id="night3" opacity="0"><rect width="1080" height="1920" fill="url(#sk3n)"/><g id="stars3"></g><g id="moon3"><circle r="60" fill="#fff6d8"/><circle cx="26" cy="-14" r="54" fill="#122452"/></g></g>
+        <g filter="url(#b30)" id="bk3">${A.bokeh(18, 5, ["#ffffff", "#fff6b0", "#b8f08a"], 40, 110, 0.5)}</g>
+        <g id="cam3"><g transform="translate(540,1180)"><g mask="url(#biteMask)" filter="url(#shadow)">${A.leaf("lf3", 1500, 900)}</g>
+          <g id="cat3wrap"><g id="cat3">${A.caterpillar("cat3c", 9, 34)}</g></g>
+        </g>
+        </g>
+        <rect id="nightTint" width="1080" height="1920" fill="#0a1638" opacity="0"/>
+      </g>
+
+      <!-- ================= S4: ҚУЫРШАҚ ================= -->
+      <g id="s4" class="sc"><g id="cam4">
+        <rect width="1080" height="1920" fill="url(#sk4)"/>
+        <g id="stars4"></g>
+        <g transform="translate(860,330)"><circle r="150" fill="url(#gSun)" opacity=".35"/><circle r="56" fill="#fff4d6"/><circle cx="24" cy="-14" r="50" fill="#22365e"/></g>
+        <g filter="url(#b30)" id="bk4">${A.bokeh(16, 11, ["#9fb8ff", "#ffe08a", "#7ad6c8"], 40, 120, 0.35)}</g>
+        <circle id="glow4" cx="540" cy="860" r="420" fill="url(#gGlowG)" opacity="0"/>
+        ${A.branch("br4", -60, 560, 1140, 520, 46)}
+        <g transform="translate(250,530) rotate(-20)">${A.leaf("l4a", 200, 100, "url(#gLeafDark)")}</g>
+        <g transform="translate(880,500) rotate(25)">${A.leaf("l4b", 180, 90, "url(#gLeafDark)")}</g>
+        <g id="cat4">${A.caterpillar("cat4c", 9, 34)}</g>
+        <g id="chry4"><g id="chry4s">${A.chrysalis("ch4")}</g></g>
+        <g id="sci4" opacity="0">
+          <circle cx="540" cy="860" r="250" fill="none" stroke="#bff7ff" stroke-width="4" stroke-dasharray="14 12" opacity=".8"/>
+          <circle cx="540" cy="860" r="275" fill="none" stroke="#bff7ff" stroke-width="2" opacity=".4"/>
+          <g id="cells4"></g>
+        </g>
+        <g id="zzz" font-family="M" font-weight="900" fill="#dfe8ff"><text id="z1" font-size="54">Z</text><text id="z2" font-size="42">z</text><text id="z3" font-size="34">z</text></g>
+        <g id="spark4"></g>
+        <rect width="1080" height="1920" fill="url(#gVig)"/>
+      </g></g>
+
+      <!-- ================= S5: ЕРЕСЕК КӨБЕЛЕК ================= -->
+      <g id="s5" class="sc"><g id="cam5">
+        <rect width="1080" height="1920" fill="url(#sk5)"/>
+        <g transform="translate(780,520)">${rays("rays5", 18, 0, 0, 1400, "#fff4c8", 0.22)}<circle r="560" fill="url(#gSun)"/></g>
+        <g filter="url(#b30)" id="bk5">${A.bokeh(22, 13, ["#fff6c8", "#ffffff", "#ffb3d1"], 40, 120, 0.5)}</g>
+        <g transform="translate(0,40)">
+        ${A.branch("br5", -60, 470, 700, 430, 40)}
+        <g transform="translate(640,440) rotate(20)">${A.leaf("l5a", 190, 95, "url(#gLeafDark)")}</g>
+        <g id="shell5" transform="translate(330,440)">
+          <g id="shell5s" transform="translate(0,240) scale(1.6)">${A.chrysalis("ch5")}</g>
+        </g>
+        <g id="bf5">${A.butterfly("bf5b", 1)}</g>
+        <g id="trail5"></g>
+        </g>
+        <g class="fl5" transform="translate(120,1250)">${A.flower("f51", "#ff5d8f", "#ffd1e0", 6, 90)}</g>
+        <g class="fl5" transform="translate(900,1180)">${A.flower("f52", "#b86bff", "#ecd9ff", 6, 80)}</g>
+        <g class="fl5" transform="translate(520,1420)">${A.flower("f53", "#ffffff", "#ffe6f0", 7, 76)}</g>
+        <g class="fl5" transform="translate(300,1620)">${A.flower("f54", "#ffb02e", "#fff0b3", 6, 70)}</g>
+        <g class="fl5" transform="translate(780,1560)">${A.flower("f55", "#ff6fae", "#ffd1e6", 6, 84)}</g>
+        ${petals("pet5", 14, 8, ["#ffd1e0", "#ffffff", "#ffb3c9"])}
+      </g></g>
+
+      <!-- ================= S6: ҚОРЫТЫНДЫ ================= -->
+      <g id="s6" class="sc"><g id="cam6">
+        <rect width="1080" height="1920" fill="url(#sk6)"/>
+        <g filter="url(#b30)" id="bk6">${A.bokeh(18, 17, ["#ffffff", "#fff2a8"], 40, 110, 0.35)}</g>
+        <g id="cards6"></g>
+        <g id="arrows6" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+        <g id="bfz">${A.butterfly("bfzB", 1)}</g>
+      </g></g>
+
+      <!-- ================= S7: ЖАЗЫЛ ================= -->
+      <g id="s7" class="sc"><g id="cam7">
+        <rect width="1080" height="1920" fill="url(#sk7)"/>
+        <g filter="url(#b30)" id="bk7">${A.bokeh(20, 31, ["#ffffff", "#fff6b0", "#ffd1e6"], 40, 120, 0.5)}</g>
+        <circle cx="540" cy="700" r="460" fill="url(#gSun)" opacity=".7"/>
+        <g id="teach7"><image mask="url(#tFade)" href="assets/img/teacher.png" x="0" y="0" width="540" height="804"/></g>
+        <g id="bulbs7"></g>
+        <g id="mini7"></g>
+        <g class="fl7" transform="translate(110,1500)">${A.flower("f71", "#ff5d8f", "#ffd1e0", 6, 80)}</g>
+        <g class="fl7" transform="translate(960,1460)">${A.flower("f72", "#b86bff", "#ecd9ff", 6, 70)}</g>
+        <g class="fl7" transform="translate(860,1700)">${A.flower("f73", "#ffffff", "#ffe6f0", 7, 70)}</g>
+        <g class="fl7" transform="translate(230,1760)">${A.flower("f74", "#ffb02e", "#fff0b3", 6, 66)}</g>
+      </g></g>`;
+
+      /* --- генерацияланатын элементтер --- */
+      const r0 = rng(99);
+      const mk = (tag, at, par) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
+      // жұлдыздар
+      for (const [id, n] of [["stars3", 60], ["stars4", 70]]) { const g = $("#" + id); for (let i = 0; i < n; i++) mk("circle", { cx: (r0() * 1080).toFixed(0), cy: (r0() * 1300).toFixed(0), r: (1.5 + r0() * 3).toFixed(1), fill: "#fff", class: "star" }, g); }
+      // жұмыртқа сынықтары
+      const CH = []; for (let i = 0; i < 9; i++) CH.push({ e: mk("path", { d: `M0,0 L${8 + r0() * 10},${-4 + r0() * 6} L${4 + r0() * 6},${8 + r0() * 6}Z` }, $("#chips")), a: -Math.PI * (0.15 + 0.7 * r0()), v: 300 + r0() * 400, rot: r0() * 600 - 300 });
+      // қуыршақ ішіндегі "жасушалар"
+      const CELLS = []; for (let i = 0; i < 46; i++) CELLS.push({ e: mk("circle", { r: (4 + r0() * 9).toFixed(1), fill: r0() < 0.5 ? "#ffb347" : "#bff7ff", opacity: 0.85 }, $("#cells4")), a: r0() * 6.283, R: 60 + r0() * 190, w: (0.6 + r0()) * (r0() < 0.5 ? -1 : 1) });
+      const SP4 = []; for (let i = 0; i < 24; i++) SP4.push({ e: mk("circle", { r: (3 + r0() * 5).toFixed(1), fill: "#fff6b0" }, $("#spark4")), a: r0() * 6.283, v: 120 + r0() * 260 });
+      const TR5 = []; for (let i = 0; i < 26; i++) TR5.push({ e: mk("circle", { r: (3 + r0() * 6).toFixed(1), fill: i % 2 ? "#fff" : "#ffe08a" }, $("#trail5")), lag: i * 0.045 });
+      // жапырақ тістеу іздері
+      const bitesG = $("#bites"); const BITES = [];
+      // 6-сахна карточкалары
+      const CARD = [[150, 470], [630, 470], [630, 800], [150, 800]], CAP = ["ЖҰМЫРТҚА", "ДЕРНӘСІЛ", "ҚУЫРШАҚ", "ЕРЕСЕК КӨБЕЛЕК"];
+      const cards = $("#cards6");
+      CARD.forEach(([x, y], i) => {
+        const g = mk("g", { id: "card" + i, opacity: 0 }, cards);
+        g.innerHTML = `<g class="cin"><rect x="0" y="0" width="300" height="290" rx="40" fill="#fff" opacity=".22"/><rect x="0" y="0" width="300" height="290" rx="40" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+          <g class="item" transform="translate(150,125)">${[A.egg("ce" + i), `<g transform="scale(.42) translate(110,0)">${A.caterpillar("cc" + i, 7, 34)}</g>`, `<g transform="scale(.62) translate(0,10)">${A.chrysalis("cch" + i)}</g>`, `<g transform="translate(0,-10)"><g class="cbf">${A.butterfly("cb" + i, 0.34)}</g></g>`][i]}</g>
+          <text x="150" y="${i === 3 ? 262 : 266}" text-anchor="middle" font-family="M" font-weight="900" font-size="${i === 3 ? 28 : 34}" fill="#fff">${CAP[i]}</text></g>`;
+        g.dataset.x = x; g.dataset.y = y;
+      });
+      const ARW = ["M470,615 L610,615 M585,590 L610,615 L585,640", "M780,766 L780,794 M764,778 L780,794 L796,778", "M610,945 L470,945 M495,920 L470,945 L495,970", "M300,794 L300,766 M284,782 L300,766 L316,782"];
+      ARW.forEach((d) => mk("path", { d, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, $("#arrows6")));
+      // 7-сахна шамдар (идеялар) және кішкентай көбелектер
+      const BULB = [[180, 520], [900, 600], [150, 900], [930, 920]];
+      BULB.forEach(([x, y], i) => { const g = mk("g", { class: "bulb", opacity: 0 }, $("#bulbs7")); g.innerHTML = `<circle r="70" fill="url(#gSun)"/><path d="M-24,10 C-44,-10 -34,-52 0,-54 C34,-52 44,-10 24,10 L18,28 L-18,28 Z" fill="#fff3a6" stroke="#e8a400" stroke-width="5"/><rect x="-16" y="30" width="32" height="16" rx="5" fill="#8a8f99"/><path d="M-8,0 L0,-16 L8,0" stroke="#e8a400" stroke-width="4" fill="none"/>`; g.dataset.x = x; g.dataset.y = y; });
+      const MINI = []; for (let i = 0; i < 3; i++) { const g = mk("g", {}, $("#mini7")); g.innerHTML = A.butterfly("m7" + i, 0.22); MINI.push(g); }
+
+      /* --- жұлдызқұрт позасы --- */
+      function catPose(root, pts, headA, sc) {
+        const segs = root.querySelectorAll(".seg");
+        segs.forEach((s) => { const i = +s.dataset.i; const p = pts[i]; tr(s, `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${(p.a || 0).toFixed(1)})`); });
+        const h = pts[0]; tr(root.querySelector(".head"), `translate(${h.x.toFixed(1)},${h.y.toFixed(1)}) rotate(${headA.toFixed(1)})`);
+      }
+      function catFace(root, t, chew, blink, happy) {
+        const m = root.querySelector(".mouth"), lid = root.querySelector(".lid"), R = 34 * 1.15;
+        tr(m, `translate(${R * 0.35},${R * 0.5}) scale(1,${(0.4 + chew * 1.4).toFixed(2)}) translate(${-R * 0.35},${-R * 0.5})`);
+        lid.setAttribute("height", (R * 0.75 * Math.max(blink, happy)).toFixed(1));
+        $$("#" + root.id + " .ant").forEach((a, j) => tr(a, `rotate(${(Math.sin(t * 5 + j) * 6).toFixed(1)})`));
+      }
+      const blinkAt = (t, per = 3.1, off = 0) => { const p = ((t + off) % per) / per; return p > 0.94 ? Math.sin(((p - 0.94) / 0.06) * Math.PI) : 0; };
+      // қисық бойымен орналастыру
+      const edge3 = $("#edge3"), E3L = edge3.getTotalLength();
+      function onEdge(d, off) { d = clamp(d, 0, E3L); const p = edge3.getPointAtLength(d), q = edge3.getPointAtLength(clamp(d + 2, 0, E3L)), p0 = edge3.getPointAtLength(clamp(d - 2, 0, E3L)); const tx = q.x - p0.x, ty = q.y - p0.y, L = Math.hypot(tx, ty) || 1; return { x: p.x - (ty / L) * off, y: p.y + (tx / L) * off, a: (Math.atan2(ty, tx) * 180) / Math.PI }; }
+      function bfSet(el, x, y, s, rot, fl, open = 1) {
+        tr(el, `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})`);
+        el.querySelectorAll(".wflap").forEach((w) => tr(w, `scale(${(fl * open).toFixed(3)},1)`));
+      }
+
+      /* ---- 3-сахна: бас қозғалысы мен тістеу (детерминді) ---- */
+      const catScale3 = (t) => 0.75 + 0.3 * back(seg(t, 17.3, 17.7)) + 0.3 * back(seg(t, 18.75, 19.15));
+      const headD3 = (t) => { const u = clamp(t - 14.1, 0, 6); return 420 + u * 80 + Math.sin(u * 7.5) * 14; };
+      for (let tb = 14.6; tb < 19.9; tb += 0.32) { const p = onEdge(headD3(tb) + 30 * catScale3(tb), -6); BITES.push({ t: tb, x: p.x, y: p.y, r: 30 + 22 * catScale3(tb), e: mk("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 0, fill: "#000" }, bitesG) }); }
+
+      /* ---- 4-сахна J позасы ---- */
+      const H4 = { x: 540, y: 528 };
+      function jPose(n, sp, k) {
+        // k=0: бұтақ үстінде көлденең (бас оңға), k=1: J тәрізді ілінген
+        const pts = [], Lt = (n - 1) * sp, Lst = Lt * 0.62, Rc = (Lt - Lst) / (Math.PI * 0.85);
+        for (let i = 0; i < n; i++) {
+          const dh = i * sp; // бастан қашықтық
+          const a = { x: H4.x + 60 - dh, y: H4.y - 58, a: 0 };
+          const d = Lt - dh; let b;
+          if (d <= Lst) b = { x: H4.x, y: H4.y + 20 + d, a: 90 };
+          else { const ang = (d - Lst) / Rc; b = { x: H4.x + Rc - Rc * Math.cos(ang), y: H4.y + 20 + Lst + Rc * Math.sin(ang), a: 90 - (ang * 180) / Math.PI }; }
+          pts.push({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), a: lerp(a.a, b.a, k) });
+        }
+        return pts;
+      }
+
+      /* =================== SUBTITLES =================== */
+      const subs = $("#subs");
+      const subEls = VO.map((v) => { const words = v[2].split(" "); let wi = 0; const html = words.map((w) => { if (w === "–") return `<span class="w" data-t="-1">–</span>`; const tt = v[3][wi++]; return `<span class="w${KEY.test(w) ? " k" : ""}" data-t="${tt}">${w}</span>`; }).join(" "); return html; });
+      let curSub = -1;
+      function drawSubs(t) {
+        let idx = -1;
+        for (let i = 0; i < VO.length; i++) { const nx = i + 1 < VO.length ? VO[i + 1][0] : 99; if (t >= VO[i][0] - 0.12 && t < Math.min(nx - 0.05, VO[i][1] + 0.9)) idx = i; }
+        if (idx !== curSub) { subs.innerHTML = idx >= 0 ? subEls[idx] : ""; curSub = idx; }
+        if (idx < 0) return;
+        const ws = subs.querySelectorAll(".w"); let last = 0;
+        ws.forEach((w) => { let tw = +w.dataset.t; if (tw < 0) tw = last; last = tw; const k = eo(seg(t, tw - 0.08, tw + 0.14)); w.style.opacity = (0.0 + k).toFixed(3); w.style.transform = `translateY(${(14 * (1 - k)).toFixed(1)}px)`; });
+      }
+
+      /* =================== DRAW =================== */
+      const labs = { lab0: [0.3, 4.8], lab1: [7.9, 14.1], lab2: [14.5, 19.6], lab3: [20.8, 27.0], lab4: [29.0, 31.4], lab5: [31.4, 34.6] };
+      function draw(t) {
+        // сахна көрінуі
+        for (const id in SC) { const k = sceneK(t, id), el = $("#" + id); if (t < SC[id][0] || t > SC[id][1]) el.setAttribute("display", "none"); else { el.removeAttribute("display"); op(el, id === "s1" && t < 1 ? 1 : k); } }
+        for (const id in labs) { const [a, b] = labs[id]; const k = Math.min(eo(seg(t, a, a + 0.45)), 1 - seg(t, b - 0.35, b)); const el = $("#" + id); el.style.opacity = k.toFixed(3); el.style.transform = `translateY(${(-20 * (1 - k)).toFixed(1)}px) scale(${(0.9 + 0.1 * k).toFixed(3)})`; }
+        $("#handle").style.opacity = (0.9 * (1 - seg(t, 30.9, 31.3)) * seg(t, 0.6, 1.2)).toFixed(3);
+        drawSubs(t);
+
+        /* ---------- S1 ---------- */
+        if (t < SC.s1[1]) {
+          const z = eio(seg(t, 6.3, 7.7)); // тақтадағы жапыраққа сүңгу
+          const P = { x: 60 + 0.74 * 256, y: 520 + 0.74 * 560 }, s = 1 + 7 * ei(seg(t, 6.3, 7.7));
+          tr($("#cam1"), `translate(${P.x},${P.y}) scale(${s.toFixed(3)}) translate(${-P.x},${-P.y})`);
+          tr($("#bRays"), `rotate(${(t * 8).toFixed(1)})`);
+          tr($("#cloud1"), `translate(${(150 + t * 22).toFixed(1)},120)`); tr($("#cloud2"), `translate(${(520 - t * 14).toFixed(1)},210)`);
+          $$("#s1 .bfl").forEach((f, i) => { const g = f.firstElementChild; tr(g, `rotate(${(Math.sin(t * 2 + i) * 8).toFixed(1)})`); });
+          tr($("#bLeaf"), `translate(6,-40) rotate(${(-30 + Math.sin(t * 1.6) * 4).toFixed(1)})`);
+          // тақтадағы көбелек ұшып, жапыраққа қонады
+          const land = eio(seg(t, 4.6, 6.2));
+          const fx = 480 + Math.sin(t * 1.3) * 300, fy = 250 + Math.sin(t * 2.1) * 90;
+          const bx = lerp(fx, 256, land), by = lerp(fy, 520, land);
+          bfSet($("#bBf"), bx, by, 1, Math.sin(t * 2) * 12 * (1 - land), flap(t, land > 0.95 ? 1.2 : 5.5, land > 0.95 ? 0.55 : 0.2));
+          // мұғалім
+          const ink = eo(seg(t, 0.0, 0.9));
+          const sway = Math.sin(t * 1.4) * 0.8, breathe = 1 + Math.sin(t * 2.4) * 0.006;
+          tr($("#teach1"), `translate(${(470 + 90 * (1 - ink)).toFixed(1)},720) translate(300,894) rotate(${sway.toFixed(2)}) scale(1,${breathe.toFixed(4)}) translate(-300,-894)`);
+          op($("#teach1"), ink * (1 - seg(t, 6.0, 6.6)));
+          $$("#bk1 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(t * 0.4 + i) * 20).toFixed(1)},${(-t * 6).toFixed(1)})`));
+        }
+
+        /* ---------- S2 ---------- */
+        if (t > SC.s2[0] && t < SC.s2[1]) {
+          const u = t - SC.s2[0];
+          const zin = 1.25 - 0.25 * eo(seg(t, 7.2, 8.4)) + 0.18 * eio(seg(t, 11.0, 13.2));
+          tr($("#cam2"), `translate(540,1000) scale(${zin.toFixed(3)}) translate(-540,-1000)`);
+          $$("#bk2 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(u * 0.5 + i) * 30 + (seg(t, 11.2, 12.4) * 160) * (i % 3 - 1)).toFixed(1)},${(Math.cos(u * 0.4 + i) * 20).toFixed(1)})`));
+          op($("#rays2"), 0.35 + 0.25 * Math.sin(u * 1.3) + 0.3 * seg(t, 11.2, 12.2));
+          tr($("#rays2"), `translate(${(seg(t, 11.2, 12.4) * -180).toFixed(1)},0)`);
+          // аналық көбелек жұмыртқа салады
+          const inK = eo(seg(t, 7.5, 9.6)), outK = ei(seg(t, 10.3, 11.6));
+          const mx = lerp(lerp(1150, 600, inK), -250, outK), my = lerp(lerp(300, 800 + Math.sin(u * 3) * 12, inK), 200, outK);
+          bfSet($("#mom"), mx, my, 1, -10 + Math.sin(u * 2.4) * 8, flap(t, 5.5, 0.2));
+          op($("#mom"), 1);
+          const eggK = back(seg(t, 9.9, 10.35));
+          const wob = t > 11.7 && t < 12.95 ? Math.sin(t * 38) * (4 + 6 * seg(t, 11.7, 12.9)) : 0;
+          tr($("#egg"), `translate(540,950) scale(${(2.4 * eggK).toFixed(3)}) translate(0,60) rotate(${wob.toFixed(2)}) translate(0,-60)`);
+          op($("#egg"), seg(t, 9.85, 10.0));
+          $("#crack").setAttribute("stroke-dashoffset", (1 - eo(seg(t, 12.25, 12.7))).toFixed(3));
+          const pop = seg(t, 12.85, 13.6);
+          tr($("#eggTop"), `translate(${(-90 * eo(pop)).toFixed(1)},${(-120 * Math.sin(pop * Math.PI * 0.8) + 80 * pop * pop).toFixed(1)}) rotate(${(-80 * eo(pop)).toFixed(1)})`);
+          op($("#eggTop"), 1 - seg(t, 13.4, 13.7)); op($("#crack"), 1 - seg(t, 12.85, 12.9));
+          CH.forEach((c, i) => { const k = seg(t, 12.85, 13.9); const x = 540 + Math.cos(c.a) * c.v * k * 0.8, y = 940 + Math.sin(c.a) * c.v * k + 500 * k * k; tr(c.e, `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(c.rot * k).toFixed(1)})`); op(c.e, k > 0 && k < 1 ? 1 - k : 0); });
+          // нәресте жұлдызқұрт
+          const up = eo(seg(t, 13.0, 13.45)), out = eio(seg(t, 13.5, 14.5));
+          tr($("#baby"), `translate(${(6 + 70 * out).toFixed(1)},${(22 - 52 * up + 55 * out).toFixed(1)}) scale(.42)`);
+          const bpts = []; for (let i = 0; i < 5; i++) bpts.push({ x: -i * 34 * 1.25 * (1 - 0.6 * (1 - out)) + 0, y: i * 26 * (1 - out) + Math.max(0, Math.sin(t * 9 - i * 0.8)) * -8 * out, a: 0 });
+          catPose($("#babyC"), bpts, -25 * (1 - out) + Math.sin(t * 6) * 6, 1);
+          catFace($("#babyC"), t, 0.2, blinkAt(t, 1.1, 0.3), 0);
+          op($("#baby"), seg(t, 12.95, 13.0));
+        }
+
+        /* ---------- S3 ---------- */
+        if (t > SC.s3[0] && t < SC.s3[1]) {
+          const u = t - SC.s3[0];
+          const nightK = eio(seg(t, 17.05, 17.55)) * (1 - eio(seg(t, 18.1, 18.6)));
+          op($("#night3"), nightK); op($("#nightTint"), nightK * 0.45);
+          const sa = -Math.PI * (0.15 + 0.8 * seg(t, 16.6, 18.6));
+          tr($("#sun3"), `translate(${(540 + Math.cos(sa) * 460).toFixed(1)},${(560 + Math.sin(sa) * -1 * -420).toFixed(1)})`);
+          const ma = Math.PI * (1 - seg(t, 17.0, 18.6));
+          tr($("#moon3"), `translate(${(540 + Math.cos(ma) * 420).toFixed(1)},${(620 - Math.sin(ma) * 300).toFixed(1)})`);
+          $$("#stars3 .star").forEach((s, i) => op(s, 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))));
+          $$("#bk3 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(u * 0.5 + i) * 30).toFixed(1)},${(Math.cos(u * 0.6 + i) * 20).toFixed(1)})`));
+          const cz = 1.55 - 0.15 * eo(seg(t, 14.1, 15.2)) - 0.12 * eio(seg(t, 18.6, 19.4));
+          const fh = onEdge(headD3(t) - 120, 60);
+          tr($("#cam3"), `translate(560,980) scale(${cz.toFixed(3)}) translate(${(-540 - fh.x).toFixed(1)},${(-1180 - fh.y).toFixed(1)})`);
+          // тістеу іздері
+          BITES.forEach((b) => b.e.setAttribute("r", (b.r * eo(seg(t, b.t, b.t + 0.18))).toFixed(1)));
+          // жұлдызқұрт
+          const sc = catScale3(t), hd = headD3(t), n = 9, sp = 34 * 1.25 * sc;
+          const pts = []; for (let i = 0; i < n; i++) { const p = onEdge(hd - i * sp, 40 * sc); const hump = Math.max(0, Math.sin(u * 7.5 - i * 0.7)) * 14 * sc; pts.push({ x: p.x - 0, y: p.y - hump, a: p.a }); }
+          // сегменттерді масштабтау: әр сегментке scale қосамыз
+          const root = $("#cat3c"); root.querySelectorAll(".seg").forEach((s) => { const p = pts[+s.dataset.i]; tr(s, `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.a.toFixed(1)}) scale(${sc.toFixed(3)})`); });
+          const chew = Math.abs(Math.sin(t * 9.8)), happy = seg(t, 15.95, 16.15) * (1 - seg(t, 16.7, 16.9));
+          const h = pts[0]; tr(root.querySelector(".head"), `translate(${h.x.toFixed(1)},${(h.y - 6 * sc + Math.sin(t * 9.8) * 4 * sc).toFixed(1)}) rotate(${(h.a - 12 + Math.sin(t * 9.8) * 5).toFixed(1)}) scale(${(sc * (1 + 0.12 * happy)).toFixed(3)})`);
+          catFace(root, t, chew * (1 - happy) + happy * 1.2, blinkAt(t, 2.3), happy);
+        }
+
+        /* ---------- S4 ---------- */
+        if (t > SC.s4[0] && t < SC.s4[1]) {
+          const u = t - SC.s4[0];
+          $$("#stars4 .star").forEach((s, i) => op(s, 0.3 + 0.7 * Math.abs(Math.sin(t * 1.7 + i * 1.3))));
+          $$("#bk4 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(u * 0.4 + i) * 30).toFixed(1)},${(Math.cos(u * 0.5 + i) * 24).toFixed(1)})`));
+          const zoom = 1 + 0.55 * eio(seg(t, 24.2, 25.6)) - 0.55 * eio(seg(t, 26.6, 27.4));
+          tr($("#cam4"), `translate(540,860) scale(${zoom.toFixed(3)}) translate(-540,-860)`);
+          // жорғалап келу + J позасы
+          const walk = eo(seg(t, 19.5, 20.3)), jk = eio(seg(t, 20.35, 20.95)), sc = 0.8, sp = 34 * 1.25 * sc;
+          const pts = jPose(9, sp, jk).map((p, i) => ({ x: p.x - 420 * (1 - walk) + (1 - jk) * Math.max(0, Math.sin(u * 8 - i * 0.7)) * 0, y: p.y - (1 - jk) * Math.max(0, Math.sin(u * 8 - i * 0.7)) * 12 * (1 - walk > 0.02 ? 1 : 0), a: p.a }));
+          const root = $("#cat4c"); root.querySelectorAll(".seg").forEach((s) => { const p = pts[+s.dataset.i]; tr(s, `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.a.toFixed(1)}) scale(${sc})`); });
+          const hh = pts[0]; tr(root.querySelector(".head"), `translate(${hh.x.toFixed(1)},${hh.y.toFixed(1)}) rotate(${lerp(0, -40, jk).toFixed(1)}) scale(${sc})`);
+          catFace(root, t, 0.15, blinkAt(t, 2.0), seg(t, 20.9, 21.1));
+          // айналу: жұлдызқұрт жоғалады, қуыршақ өседі
+          const morph = eio(seg(t, 20.95, 21.75));
+          op($("#cat4"), 1 - morph);
+          tr($("#cat4"), `translate(${H4.x},${H4.y}) scale(${(1 - 0.35 * morph).toFixed(3)}) translate(${-H4.x},${-H4.y})`);
+          const sway = Math.sin(t * 1.6) * 3 * seg(t, 21.6, 22.2);
+          tr($("#chry4"), `translate(${H4.x},${H4.y - 2}) rotate(${sway.toFixed(2)})`);
+          tr($("#chry4s"), `scale(2,${(2 * (0.25 + 0.75 * morph)).toFixed(3)}) translate(0,150)`);
+          op($("#chry4"), morph);
+          op($("#glow4"), 0.55 * Math.sin(seg(t, 20.9, 22.2) * Math.PI) + 0.6 * seg(t, 24.3, 25.2) * (1 - seg(t, 26.7, 27.3)));
+          SP4.forEach((p) => { const k = seg(t, 21.0, 22.1); const R = p.v * eo(k); tr(p.e, `translate(${(540 + Math.cos(p.a) * R).toFixed(1)},${(860 + Math.sin(p.a) * R * 1.3).toFixed(1)})`); op(p.e, k > 0 && k < 1 ? 1 - k : 0); });
+          // ұйықтау: Zzz
+          const zk = seg(t, 21.9, 24.4);
+          ["#z1", "#z2", "#z3"].forEach((id, i) => { const ph = ((t - 21.9) * 0.6 + i * 0.33) % 1; const show = zk > 0 && zk < 1 ? 1 : 0; tr($(id), `translate(${(700 + ph * 90 + Math.sin(ph * 6) * 16).toFixed(1)},${(760 - ph * 260).toFixed(1)})`); op($(id), show * Math.sin(ph * Math.PI)); });
+          // ішіндегі өзгеріс (ғылыми визуализация)
+          const inK = eio(seg(t, 24.4, 25.4));
+          const inner = $("#ch4 .ch-inner"); op(inner, inK);
+          op($("#sci4"), inK * (1 - seg(t, 26.5, 27.0)));
+          const wing = eo(seg(t, 25.0, 26.6));
+          tr($("#ch4 .ch-wingL"), `translate(-4,0) scale(${(0.3 + 0.7 * wing).toFixed(3)}) translate(4,0)`);
+          tr($("#ch4 .ch-wingR"), `translate(4,0) scale(${(0.3 + 0.7 * wing).toFixed(3)}) translate(-4,0)`);
+          CELLS.forEach((c, i) => { const a = c.a + (t - 24) * c.w; const R = c.R * (1 - 0.65 * wing); tr(c.e, `translate(${(540 + Math.cos(a) * R).toFixed(1)},${(860 + Math.sin(a) * R * 1.2).toFixed(1)})`); });
+          tr($("#ch4 .ch-body"), `rotate(${(t > 26.2 ? Math.sin(t * 40) * 1.5 : 0).toFixed(2)})`);
+        }
+
+        /* ---------- S5 ---------- */
+        if (t > SC.s5[0] && t < SC.s5[1]) {
+          const u = t - SC.s5[0];
+          tr($("#rays5"), `rotate(${(t * 6).toFixed(1)})`);
+          $$("#bk5 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(u * 0.5 + i) * 40).toFixed(1)},${(-u * 20 + Math.cos(u + i) * 10).toFixed(1)})`));
+          $$("#s5 .fl5").forEach((f, i) => tr(f.firstElementChild, `rotate(${(Math.sin(t * 1.5 + i) * 7).toFixed(1)})`));
+          const pr = rng(5); $$("#pet5 .pt").forEach((p, i) => { const x0 = pr() * 1080, sp = 60 + pr() * 80, ph = pr() * 6; const y = ((pr() * 1920 + u * sp) % 2000) - 40; tr(p, `translate(${(x0 + Math.sin(u * 1.2 + ph) * 60).toFixed(1)},${y.toFixed(1)}) rotate(${(u * 90 + ph * 50).toFixed(1)})`); });
+          // қуыршақ: дірілдеп, мөлдір болып ашылады
+          const shake = t < 28.7 ? Math.sin(t * 34) * 2.5 * seg(t, 27.3, 27.8) : 0;
+          tr($("#shell5"), `translate(330,440) rotate(${shake.toFixed(2)})`);
+          op($("#ch5 .ch-inner"), 0.5 + 0.5 * seg(t, 27.1, 27.8));
+          op($("#ch5 .ch-body"), 1 - 0.65 * seg(t, 28.4, 28.9));
+          // көбелек шығады → қанат жазады → ұшады
+          const em = eo(seg(t, 28.4, 29.2)), unf = eio(seg(t, 29.1, 30.2)), fly = seg(t, 30.15, 31.6);
+          const hx = 330, hy = 440 + 240 + 1.6 * 120;
+          const path = (k) => ({ x: lerp(hx, 760, eio(k)) + Math.sin(k * 7) * 80 * k, y: lerp(hy, 940, eio(k)) - Math.sin(k * Math.PI) * 90 });
+          const P = fly > 0 ? path(fly) : { x: hx, y: hy - 80 * em + 40 };
+          const s = 0.55 + 0.35 * unf + 0.1 * fly;
+          const fl = fly > 0 ? flap(t, 4.5, 0.2) : 1;
+          bfSet($("#bf5"), P.x, P.y, s, fly > 0 ? Math.sin(t * 3) * 10 : 0, fl, 0.12 + 0.88 * unf);
+          // жиырылған қанат: жазылмай тұрғанда қысқа
+          $$("#bf5 .wl > .wflap, #bf5 .wr > .wflap").forEach((w) => { const v = 0.12 + 0.88 * unf; w.setAttribute("transform", `scale(${(fl * v).toFixed(3)},${(0.45 + 0.55 * unf).toFixed(3)})`); });
+          op($("#bf5"), seg(t, 28.35, 28.6));
+          const camS = 1.08 - 0.08 * eio(seg(t, 29.8, 31.0));
+          tr($("#cam5"), `translate(${lerp(330, 540, seg(t, 29.8, 31))},${lerp(1050, 960, seg(t, 29.8, 31))}) scale(${camS.toFixed(3)}) translate(${-lerp(330, 540, seg(t, 29.8, 31))},${-lerp(1050, 960, seg(t, 29.8, 31))})`);
+          TR5.forEach((p, i) => { const tt = t - p.lag; const k = seg(tt, 30.15, 31.6); const q = path(k); tr(p.e, `translate(${q.x.toFixed(1)},${(q.y + 30).toFixed(1)})`); op(p.e, k > 0 && k < 1 ? (1 - i / TR5.length) * 0.9 : 0); });
+        }
+
+        /* ---------- S6 ---------- */
+        if (t > SC.s6[0] && t < SC.s6[1]) {
+          const u = t - SC.s6[0];
+          $$("#bk6 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(u * 0.5 + i) * 30).toFixed(1)},${(Math.cos(u * 0.4 + i) * 20).toFixed(1)})`));
+          const T0 = [31.25, 31.85, 32.45, 33.05];
+          $$("#cards6 > g").forEach((g, i) => {
+            const k = back(seg(t, T0[i], T0[i] + 0.45)), x = +g.dataset.x, y = +g.dataset.y;
+            const glow = Math.max(0, Math.sin((t - 33.6 - i * 0.18) * 5)) * seg(t, 33.6, 33.7);
+            tr(g, `translate(${x + 150},${y + 145}) scale(${(k * (1 + 0.05 * glow)).toFixed(3)}) translate(-150,-145)`); op(g, seg(t, T0[i], T0[i] + 0.2));
+            const it = g.querySelector(".item");
+            if (i === 0) tr(it, `translate(150,125) rotate(${(Math.sin(t * 6) * 4).toFixed(1)})`);
+            if (i === 2) tr(it, `translate(150,125) rotate(${(Math.sin(t * 2) * 4).toFixed(1)})`);
+            if (i === 1) { const c = g.querySelector("#cc1"); const pts = []; for (let j = 0; j < 7; j++) pts.push({ x: -j * 42.5, y: -Math.max(0, Math.sin(t * 7 - j * 0.7)) * 10, a: 0 }); catPose(c, pts, Math.sin(t * 6) * 6, 1); catFace(c, t, 0.4 * Math.abs(Math.sin(t * 8)), blinkAt(t, 1.7), 0); }
+            if (i === 3) bfSet(g.querySelector(".cbf"), 0, Math.sin(t * 3) * 6, 1, 0, flap(t, 3.2, 0.25));
+          });
+          $$("#arrows6 path").forEach((p, i) => p.setAttribute("stroke-dashoffset", (1 - eo(seg(t, T0[i] + 0.4, T0[i] + 0.75))).toFixed(3)));
+          // көбелек камераға ұшып келеді
+          const zk = seg(t, 34.0, 35.15);
+          bfSet($("#bfz"), 540 + Math.sin(zk * 5) * 60, lerp(760, 1200, ei(zk)), 0.05 + 4.2 * ei(zk), Math.sin(t * 4) * 8, flap(t, 6, 0.15));
+          op($("#bfz"), seg(t, 33.95, 34.15));
+        }
+        $("#flash").style.opacity = (0.85 * Math.sin(seg(t, 34.75, 35.25) * Math.PI)).toFixed(3);
+
+        /* ---------- S7 ---------- */
+        if (t > SC.s7[0]) {
+          const u = t - SC.s7[0];
+          $$("#bk7 .bk").forEach((b, i) => tr(b, `translate(${(Math.sin(u * 0.5 + i) * 30).toFixed(1)},${(-u * 8 + Math.cos(u * 0.4 + i) * 20).toFixed(1)})`));
+          $$("#s7 .fl7").forEach((f, i) => tr(f.firstElementChild, `rotate(${(Math.sin(t * 1.5 + i) * 7).toFixed(1)})`));
+          const ink = eo(seg(t, 35.0, 35.9));
+          const sway = Math.sin(t * 1.4) * 0.8, breathe = 1 + Math.sin(t * 2.4) * 0.006;
+          const wave = Math.sin(seg(t, 38.5, 39.3) * Math.PI) * 2.5;
+          tr($("#teach7"), `translate(270,${(160 + 120 * (1 - ink)).toFixed(1)}) translate(270,804) rotate(${(sway + wave).toFixed(2)}) scale(${(1 + 0.03 * Math.sin(seg(t, 38.5, 39.0) * Math.PI)).toFixed(4)},${breathe.toFixed(4)}) translate(-270,-804)`);
+          op($("#teach7"), ink);
+          MINI.forEach((g, i) => { const a = t * (0.8 + i * 0.25) + i * 2.1; const side = i % 2 ? 1 : -1; bfSet(g, 540 + side * (350 + 70 * Math.sin(a)), 520 + i * 170 + Math.cos(a * 1.3) * 70, 1, Math.cos(a) * 20, flap(t + i, 5.5, 0.2)); op(g, seg(t, 35.4 + i * 0.3, 35.8 + i * 0.3)); });
+          $$("#bulbs7 .bulb").forEach((g, i) => { const k = back(seg(t, 39.8 + i * 0.22, 40.2 + i * 0.22)); tr(g, `translate(${g.dataset.x},${(+g.dataset.y + Math.sin(t * 2 + i) * 10).toFixed(1)}) scale(${(0.9 * k).toFixed(3)}) rotate(${(Math.sin(t * 2.5 + i) * 8).toFixed(1)})`); op(g, seg(t, 39.8 + i * 0.22, 39.95 + i * 0.22)); });
+        }
+        const bk = back(seg(t, 38.35, 38.8)), pulse = 1 + 0.06 * Math.max(0, Math.sin((t - 38.8) * 6)) * seg(t, 38.8, 38.9);
+        $("#btn").style.opacity = seg(t, 38.35, 38.5).toFixed(3); $("#btn").style.transform = `scale(${(bk * pulse).toFixed(3)})`;
+        $("#ctah").style.opacity = eo(seg(t, 35.6, 36.2)).toFixed(3); $("#ctah").style.transform = `translateY(${(20 * (1 - eo(seg(t, 35.6, 36.2)))).toFixed(1)}px)`;
+        $("#band").style.opacity = "1";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const proxy = { t: 0 };
+      tl.to(proxy, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0); draw(0);
+    </script>
+  </body>
+</html>
