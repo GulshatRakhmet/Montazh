@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Corm"; src: url("assets/fonts/CormorantGaramond.ttf"); font-weight: 300 700; }
+  @font-face { font-family: "Deva"; src: url("assets/fonts/NotoSansDevanagari.ttf"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #05070f; font-family: "Mont", sans-serif; color: #f1f5f9; }
+  #c { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 58%, rgba(245,196,81,0.28) 0%, rgba(139,92,246,0.25) 28%, rgba(16,23,42,0) 60%),
+      radial-gradient(ellipse 70% 40% at 20% 20%, rgba(139,92,246,0.3), transparent 70%),
+      radial-gradient(ellipse at 50% 50%, #131c36 0%, #0a0f1e 60%, #04060c 100%); }
+  canvas { position: absolute; inset: 0; }
+  .gold { background: linear-gradient(180deg, #fff3c4 0%, #f5c451 45%, #c98a1c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #kicker { position: absolute; top: 300px; width: 100%; text-align: center; font-weight: 700; font-size: 38px; letter-spacing: 0.32em; color: #a78bfa; }
+  #title { position: absolute; top: 370px; width: 100%; text-align: center; }
+  #title .a { font-weight: 900; font-size: 150px; line-height: 1; filter: drop-shadow(0 0 30px rgba(245,196,81,0.5)); }
+  #title .b { font-weight: 900; font-size: 92px; line-height: 1.1; margin-top: 10px; text-shadow: 0 0 40px rgba(139,92,246,0.7); }
+  #zero { position: absolute; top: 700px; width: 100%; text-align: center; font-weight: 900; font-size: 720px; line-height: 1;
+    filter: drop-shadow(0 0 40px rgba(245,196,81,0.8)) drop-shadow(0 0 120px rgba(245,160,40,0.5)); }
+  #deva { position: absolute; left: 110px; top: 1180px; font-family: "Deva"; font-weight: 700; font-size: 150px; color: rgba(245,196,81,0.35); transform: rotate(-12deg); }
+  #f1 { position: absolute; right: 90px; top: 820px; font-weight: 800; font-size: 54px; color: rgba(241,245,249,0.55); transform: rotate(8deg); }
+  #f2 { position: absolute; left: 80px; top: 860px; font-weight: 800; font-size: 48px; color: rgba(167,139,250,0.6); transform: rotate(-8deg); }
+  #bin { position: absolute; right: 100px; top: 1330px; font-family: monospace; font-size: 40px; color: rgba(167,139,250,0.5); transform: rotate(-6deg); }
+  #sub { position: absolute; top: 1560px; width: 100%; text-align: center; font-family: "Corm"; font-style: italic; font-weight: 600; font-size: 60px; color: #f6e7c8; }
+  #floor { position: absolute; left: -900px; top: 1460px; width: 2880px; height: 900px; transform-origin: 50% 0; transform: perspective(700px) rotateX(72deg);
+    background-image: linear-gradient(rgba(139,92,246,0.5) 2px, transparent 2px), linear-gradient(90deg, rgba(139,92,246,0.5) 2px, transparent 2px); background-size: 120px 120px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, transparent); mask-image: linear-gradient(180deg, transparent, #000 30%, transparent); }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 50%, transparent 55%, rgba(0,0,0,0.6) 100%); }
+</style>
+</head>
+<body>
+<div id="c">
+  <div id="floor"></div>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="deva">०</div>
+  <div id="f2">a × 0 = 0</div>
+  <div id="f1">a + 0 = a</div>
+  <div id="bin">01001110</div>
+  <div id="zero" class="gold">0</div>
+  <div id="kicker">МАТЕМАТИКА ТАРИХЫ</div>
+  <div id="title"><div class="a gold">НӨЛДІ</div><div class="b">КІМ ОЙЛАП<br />ТАПТЫ?</div></div>
+  <div id="sub">Брахмагупта · VII ғасыр</div>
+  <div id="vig"></div>
+</div>
+<script>
+  function rng(s){return function(){s|=0;s=(s+0x6d2b79f5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+  const r=rng(9), c=document.getElementById('cv').getContext('2d');
+  for(let i=0;i<220;i++){c.globalAlpha=0.3+r()*0.7;c.fillStyle=r()<0.3?'#f5c451':'#f1f5f9';c.beginPath();c.arc(r()*1080,r()*1920,0.8+r()*2,0,6.283);c.fill();}
+  for(let i=0;i<260;i++){const a=r()*6.283,R=300+r()*260,x=540+Math.cos(a)*R,y=1060+Math.sin(a)*R*0.3-Math.cos(a)*R*0.08;c.globalAlpha=0.4+r()*0.6;c.fillStyle=r()<0.2?'#fff':'#f5c451';c.beginPath();c.arc(x,y,1+r()*3,0,6.283);c.fill();}
+</script>
+</body>
+</html>
