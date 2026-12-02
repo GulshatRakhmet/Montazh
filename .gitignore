@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+.hyperframes/
+node_modules/
+Проект/nol/assets/audio/*.wav
