@@ -8,7 +8,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1430}
 #f{position:relative;width:1080px;height:1920px;overflow:hidden;
-  background:linear-gradient(180deg,#0a1230 0%,#14224a 38%,#3b3a52 62%,#a77e52 84%,#d8b27a 100%)}
+  background:#0b0d14}
+#vign{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 70%,rgba(0,0,0,.85) 100%)}
 .L{position:absolute;inset:0;will-change:transform,opacity}
 svg{position:absolute;left:0;top:0;overflow:visible}
 .title{position:absolute;left:70px;width:870px;text-align:center;font-family:H;font-weight:900;color:#fff;
@@ -18,12 +19,12 @@ svg{position:absolute;left:0;top:0;overflow:visible}
   font-size:30px;letter-spacing:6px;text-transform:uppercase}
 .sub{position:absolute;left:70px;width:870px;top:1190px;text-align:center;font-family:B;font-weight:600;color:#fff;
   font-size:50px;line-height:1.25;text-shadow:0 2px 6px rgba(0,0,0,.6),0 6px 26px rgba(0,0,0,.55)}
-.sub span{background:rgba(8,12,32,.58);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:4px 18px;border-radius:16px}
+.sub span{background:rgba(0,0,0,.5);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:4px 18px;border-radius:16px}
 .sub b{color:#f3c969;font-weight:600}
-.topfade{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(10,18,48,.95) 0%,rgba(10,18,48,.85) 45%,rgba(10,18,48,0) 100%)}
-.handle{position:absolute;left:0;width:1010px;top:1400px;text-align:center}
+.topfade{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.65) 45%,rgba(0,0,0,0) 100%)}
+.handle{position:absolute;left:0;width:1010px;top:1380px;text-align:center}
 .handle span{display:inline-block;font-family:B;font-weight:600;font-size:34px;color:#fff;padding:10px 30px;border-radius:40px;
-  background:rgba(10,18,48,.45);border:1.5px solid rgba(243,201,105,.55);letter-spacing:.5px}
+  background:rgba(0,0,0,.45);border:1.5px solid rgba(243,201,105,.55);letter-spacing:.5px}
 .handle span em{font-style:normal;color:#f3c969}
 .badge{position:absolute;left:0;width:1010px;text-align:center}
 .badge span{display:inline-block;font-family:H;font-weight:800;font-size:30px;color:#1a1208;background:#f3c969;padding:10px 26px;border-radius:12px;letter-spacing:3px}
@@ -35,8 +36,8 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 <div id="f">
   <div class="L" id="stars"></div>
   <div class="L" id="s1"></div><div class="L" id="s2"></div><div class="L" id="s3"></div>
-  <div class="L" id="s4"></div><div class="L" id="s5"></div><div class="L" id="s6"></div><div class="L" id="s7"></div>
-  <div class="L" id="txt"></div>
+  <div class="L" id="s4"></div><div class="L" id="s5"></div><div class="L" id="s6"></div><div class="L" id="s8"></div><div class="L" id="s7"></div>
+  <div id="vign"></div><div class="L" id="txt"></div>
   <div class="handle" id="handle"><span><em>@</em>zhusupovna.g</span></div>
   <div id="safe"><div style="left:0;right:0;top:0;height:220px"></div><div style="left:0;right:0;bottom:0;height:470px"></div><div style="right:0;width:140px;top:220px;bottom:470px"></div></div>
 </div>
@@ -141,12 +142,12 @@ function camel(id,pack){return `<g id="${id}">
  <circle cx="140" cy="-100" r="3" fill="#120a04"/></g>`}
 let dunes=(c,y,a,f,ph)=>{let d=`M-200,1920 L-200,${y}`;for(let x=-200;x<=1400;x+=20)d+=` L${x},${y+Math.sin(x/f+ph)*a}`;return `<path d="${d} L1400,1920Z" fill="${c}"/>`};
 $('s2').innerHTML=`<svg width="1080" height="1920"><defs><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset=".55" stop-color="#2b2f55"/><stop offset=".8" stop-color="#c98d55"/><stop offset="1" stop-color="#e9b97a"/></linearGradient></defs>
- <rect width="1080" height="1920" fill="url(#dsk)" opacity=".9"/>
+ <rect width="1080" height="1920" fill="#0b0d14"/>
  <circle id="moon" cx="800" cy="560" r="70" fill="#fbe9bf"/><circle cx="800" cy="560" r="130" fill="#fbe9bf" opacity=".12"/>
  <g id="d1">${dunes('#8a5f39',880,40,170,0)}</g><g id="d2">${dunes('#b07a46',960,55,230,2)}</g>
  <g id="car"></g>
  <g id="d3">${dunes('#d6a46a',1110,30,140,1)}</g></svg>
- <div class="kick" style="top:290px" id="s2k">Б.з.д. II ғасыр · Қытай</div><div class="title" style="top:340px" id="s2t"><i>Керуен</i> жолға шықты</div>
+ <div class="kick" style="top:290px" id="s2k">Шығыс → Батыс</div><div class="title" style="top:340px" id="s2t">Елестетіп<br><i>көріңізші…</i></div>
  <svg width="1080" height="1920" id="tags"></svg>`;
 const packs=[['#c2272d','#e0a526','#2a6db0'],['#2c8a5a','#c2272d','#f0e0b0'],['#e0a526','#6b2a8a','#c2272d'],['#2a6db0','#e0a526','#2c8a5a']];
 $('car').innerHTML=packs.map((p,i)=>`<g class="cm" data-i="${i}">${camel('c'+i,p)}</g>`).join('');
@@ -157,13 +158,13 @@ function icon(kind){
  if(kind==='paper')return `<g><rect x="-30" y="-24" width="60" height="48" rx="4" fill="#fbf3dc" stroke="#7b5a30" stroke-width="3"/><path d="M-18,-10 H18 M-18,0 H18 M-18,10 H8" stroke="#7b5a30" stroke-width="3"/></g>`;
  return `<g><path d="M-30,-10 H30 C30,16 16,26 0,26 C-16,26 -30,16 -30,-10Z" fill="#2c8a5a" stroke="#f4ead2" stroke-width="3"/><path d="M-10,-18 C-4,-26 -14,-32 -8,-40 M8,-18 C14,-26 4,-32 10,-40" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>`}
 $('s3').innerHTML=mapSVG('m3')+`<div class="topfade"></div><svg width="1080" height="1920" id="goods"></svg>
- <div class="kick" style="top:270px" id="s3k">Шығыс → Батыс</div><div class="title" style="top:320px;font-size:68px" id="s3t">Тауарлар <i>әлемге</i> тарады</div>`;
+ <div class="kick" style="top:270px" id="s3k">Жібек · шай · қағаз</div><div class="title" style="top:320px;font-size:68px" id="s3t">Тауарлар<br><i>жетпес еді</i></div>`;
 const G=[['silk','Жібек'],['paper','Қағаз'],['tea','Шай']];
-$('goods').innerHTML=G.map((g,i)=>`<g class="gd" data-i="${i}">${icon(g[0])}<text y="58" font-family="H" font-weight="800" font-size="30" fill="#fff" stroke="#3a2410" stroke-width="7" paint-order="stroke" text-anchor="middle">${g[1]}</text></g>`).join('');
+$('goods').innerHTML=`<g id="brk" opacity="0"><path d="M-40,-40 L40,40 M40,-40 L-40,40" stroke="#e04848" stroke-width="14" stroke-linecap="round"/></g>`+G.map((g,i)=>`<g class="gd" data-i="${i}">${icon(g[0])}<text y="58" font-family="H" font-weight="800" font-size="30" fill="#fff" stroke="#3a2410" stroke-width="7" paint-order="stroke" text-anchor="middle">${g[1]}</text></g>`).join('');
 
 // ---------- 4: города + 3D-реконструкция ----------
 $('s4').innerHTML=`<div class="L" id="s4map">${mapSVG('m4')}</div><div class="L" id="s4city" style="perspective:1400px"></div><div class="topfade" id="s4fade"></div>
- <div class="kick" style="top:270px" id="s4k">Қазақ жеріндегі қалалар</div><div class="title" style="top:320px;font-size:68px" id="s4t"><i>Отырар · Тараз</i><br>Түркістан</div>`;
+ <div class="kick" style="top:270px" id="s4k">Қазақ жеріндегі қалалар</div><div class="badge" style="top:258px;opacity:0" id="s4b"><span>БОЛЖАМ</span></div><div class="title" style="top:320px;font-size:68px" id="s4t"><i>Отырар · Тараз</i><br>Түркістан</div>`;
 $('m4extra').innerHTML=cityDots(['otr','tar','tur'],true);
 function bld(x,y,w,h,col,dome){let s=`<g><rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${col}"/><rect x="${x+w}" y="${y-h+14}" width="${w*.28}" height="${h-14}" fill="#000" opacity=".22" transform="skewY(-30) translate(0,${(x+w)*Math.tan(Math.PI/6)})"/>`;
  for(let i=0;i<Math.floor(w/34);i++)s+=`<path d="M${x+12+i*34},${y-h*.35} v-${h*.25} a9,9 0 0 1 18,0 v${h*.25}Z" fill="#3a2410" opacity=".6"/>`;
@@ -201,27 +202,36 @@ $('s5').innerHTML=svg(1080,1920,`
   ${[0,1,2,3].map(i=>`<path d="M-220,${10+i*12} C-160,${-14+i*12} -80,${-12+i*12} -30,${8+i*12}" stroke="#7b5a30" stroke-width="3" fill="none" opacity=".6"/><path d="M30,${8+i*12} C80,${-12+i*12} 160,${-14+i*12} 220,${10+i*12}" stroke="#7b5a30" stroke-width="3" fill="none" opacity=".6"/>`).join('')}
   <path id="page" d="M0,-6 C60,-36 170,-40 250,0 L250,66 C170,28 60,30 0,60Z" fill="#fbf3dc" stroke="#7b5a30" stroke-width="3"/></g>
  <g id="fly">${['∑','☉','◐','✦','π','∞'].map((c,i)=>`<text class="fl" data-i="${i}" font-family="B" font-weight="600" font-size="46" fill="#f3c969" text-anchor="middle">${c}</text>`).join('')}</g>`)+
- `<div class="kick" style="top:270px" id="s5k">Ғылым · Мәдениет</div><div class="title" style="top:320px;font-size:68px" id="s5t">Жолмен <i>білім</i> де жүрді</div>`;
+ `<div class="kick" style="top:270px" id="s5k">Ал ең қызығы…</div><div class="title" style="top:320px;font-size:68px" id="s5t">Тек тауар емес —<br><i>идеялар</i> да жүрді</div><svg width="1080" height="1920" id="chips"></svg>`;
+const CH=[['Ғылым','sci',250,650],['Білім','bil',250,750],['Дін','din',250,850],['Өнер','oner',250,950],['Жаңа идеялар','idea',560,985]];
 
 // ---------- 6: балама әлем ----------
 $('s6').innerHTML=`<div class="L" id="s6map" style="filter:grayscale(.85) brightness(.62) contrast(1.05)">${mapSVG('m6')}</div>
  <svg width="1080" height="1920" id="x6"></svg><div class="topfade"></div>
  <div class="badge" style="top:262px" id="s6b"><span>БОЛЖАМ · ТАРИХИ ФАКТ ЕМЕС</span></div>
- <div class="title" style="top:340px;font-size:66px" id="s6t">Жол болмаса —<br><i>байланыс әлсіз</i></div>`;
+ <div class="title" style="top:340px;font-size:66px" id="s6t">Сауда <i>баяулап</i>,<br>байланыс әлсірер еді</div>`;
+$('m6extra').innerHTML=[0,1,2,3,4].map(i=>`<circle class="sl" data-i="${i}" r="16" fill="#f3c969" stroke="#3a2410" stroke-width="4"/>`).join('');
+// ---------- 8: демек — әлем басқаша ----------
+$('s8').innerHTML=`<div class="L" id="s8a">${mapSVG('m8')}</div><div class="L" id="s8g" style="filter:grayscale(.9) brightness(.6)">${mapSVG('m8g')}</div><div class="topfade"></div>
+ <svg width="1080" height="1920" id="s8lab"><line id="s8line" x1="540" y1="560" x2="540" y2="1150" stroke="#f3c969" stroke-width="4" stroke-dasharray="10 10"/>
+ <g id="s8l1"><rect x="90" y="1080" width="380" height="64" rx="32" fill="rgba(0,0,0,.6)" stroke="#f3c969" stroke-width="2"/><text x="280" y="1123" font-family="B" font-weight="600" font-size="32" fill="#fff" text-anchor="middle">Шынайы тарих</text></g>
+ <g id="s8l2"><rect x="610" y="1080" width="300" height="64" rx="32" fill="#f3c969"/><text x="760" y="1123" font-family="H" font-weight="800" font-size="30" fill="#1a1208" text-anchor="middle">БОЛЖАМ</text></g></svg>
+ <div class="kick" style="top:270px" id="s8k">Демек…</div><div class="title" style="top:320px;font-size:66px" id="s8t">Әлем <i>мүлде басқаша</i><br>қалыптасар еді</div>`;
+$('m8extra').innerHTML=`<circle id="s8dot" r="18" fill="#fff3c4" stroke="#f3c969" stroke-width="6"/>`;
 
 // ---------- тексты/субтитры ----------
 $('txt').innerHTML=`<div class="sub" id="sub"></div>`;
 
 // ================= SEEK =================
 function vis(el,o,tf){el.style.opacity=o;if(tf!==undefined)el.style.transform=tf}
-function win(t,a,b,fi=.5,fo=.5){return Math.min(cl((t-a)/fi+ (a===0?1:0)),cl((b-t)/fo))}
+function win(t,a,b,fi=.5,fo=.5){return Math.min(cl((t-a+.2)/fi+(a===0?1:0)),cl((b+.25-t)/fo))}
 function cam(id,cx,cy,z,yc=860){$(id+'cam').setAttribute('transform',`translate(540,${yc}) scale(${z}) translate(${-cx},${-cy})`)}
 function routeDraw(id,p){const r=$(id+'route');const L=r.getTotalLength();r.style.strokeDasharray=`${L*p} ${L}`;if(p>=1)r.style.strokeDasharray='20 14'}
 function ptAt(id,p){const r=$(id+'route'),L=r.getTotalLength(),q=r.getPointAtLength(L*cl(p));return[q.x,q.y]}
 const [kX,kY]=P(68.5,42.8),[xX,xY]=P(108.9,34.3);
 
 window.seek=function(t){
- const S=T.s,E=[...S.slice(1),T.dur],dur=T.dur;
+ const Wn=T.win,K=['s1','s2','s3','s4','s5','s6','s7'],S=K.map(k=>Wn[k][0]),E=K.map(k=>Wn[k][1]),dur=T.dur,M=T.marks;
  const loc=i=>(t-S[i])/(E[i]-S[i]);
  // звезды
  document.querySelectorAll('.tw').forEach(c=>c.setAttribute('opacity',.35+.45*Math.sin(t*2+ +c.dataset.p)));
@@ -240,21 +250,24 @@ window.seek=function(t){
   document.querySelectorAll('.cm').forEach(g=>{const i=+g.dataset.i;const x=1150-l*900+i*-0+ i*230 - 0;const xx=1300+i*330-l*1500;const y=1040+Math.sin(t*5+i)*4;
     g.setAttribute('transform',`translate(${xx},${y}) scale(-1.25,1.25)`);
     g.querySelectorAll('.lg').forEach(lg=>lg.setAttribute('transform',`rotate(${Math.sin(t*6+ +lg.dataset.o)*14},-50,10)`))});
-  const tg=[['Жібек','#c2272d',9.5],['Шай','#2c8a5a',10.2],['Фарфор','#2a6db0',10.9]];
+  const tg=[];
   $('tags').innerHTML=tg.map(([s,c,at],i)=>{const p=cl((t-S[1]-(at-5)*(E[1]-S[1])/7)/.5);return `<g transform="translate(${190+i*300},${640}) scale(${back(p)})" opacity="${p}"><rect x="-120" y="-38" width="240" height="76" rx="38" fill="${c}"/><text y="13" font-family="H" font-weight="800" font-size="36" fill="#fff" text-anchor="middle">${s}</text></g>`}).join('');
   vis($('s2t'),cl((t-S[1]-.2)/.4),`translateY(${(1-eout((t-S[1]-.2)/.6))*30}px)`);vis($('s2k'),cl((t-S[1])/.4));}
  // --- 3
  {const o=win(t,S[2],E[2]),l=loc(2);vis($('s3'),o);
-  const e=ease(l);const p=.05+.9*e;const [px,py]=ptAt('m3',p);cam('m3',px,py,1.15,860);routeDraw('m3',cl(p+.03));
+  const e=eout(l/.62);const p=.05+.38*e;const [px,py]=ptAt('m3',p);cam('m3',px,py,1.15,860);routeDraw('m3',cl(p+.03));
+  const fall=cl((l-.6)/.3);const mk={silk:M.silk,paper:M.paper,tea:M.tea};
   document.querySelectorAll('.gd').forEach(g=>{const i=+g.dataset.i;const [gx,gy]=ptAt('m3',p-.012*i-.01);const sx=540+(gx-px)*1.15,sy=860+(gy-py)*1.15;
-   g.setAttribute('transform',`translate(${sx+(i-1)*120},${sy-110-Math.abs(i-1)*0+Math.sin(t*4+i)*8}) scale(${1.15*back((t-S[2]-i*.25)/.5)})`)});
+   g.setAttribute('transform',`translate(${sx+(i-1)*120-fall*60},${sy-110+Math.sin(t*4+i)*8*(1-fall)+fall*fall*140}) scale(${1.15*back((t-mk[G[i][0]])/.45)*(1-.4*fall)}) rotate(${fall*(i-1)*25})`);g.setAttribute('opacity',1-fall*.85)});
+  const bp=back((l-.55)/.15);$('brk').setAttribute('transform',`translate(${540+60},${860}) scale(${Math.max(0,bp)})`);$('brk').setAttribute('opacity',cl((l-.55)/.1));
   vis($('s3t'),cl((t-S[2]-.2)/.4));vis($('s3k'),cl((t-S[2])/.4));}
  // --- 4
  {const o=win(t,S[3],E[3]),l=loc(3);vis($('s4'),o);
   const z=.9+1.3*ease(l/.35);cam('m4',kX+(1-ease(l/.35))*300,kY,z,880);
-  document.querySelectorAll('#m4extra .cd').forEach((g,i)=>{const p=back((l-.12-i*.06)/.08);const[x,y]=P(C[g.dataset.k][0],C[g.dataset.k][1]);g.setAttribute('transform',`translate(${x},${y}) scale(${Math.max(0,p)/z*1.05})`)});
-  const cp=cl((l-.55)/.1);$('s4map').style.opacity=1-cp;$('s4city').style.opacity=cp;$('s4city').style.top='-130px';
-  const cl2=cl((l-.55)/.45);
+  document.querySelectorAll('#m4extra .cd').forEach((g,i)=>{const p=back((t-M[g.dataset.k])/.45);const[x,y]=P(C[g.dataset.k][0],C[g.dataset.k][1]);g.setAttribute('transform',`translate(${x},${y}) scale(${Math.max(0,p)/z*1.05})`)});
+  const gh=cl((t-M.ghost)/1.0);$('s4city').style.filter=`grayscale(${gh*.9}) brightness(${1-gh*.4}) blur(${gh*1.5}px)`;vis($('s4b'),gh,`scale(${back((t-M.ghost)/.5)})`);$('s4k').style.visibility=gh>0?'hidden':'visible';
+  const cp=cl((l-.5)/.1);$('s4map').style.opacity=1-cp;$('s4city').style.opacity=cp;$('s4city').style.top='-130px';
+  const cl2=cl((l-.5)/.5);
   $('cBack').style.transform=`translateX(${-cl2*40}px) scale(${1.05+cl2*.05})`;
   $('cGround').style.transform=`rotateX(${20-cl2*8}deg)`;$('cGround').style.transformOrigin='50% 1060px';
   $('cFront').style.transform=`translateX(${-cl2*110}px) scale(${1.0+cl2*.08})`;
@@ -269,13 +282,24 @@ window.seek=function(t){
   $('cons').style.strokeDashoffset=600*(1-cl(l/.6));
   $('arch').setAttribute('transform',`translate(${-l*20},0)`);
   document.querySelectorAll('.fl').forEach(f=>{const i=+f.dataset.i,q=(l*1.2+i/6)%1;f.setAttribute('x',150+i*140+Math.sin(t+i)*20);f.setAttribute('y',1100-q*520);f.setAttribute('opacity',Math.sin(q*Math.PI)*.9)});
+  $('chips').innerHTML=CH.map(([w,k,x,y],i)=>{const p=back((t-M[k])/.4),o=cl((t-M[k])/.25);const big=k==='idea';const wd=big?380:200;return `<g transform="translate(${x},${y-(1-cl((t-M[k])/.5))*60}) scale(${Math.max(0,p)})" opacity="${o}"><rect x="${-wd/2}" y="-34" width="${wd}" height="68" rx="34" fill="${big?'#f3c969':'rgba(0,0,0,.7)'}" stroke="#f3c969" stroke-width="3"/><text y="12" font-family="H" font-weight="800" font-size="${big?36:32}" fill="${big?'#1a1208':'#fff'}" text-anchor="middle">${w}</text></g>`}).join('');
   vis($('s5t'),cl((t-S[4]-.2)/.4));vis($('s5k'),cl((t-S[4])/.4));}
  // --- 6
  {const o=win(t,S[5],E[5]),l=loc(5);vis($('s6'),o);
   cam('m6',1300-l*120,330,.62+.05*l,860);const r=$('m6route');r.style.strokeDasharray=`${30*(1-l*.6)} ${60+l*160}`;r.style.opacity=1-.6*l;
   document.querySelectorAll('#m6cities .cd').forEach((g,i)=>g.style.opacity=1-cl((l-.2-i*.05)/.3)*.75);
   const xs=[[300,880],[560,840],[760,900]];$('x6').innerHTML=xs.map(([x,y],i)=>{const p=back((l-.25-i*.1)/.12);return `<g transform="translate(${x},${y}) scale(${Math.max(0,p)})"><path d="M-34,-34 L34,34 M34,-34 L-34,34" stroke="#e04848" stroke-width="12" stroke-linecap="round"/></g>`}).join('');
+  document.querySelectorAll('.sl').forEach(c=>{const i=+c.dataset.i;const q=t-S[5];const pos=(i*.2+ .18*(1-Math.exp(-q*.45))/.45*.5)%1;const[x,y]=ptAt('m6',pos);c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('opacity',.9-.6*l)});
   vis($('s6b'),cl((t-S[5])/.3),`scale(${back((t-S[5])/.5)})`);vis($('s6t'),cl((t-S[5]-.3)/.4));}
+ // --- 8
+ {const a=Wn.s8[0],b=Wn.s8[1],o=win(t,a,b),l=(t-a)/(b-a);vis($('s8'),o);
+  const z=.36+.06*ease(l);cam('m8',1330,300,z,860);cam('m8g',1330,300,z,860);routeDraw('m8',cl(l*2.2));
+  $('m8route').style.strokeWidth=7+4*Math.sin(t*5);
+  const sp=ease(cl((t-M.split)/.9));$('s8g').style.clipPath=`inset(0 0 0 ${100-50*sp}%)`;$('m8groute').style.strokeDasharray=`20 ${60+sp*120}`;
+  const[dx,dy]=ptAt('m8',1-cl(l*1.3)%1);$('s8dot').setAttribute('cx',dx);$('s8dot').setAttribute('cy',dy);$('s8dot').setAttribute('opacity',1-sp);
+  $('s8line').setAttribute('opacity',sp);$('s8l1').setAttribute('opacity',sp);$('s8l2').setAttribute('opacity',sp);
+  $('s8l1').setAttribute('transform',`translate(${-(1-sp)*40},0)`);$('s8l2').setAttribute('transform',`translate(${(1-sp)*40},0)`);
+  vis($('s8t'),cl((t-a-.2)/.4),`translateY(${(1-eout((t-a-.2)/.6))*30}px)`);vis($('s8k'),cl((t-a)/.4));}
  // --- 7
  {const o=cl((t-S[6])/.6),l=loc(6);vis($('s7'),o);const q=t-S[6];
   $('t7img').style.transform=`translateY(${(1-back(q/1))*120}px) scale(${.92+.08*back(q/1)+l*.03})`;
