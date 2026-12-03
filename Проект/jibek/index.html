@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:H;src:url(assets/fonts/Montserrat-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:H;src:url(assets/fonts/Montserrat-Black.ttf);font-weight:900}
+@font-face{font-family:B;src:url(assets/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:B;src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1430}
+#f{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:linear-gradient(180deg,#0a1230 0%,#14224a 38%,#3b3a52 62%,#a77e52 84%,#d8b27a 100%)}
+.L{position:absolute;inset:0;will-change:transform,opacity}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.title{position:absolute;left:70px;width:870px;text-align:center;font-family:H;font-weight:900;color:#fff;
+  font-size:76px;line-height:1.1;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.title i{font-style:normal;color:#f3c969}
+.kick{position:absolute;left:70px;width:870px;text-align:center;font-family:B;font-weight:600;color:#f3c969;
+  font-size:30px;letter-spacing:6px;text-transform:uppercase}
+.sub{position:absolute;left:70px;width:870px;top:1190px;text-align:center;font-family:B;font-weight:600;color:#fff;
+  font-size:50px;line-height:1.25;text-shadow:0 2px 6px rgba(0,0,0,.6),0 6px 26px rgba(0,0,0,.55)}
+.sub span{background:rgba(8,12,32,.58);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:4px 18px;border-radius:16px}
+.sub b{color:#f3c969;font-weight:600}
+.topfade{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(10,18,48,.95) 0%,rgba(10,18,48,.85) 45%,rgba(10,18,48,0) 100%)}
+.handle{position:absolute;left:0;width:1010px;top:1400px;text-align:center}
+.handle span{display:inline-block;font-family:B;font-weight:600;font-size:34px;color:#fff;padding:10px 30px;border-radius:40px;
+  background:rgba(10,18,48,.45);border:1.5px solid rgba(243,201,105,.55);letter-spacing:.5px}
+.handle span em{font-style:normal;color:#f3c969}
+.badge{position:absolute;left:0;width:1010px;text-align:center}
+.badge span{display:inline-block;font-family:H;font-weight:800;font-size:30px;color:#1a1208;background:#f3c969;padding:10px 26px;border-radius:12px;letter-spacing:3px}
+.lbl{font-family:B;font-weight:600}
+.city{font-family:H;font-weight:800}
+#safe{position:absolute;inset:0;display:none;pointer-events:none}
+#safe div{position:absolute;background:rgba(255,0,60,.16);outline:2px dashed rgba(255,60,90,.9)}
+</style></head><body>
+<div id="f">
+  <div class="L" id="stars"></div>
+  <div class="L" id="s1"></div><div class="L" id="s2"></div><div class="L" id="s3"></div>
+  <div class="L" id="s4"></div><div class="L" id="s5"></div><div class="L" id="s6"></div><div class="L" id="s7"></div>
+  <div class="L" id="txt"></div>
+  <div class="handle" id="handle"><span><em>@</em>zhusupovna.g</span></div>
+  <div id="safe"><div style="left:0;right:0;top:0;height:220px"></div><div style="left:0;right:0;bottom:0;height:470px"></div><div style="right:0;width:140px;top:220px;bottom:470px"></div></div>
+</div>
+<script>
+// ---------- тайминг (сек); после записи голоса подгоняется под фразы ----------
+const T = window.TIMING || {
+  dur:46,
+  s:[0,5,12,19,27,34,41],              // начало 7 кадров
+  subs:[                                  // [start,end,text]
+    [0.3,4.8,''],
+    [5.0,8.6,'Екі мың жыл бұрын <b>Қытайдан</b> батысқа керуендер аттанды'],
+    [8.6,12,'Түйелерге <b>жібек, шай</b>, фарфор артылды'],
+    [12,15.6,'<b>Жібек, қағаз, шай</b> Шығыстан Батысқа жетті'],
+    [15.6,19,'Батыстан шығысқа — <b>шыны, күміс, жүзім</b>'],
+    [19,22.8,'Жол бойында <b>Отырар, Тараз, Түркістан</b> өсті'],
+    [22.8,27,'Базарлар <b>саудагерлерге</b> толды'],
+    [27,30.6,'Жолмен тек тауар емес, <b>білім</b> де жүрді'],
+    [30.6,34,'Отырардан <b>әл-Фараби</b> шықты'],
+    [34,37.6,'Ал жол болмаса ше? Бұл — <b>болжам</b> ғана'],
+    [37.6,41,'Қалалар аз, <b>байланыс әлсіз</b> болар еді'],
+    [41.2,46,''],
+  ]
+};
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eout=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rng=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+const NS='http://www.w3.org/2000/svg';
+function svg(w,h,inner,attrs=''){return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${attrs}>${inner}</svg>`}
+
+// ---------- звёзды и песчинки ----------
+let st='';for(let i=0;i<110;i++){const x=rng()*1080,y=rng()*1100,r=rng()*2+.6;st+=`<circle class="tw" cx="${x}" cy="${y}" r="${r}" fill="#fff" data-p="${rng()*6}"/>`}
+let dust='';for(let i=0;i<60;i++){dust+=`<circle class="du" r="${rng()*2.4+1}" fill="#f3d9a0" data-x="${rng()*1080}" data-y="${rng()*1920}" data-v="${rng()*40+15}" data-p="${rng()*6}"/>`}
+$('stars').innerHTML=svg(1080,1920,st+dust);
+
+// ---------- карта (мир-координаты) ----------
+const P=(lon,lat)=>[(lon-25)*30,(47-lat)*40];
+const C={xian:[108.9,34.3,'Чанъань'],dun:[94.7,40.1,'Дунхуан'],kas:[76,39.5,'Қашқар'],tar:[71.4,42.9,'Тараз'],
+ otr:[68.3,42.85,'Отырар'],tur:[68.25,43.3,'Түркістан'],sam:[67,39.65,'Самарқан'],mer:[61.8,37.6,'Мерв'],bag:[44.4,33.3,'Бағдат'],kon:[29,41,'Константинополь']};
+const route=['xian','dun','kas','tar','otr','sam','mer','bag','kon'];
+function poly(pts){return pts.map(p=>P(...p).join(',')).join(' ')}
+const casp=[[47,46.8],[50,47],[53,46.5],[53.2,44.5],[51,42],[54,40.5],[53.8,37.4],[51,36.8],[49,37.5],[49.5,40],[48.5,42.5],[47,44]];
+const aral=[[58.5,46.3],[61.3,46.4],[61.8,44.6],[60.5,43.6],[58.4,44.3]];
+const black=[[28,41.3],[30,46.6],[34,46],[38,47],[41.5,42],[38,40.9],[33,42],[29,41.1]];
+const medi=[[25,37],[30,36.3],[36,36.6],[35.5,33],[34.5,31.5],[25,31],[25,31]];
+let mapBg=`<defs>
+ <radialGradient id="parch" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#f1dfb6"/><stop offset=".7" stop-color="#dcc08a"/><stop offset="1" stop-color="#a98451"/></radialGradient>
+ <filter id="rough"><feTurbulence baseFrequency=".035" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect x="-600" y="-900" width="3800" height="2600" fill="url(#parch)"/>
+<rect x="-600" y="-900" width="3800" height="2600" filter="url(#rough)"/>
+<g fill="#7fa3a8" fill-opacity=".55" stroke="#5d4426" stroke-width="2.5">
+ <polygon points="${poly(casp)}"/><polygon points="${poly(aral)}"/><polygon points="${poly(black)}"/><polygon points="${poly(medi)}"/></g>
+<g font-family="B" font-weight="500" font-style="italic" fill="#3d5a60" font-size="24" text-anchor="middle">
+ <text x="${P(51,41)[0]}" y="${P(51,41)[1]}">Каспий</text><text x="${P(60,47.6)[0]}" y="${P(60,47.6)[1]}">Арал</text>
+ <text x="${P(34.5,44)[0]}" y="${P(34.5,44)[1]}">Қара теңіз</text></g>`;
+// горы и пустыня
+function mount(lon,lat,s=1){const [x,y]=P(lon,lat);return `<path d="M${x-26*s},${y+16*s} L${x},${y-22*s} L${x+26*s},${y+16*s}Z" fill="#a17c4c" stroke="#5d4426" stroke-width="2"/><path d="M${x-8*s},${y-10*s} L${x},${y-22*s} L${x+8*s},${y-10*s}Z" fill="#f4ead2"/>`}
+for(let i=0;i<9;i++)mapBg+=mount(74.5+i*1.3,42.3-(i%2)*.6,1.1);
+for(let i=0;i<4;i++)mapBg+=mount(72.5+i*.8,38.5+(i%2)*.5,.9);
+for(let i=0;i<8;i++)mapBg+=mount(36+i*1.6,38.5+(i%3)*.4,.8);
+let des='';for(let i=0;i<120;i++){const[x,y]=P(78+rng()*10,37.2+rng()*3);des+=`<circle cx="${x}" cy="${y}" r="2" fill="#8a6a3c" opacity=".5"/>`}
+mapBg+=des+`<text x="${P(83,38.2)[0]}" y="${P(83,38.2)[1]}" font-family="B" font-style="italic" font-size="24" fill="#6b4e2a" text-anchor="middle">Тақламакан</text>
+<text x="${P(80,44)[0]}" y="${P(80,44)[1]}" font-family="B" font-style="italic" font-size="24" fill="#6b4e2a" text-anchor="middle">Тәңіртау</text>`;
+// компас
+const [cx0,cy0]=P(100,45);
+mapBg+=`<g transform="translate(${cx0},${cy0})" opacity=".8"><circle r="58" fill="none" stroke="#5d4426" stroke-width="3"/><path d="M0,-74 L10,0 L0,74 L-10,0Z M-74,0 L0,10 L74,0 L0,-10Z" fill="#7b5a30"/><text y="-82" font-family="H" font-weight="800" font-size="24" fill="#5d4426" text-anchor="middle">С</text></g>`;
+const rp=route.map(k=>P(C[k][0],C[k][1]));
+let rd=`M${rp[0]}`;for(let i=1;i<rp.length;i++){const a=rp[i-1],b=rp[i];rd+=` Q${(a[0]+b[0])/2+(i%2?20:-20)},${(a[1]+b[1])/2+(i%2?-30:30)} ${b}`}
+const OFF={tur:[-60,-16],otr:[-40,62],tar:[30,-20]};function cityDots(keys,big){return keys.map(k=>{const[x,y]=P(C[k][0],C[k][1]);const s=big?1.6:1;const o=big?(OFF[k]||[0,-20]):[0,-20];return `<g class="cd" data-k="${k}" transform="translate(${x},${y})"><circle r="${11*s}" fill="#8b1e1e" stroke="#f4ead2" stroke-width="${3*s}"/><text x="${o[0]*s}" y="${o[1]*s}" font-family="H" font-weight="800" font-size="${30*s}" fill="#3a2410" text-anchor="middle" stroke="#efdcae" stroke-width="${6*s}" paint-order="stroke">${C[k][2]}</text></g>`}).join('')}
+function mapSVG(id){return `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g id="${id}cam">${mapBg}
+ <path id="${id}route" d="${rd}" fill="none" stroke="#8b1e1e" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 14"/>
+ <g id="${id}cities">${cityDots(route.filter(k=>!['otr','tar'].includes(k)&&!(id==='m4'&&k==='sam')),false)}</g>
+ <g id="${id}extra"></g></g></svg>`}
+
+// ---------- 1 и 7: ұстаз ----------
+function teacherScene(id){return `
+ <svg width="1080" height="1920"><defs><radialGradient id="${id}halo"><stop offset="0" stop-color="#f3c969" stop-opacity=".55"/><stop offset=".6" stop-color="#f3c969" stop-opacity=".12"/><stop offset="1" stop-color="#f3c969" stop-opacity="0"/></radialGradient></defs>
+ <g id="${id}map" opacity=".0">${'' }</g>
+ <circle id="${id}h" cx="505" cy="900" r="430" fill="url(#${id}halo)"/>
+ <g id="${id}ring" transform="translate(505,900)"><circle r="330" fill="none" stroke="#f3c969" stroke-width="3" stroke-dasharray="4 14"/><circle r="352" fill="none" stroke="#f3c969" stroke-opacity=".4" stroke-width="1.5"/>
+ ${Array.from({length:12},(_,i)=>`<circle cx="${Math.cos(i*Math.PI/6)*352}" cy="${Math.sin(i*Math.PI/6)*352}" r="6" fill="#f3c969"/>`).join('')}</g></svg>
+ <img id="${id}img" src="assets/img/teacher.png" style="position:absolute;width:560px;left:225px;top:590px;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 98%)">`}
+$('s1').innerHTML=`<div class="L" id="s1m" style="opacity:.22;-webkit-mask-image:radial-gradient(ellipse 60% 45% at 50% 45%,#000 40%,transparent 100%)">${mapSVG('m1')}</div>`+teacherScene('t1')+
+ `<div class="kick" style="top:270px" id="s1k">Тарихи сұрақ</div><div class="title" style="top:320px" id="s1t">Егер Ұлы <i>Жібек жолы</i><br>болмағанда ше?</div>`;
+$('s7').innerHTML=teacherScene('t7')+`<div class="title" style="top:280px;font-size:70px" id="s7t">Тарихты кейде<br><i>бір ғана жол</i><br>өзгерте алады!</div>`;
+
+// ---------- 2: керуен в пустыне ----------
+function camel(id,pack){return `<g id="${id}">
+ <g class="lg" data-o="0"><rect x="-58" y="10" width="12" height="96" rx="5" fill="#3a2614"/></g>
+ <g class="lg" data-o="1.6"><rect x="-34" y="10" width="12" height="96" rx="5" fill="#2c1c0e"/></g>
+ <g class="lg" data-o="3.1"><rect x="36" y="10" width="12" height="96" rx="5" fill="#3a2614"/></g>
+ <g class="lg" data-o="4.7"><rect x="58" y="10" width="12" height="96" rx="5" fill="#2c1c0e"/></g>
+ <path d="M-80,10 C-90,-20 -70,-40 -40,-42 C-30,-80 10,-82 18,-44 C40,-46 70,-40 80,-10 C84,14 60,26 30,26 L-50,26 C-70,26 -78,20 -80,10Z" fill="#5a3b1e"/>
+ <path d="M70,-14 C96,-30 104,-70 112,-96 C114,-108 132,-112 142,-100 L156,-92 C160,-86 154,-80 146,-82 L132,-84 C124,-60 112,-20 86,4Z" fill="#5a3b1e"/>
+ <rect x="-36" y="-92" width="50" height="34" rx="6" fill="${pack[0]}"/><rect x="-40" y="-70" width="58" height="40" rx="8" fill="${pack[1]}"/>
+ <circle cx="-30" cy="-50" r="16" fill="${pack[2]}"/><path d="M-50,-34 L28,-34" stroke="#f3c969" stroke-width="4"/>
+ <circle cx="140" cy="-100" r="3" fill="#120a04"/></g>`}
+let dunes=(c,y,a,f,ph)=>{let d=`M-200,1920 L-200,${y}`;for(let x=-200;x<=1400;x+=20)d+=` L${x},${y+Math.sin(x/f+ph)*a}`;return `<path d="${d} L1400,1920Z" fill="${c}"/>`};
+$('s2').innerHTML=`<svg width="1080" height="1920"><defs><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset=".55" stop-color="#2b2f55"/><stop offset=".8" stop-color="#c98d55"/><stop offset="1" stop-color="#e9b97a"/></linearGradient></defs>
+ <rect width="1080" height="1920" fill="url(#dsk)" opacity=".9"/>
+ <circle id="moon" cx="800" cy="560" r="70" fill="#fbe9bf"/><circle cx="800" cy="560" r="130" fill="#fbe9bf" opacity=".12"/>
+ <g id="d1">${dunes('#8a5f39',880,40,170,0)}</g><g id="d2">${dunes('#b07a46',960,55,230,2)}</g>
+ <g id="car"></g>
+ <g id="d3">${dunes('#d6a46a',1110,30,140,1)}</g></svg>
+ <div class="kick" style="top:290px" id="s2k">Б.з.д. II ғасыр · Қытай</div><div class="title" style="top:340px" id="s2t"><i>Керуен</i> жолға шықты</div>
+ <svg width="1080" height="1920" id="tags"></svg>`;
+const packs=[['#c2272d','#e0a526','#2a6db0'],['#2c8a5a','#c2272d','#f0e0b0'],['#e0a526','#6b2a8a','#c2272d'],['#2a6db0','#e0a526','#2c8a5a']];
+$('car').innerHTML=packs.map((p,i)=>`<g class="cm" data-i="${i}">${camel('c'+i,p)}</g>`).join('');
+
+// ---------- 3: карта, товары на запад ----------
+function icon(kind){
+ if(kind==='silk')return `<g><rect x="-34" y="-20" width="68" height="40" rx="8" fill="#c2272d"/><ellipse cx="34" cy="0" rx="9" ry="20" fill="#e0474d"/><path d="M-34,-6 C-10,6 10,-14 34,0" stroke="#f3c969" stroke-width="4" fill="none"/></g>`;
+ if(kind==='paper')return `<g><rect x="-30" y="-24" width="60" height="48" rx="4" fill="#fbf3dc" stroke="#7b5a30" stroke-width="3"/><path d="M-18,-10 H18 M-18,0 H18 M-18,10 H8" stroke="#7b5a30" stroke-width="3"/></g>`;
+ return `<g><path d="M-30,-10 H30 C30,16 16,26 0,26 C-16,26 -30,16 -30,-10Z" fill="#2c8a5a" stroke="#f4ead2" stroke-width="3"/><path d="M-10,-18 C-4,-26 -14,-32 -8,-40 M8,-18 C14,-26 4,-32 10,-40" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>`}
+$('s3').innerHTML=mapSVG('m3')+`<div class="topfade"></div><svg width="1080" height="1920" id="goods"></svg>
+ <div class="kick" style="top:270px" id="s3k">Шығыс → Батыс</div><div class="title" style="top:320px;font-size:68px" id="s3t">Тауарлар <i>әлемге</i> тарады</div>`;
+const G=[['silk','Жібек'],['paper','Қағаз'],['tea','Шай']];
+$('goods').innerHTML=G.map((g,i)=>`<g class="gd" data-i="${i}">${icon(g[0])}<text y="58" font-family="H" font-weight="800" font-size="30" fill="#fff" stroke="#3a2410" stroke-width="7" paint-order="stroke" text-anchor="middle">${g[1]}</text></g>`).join('');
+
+// ---------- 4: города + 3D-реконструкция ----------
+$('s4').innerHTML=`<div class="L" id="s4map">${mapSVG('m4')}</div><div class="L" id="s4city" style="perspective:1400px"></div><div class="topfade" id="s4fade"></div>
+ <div class="kick" style="top:270px" id="s4k">Қазақ жеріндегі қалалар</div><div class="title" style="top:320px;font-size:68px" id="s4t"><i>Отырар · Тараз</i><br>Түркістан</div>`;
+$('m4extra').innerHTML=cityDots(['otr','tar','tur'],true);
+function bld(x,y,w,h,col,dome){let s=`<g><rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${col}"/><rect x="${x+w}" y="${y-h+14}" width="${w*.28}" height="${h-14}" fill="#000" opacity=".22" transform="skewY(-30) translate(0,${(x+w)*Math.tan(Math.PI/6)})"/>`;
+ for(let i=0;i<Math.floor(w/34);i++)s+=`<path d="M${x+12+i*34},${y-h*.35} v-${h*.25} a9,9 0 0 1 18,0 v${h*.25}Z" fill="#3a2410" opacity=".6"/>`;
+ if(dome)s+=`<path d="M${x+w*.15},${y-h} a${w*.35},${w*.38} 0 0 1 ${w*.7},0Z" fill="#2f8fa3"/><path d="M${x+w*.5},${y-h-w*.38} v-22" stroke="#f3c969" stroke-width="4"/>`;
+ return s+'</g>'}
+function stall(x,y,c){return `<g><rect x="${x}" y="${y-60}" width="120" height="60" fill="#7b5230"/><path d="M${x-10},${y-60} L${x+130},${y-60} L${x+110},${y-100} L${x+10},${y-100}Z" fill="${c}"/><path d="M${x+10},${y-100} l12,40 M${x+40},${y-100} l6,40 M${x+70},${y-100} l0,40 M${x+100},${y-100} l-8,40" stroke="#fff" stroke-width="7" opacity=".7"/><circle cx="${x+30}" cy="${y-20}" r="12" fill="#e0a526"/><circle cx="${x+60}" cy="${y-18}" r="12" fill="#c2272d"/><circle cx="${x+90}" cy="${y-20}" r="12" fill="#2c8a5a"/></g>`}
+function person(x,y,c,s=1){return `<g class="pp" transform="translate(${x},${y}) scale(${s})"><path d="M-18,0 L-14,-60 C-14,-74 14,-74 14,-60 L18,0Z" fill="${c}"/><circle cy="-84" r="14" fill="#c98d63"/><path d="M-16,-90 C-16,-110 16,-110 16,-90Z" fill="#f4ead2"/></g>`}
+$('s4city').innerHTML=`
+ <div class="L" id="cBack">${svg(1080,1920,`<rect y="0" width="1080" height="1920" fill="#000" opacity="0"/>
+   <path d="M-100,1010 L1180,1010 L1180,1060 L-100,1060Z" fill="#8a5f39"/>
+   ${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${-80+i*150}" y="955" width="70" height="60" fill="#a8774a"/>`).join('')}
+   ${bld(90,1010,180,210,'#c79a62',true)}${bld(420,1010,240,300,'#d2a66c',true)}${bld(760,1010,160,190,'#c08f58',false)}
+   <rect x="690" y="640" width="36" height="370" fill="#b8865a"/><path d="M682,640 h52 l-26,-40Z" fill="#2f8fa3"/>`)}</div>
+ <div class="L" id="cGround">${svg(1080,1920,`<path d="M-200,1060 L1280,1060 L1280,1920 L-200,1920Z" fill="#d9ab6f"/>`)}</div>
+ <div class="L" id="cFront">${svg(1080,1920,`${stall(60,1240,'#c2272d')}${stall(400,1260,'#2a6db0')}${stall(730,1230,'#e0a526')}
+   ${person(240,1300,'#6b2a8a')}${person(330,1310,'#2c8a5a',.95)}${person(620,1320,'#c2272d')}${person(910,1300,'#2a6db0',1.05)}
+   <g id="cCamel" transform="translate(-200,1250) scale(.8)">${camel('cc',packs[1])}</g>`)}</div>`;
+
+// ---------- 5: наука ----------
+let stars5='';const cons=[[200,560],[300,500],[420,540],[520,470],[640,520]];
+$('s5').innerHTML=svg(1080,1920,`
+ <defs><radialGradient id="lamp"><stop offset="0" stop-color="#f3c969" stop-opacity=".5"/><stop offset="1" stop-color="#f3c969" stop-opacity="0"/></radialGradient></defs>
+ <path id="cons" d="M${cons.join(' L')}" stroke="#f3c969" stroke-width="2" fill="none" stroke-dasharray="600"/>
+ ${cons.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#fff"/>`).join('')}
+ <g id="arch" opacity=".55"><path d="M120,1180 V840 C120,700 260,620 300,600 C340,620 480,700 480,840 V1180" fill="none" stroke="#c79a62" stroke-width="18"/>
+  <path d="M560,1180 V860 C560,740 680,670 715,650 C750,670 870,740 870,860 V1180" fill="none" stroke="#c79a62" stroke-width="18"/></g>
+ <circle cx="505" cy="900" r="380" fill="url(#lamp)"/>
+ <g id="astro" transform="translate(720,780)"><circle r="150" fill="#b8863a" stroke="#f3c969" stroke-width="6"/><circle r="128" fill="#1a2348"/>
+  ${Array.from({length:24},(_,i)=>`<line x1="${Math.cos(i*Math.PI/12)*128}" y1="${Math.sin(i*Math.PI/12)*128}" x2="${Math.cos(i*Math.PI/12)*112}" y2="${Math.sin(i*Math.PI/12)*112}" stroke="#f3c969" stroke-width="3"/>`).join('')}
+  <g id="rete"><circle r="90" fill="none" stroke="#f3c969" stroke-width="5"/><circle cx="20" r="62" fill="none" stroke="#f3c969" stroke-width="3"/><path d="M-110,0 H110 M0,-110 V110" stroke="#f3c969" stroke-width="3"/><path d="M0,-100 L8,0 L0,100 L-8,0Z" fill="#f3c969"/></g>
+  <circle r="10" fill="#f3c969"/><circle cy="-166" r="20" fill="none" stroke="#f3c969" stroke-width="6"/></g>
+ <g id="book" transform="translate(360,1060)">
+  <path d="M-250,0 C-170,-40 -60,-36 0,-6 L0,60 C-60,30 -170,28 -250,66Z" fill="#f4ead2" stroke="#7b5a30" stroke-width="4"/>
+  <path d="M250,0 C170,-40 60,-36 0,-6 L0,60 C60,30 170,28 250,66Z" fill="#efe0bb" stroke="#7b5a30" stroke-width="4"/>
+  ${[0,1,2,3].map(i=>`<path d="M-220,${10+i*12} C-160,${-14+i*12} -80,${-12+i*12} -30,${8+i*12}" stroke="#7b5a30" stroke-width="3" fill="none" opacity=".6"/><path d="M30,${8+i*12} C80,${-12+i*12} 160,${-14+i*12} 220,${10+i*12}" stroke="#7b5a30" stroke-width="3" fill="none" opacity=".6"/>`).join('')}
+  <path id="page" d="M0,-6 C60,-36 170,-40 250,0 L250,66 C170,28 60,30 0,60Z" fill="#fbf3dc" stroke="#7b5a30" stroke-width="3"/></g>
+ <g id="fly">${['∑','☉','◐','✦','π','∞'].map((c,i)=>`<text class="fl" data-i="${i}" font-family="B" font-weight="600" font-size="46" fill="#f3c969" text-anchor="middle">${c}</text>`).join('')}</g>`)+
+ `<div class="kick" style="top:270px" id="s5k">Ғылым · Мәдениет</div><div class="title" style="top:320px;font-size:68px" id="s5t">Жолмен <i>білім</i> де жүрді</div>`;
+
+// ---------- 6: балама әлем ----------
+$('s6').innerHTML=`<div class="L" id="s6map" style="filter:grayscale(.85) brightness(.62) contrast(1.05)">${mapSVG('m6')}</div>
+ <svg width="1080" height="1920" id="x6"></svg><div class="topfade"></div>
+ <div class="badge" style="top:262px" id="s6b"><span>БОЛЖАМ · ТАРИХИ ФАКТ ЕМЕС</span></div>
+ <div class="title" style="top:340px;font-size:66px" id="s6t">Жол болмаса —<br><i>байланыс әлсіз</i></div>`;
+
+// ---------- тексты/субтитры ----------
+$('txt').innerHTML=`<div class="sub" id="sub"></div>`;
+
+// ================= SEEK =================
+function vis(el,o,tf){el.style.opacity=o;if(tf!==undefined)el.style.transform=tf}
+function win(t,a,b,fi=.5,fo=.5){return Math.min(cl((t-a)/fi+ (a===0?1:0)),cl((b-t)/fo))}
+function cam(id,cx,cy,z,yc=860){$(id+'cam').setAttribute('transform',`translate(540,${yc}) scale(${z}) translate(${-cx},${-cy})`)}
+function routeDraw(id,p){const r=$(id+'route');const L=r.getTotalLength();r.style.strokeDasharray=`${L*p} ${L}`;if(p>=1)r.style.strokeDasharray='20 14'}
+function ptAt(id,p){const r=$(id+'route'),L=r.getTotalLength(),q=r.getPointAtLength(L*cl(p));return[q.x,q.y]}
+const [kX,kY]=P(68.5,42.8),[xX,xY]=P(108.9,34.3);
+
+window.seek=function(t){
+ const S=T.s,E=[...S.slice(1),T.dur],dur=T.dur;
+ const loc=i=>(t-S[i])/(E[i]-S[i]);
+ // звезды
+ document.querySelectorAll('.tw').forEach(c=>c.setAttribute('opacity',.35+.45*Math.sin(t*2+ +c.dataset.p)));
+ document.querySelectorAll('.du').forEach(c=>{const x=(+c.dataset.x - t*c.dataset.v+2160)%1080,y=+c.dataset.y+Math.sin(t+ +c.dataset.p)*12;c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('opacity',.35)});
+ // --- 1
+ {const o=win(t,S[0],E[0],.4,.6),l=loc(0);vis($('s1'),o,`scale(${1.06-.06*eout(l*1.5)})`);
+  cam('m1',1300-300*l,300,.42+.08*l,880);routeDraw('m1',cl(l*1.2));
+  $('t1img').style.transform=`translateY(${(1-back(t/0.9))*140}px) scale(${.9+.1*back(t/.9)})`;$('t1img').style.opacity=cl(t/.4);
+  $('t1ring').setAttribute('transform',`translate(505,900) rotate(${t*14}) scale(${.6+.4*eout(t/1)})`);
+  $('t1h').setAttribute('r',400+20*Math.sin(t*3));
+  vis($('s1t'),cl((t-.15)/.4),`translateY(${(1-eout((t-.15)/.6))*40}px)`);vis($('s1k'),cl((t-.05)/.4));}
+ // --- 2
+ {const o=win(t,S[1],E[1]),l=loc(1);vis($('s2'),o,`scale(${1.08-.08*l})`);
+  $('d1').setAttribute('transform',`translate(${-l*60},0)`);$('d2').setAttribute('transform',`translate(${-l*140},0)`);$('d3').setAttribute('transform',`translate(${-l*260},0)`);
+  $('moon').setAttribute('cy',560+l*30);
+  document.querySelectorAll('.cm').forEach(g=>{const i=+g.dataset.i;const x=1150-l*900+i*-0+ i*230 - 0;const xx=1300+i*330-l*1500;const y=1040+Math.sin(t*5+i)*4;
+    g.setAttribute('transform',`translate(${xx},${y}) scale(-1.25,1.25)`);
+    g.querySelectorAll('.lg').forEach(lg=>lg.setAttribute('transform',`rotate(${Math.sin(t*6+ +lg.dataset.o)*14},-50,10)`))});
+  const tg=[['Жібек','#c2272d',6.2],['Шай','#2c8a5a',6.9],['Фарфор','#2a6db0',7.6]];
+  $('tags').innerHTML=tg.map(([s,c,at],i)=>{const p=cl((t-S[1]-(at-5)*(E[1]-S[1])/7)/.5);return `<g transform="translate(${190+i*300},${640}) scale(${back(p)})" opacity="${p}"><rect x="-120" y="-38" width="240" height="76" rx="38" fill="${c}"/><text y="13" font-family="H" font-weight="800" font-size="36" fill="#fff" text-anchor="middle">${s}</text></g>`}).join('');
+  vis($('s2t'),cl((t-S[1]-.2)/.4),`translateY(${(1-eout((t-S[1]-.2)/.6))*30}px)`);vis($('s2k'),cl((t-S[1])/.4));}
+ // --- 3
+ {const o=win(t,S[2],E[2]),l=loc(2);vis($('s3'),o);
+  const e=ease(l);const p=.05+.9*e;const [px,py]=ptAt('m3',p);cam('m3',px,py,1.15,860);routeDraw('m3',cl(p+.03));
+  document.querySelectorAll('.gd').forEach(g=>{const i=+g.dataset.i;const [gx,gy]=ptAt('m3',p-.012*i-.01);const sx=540+(gx-px)*1.15,sy=860+(gy-py)*1.15;
+   g.setAttribute('transform',`translate(${sx+(i-1)*120},${sy-110-Math.abs(i-1)*0+Math.sin(t*4+i)*8}) scale(${1.15*back((t-S[2]-i*.25)/.5)})`)});
+  vis($('s3t'),cl((t-S[2]-.2)/.4));vis($('s3k'),cl((t-S[2])/.4));}
+ // --- 4
+ {const o=win(t,S[3],E[3]),l=loc(3);vis($('s4'),o);
+  const z=.9+1.3*ease(l/.35);cam('m4',kX+(1-ease(l/.35))*300,kY,z,880);
+  document.querySelectorAll('#m4extra .cd').forEach((g,i)=>{const p=back((l-.12-i*.06)/.08);const[x,y]=P(C[g.dataset.k][0],C[g.dataset.k][1]);g.setAttribute('transform',`translate(${x},${y}) scale(${Math.max(0,p)/z*1.05})`)});
+  const cp=cl((l-.42)/.12);$('s4map').style.opacity=1-cp;$('s4city').style.opacity=cp;$('s4city').style.top='-130px';
+  const cl2=cl((l-.42)/.58);
+  $('cBack').style.transform=`translateX(${-cl2*40}px) scale(${1.05+cl2*.05})`;
+  $('cGround').style.transform=`rotateX(${20-cl2*8}deg)`;$('cGround').style.transformOrigin='50% 1060px';
+  $('cFront').style.transform=`translateX(${-cl2*110}px) scale(${1.0+cl2*.08})`;
+  $('cCamel').setAttribute('transform',`translate(${-200+cl2*1500},1250) scale(.8)`);
+  document.querySelectorAll('#cc .lg').forEach(lg=>lg.setAttribute('transform',`rotate(${Math.sin(t*6+ +lg.dataset.o)*14},-50,10)`));
+  document.querySelectorAll('.pp').forEach((g,i)=>{const b=g.getAttribute('transform').replace(/ rotate.*$/,'');g.setAttribute('transform',b+` rotate(${Math.sin(t*3+i)*3})`)});
+  vis($('s4t'),cl((t-S[3]-.2)/.4));vis($('s4k'),cl((t-S[3])/.4));}
+ // --- 5
+ {const o=win(t,S[4],E[4]),l=loc(4);vis($('s5'),o,`scale(${1.1-.1*eout(l)})`);
+  $('rete').setAttribute('transform',`rotate(${l*160})`);$('astro').setAttribute('transform',`translate(${720},${780-l*30}) scale(${.6+.4*back(l/.2)})`);
+  $('page').setAttribute('transform',`scale(${Math.cos(cl((l-.2)/.3)*Math.PI)},1)`);
+  $('cons').style.strokeDashoffset=600*(1-cl(l/.6));
+  $('arch').setAttribute('transform',`translate(${-l*20},0)`);
+  document.querySelectorAll('.fl').forEach(f=>{const i=+f.dataset.i,q=(l*1.2+i/6)%1;f.setAttribute('x',150+i*140+Math.sin(t+i)*20);f.setAttribute('y',1100-q*520);f.setAttribute('opacity',Math.sin(q*Math.PI)*.9)});
+  vis($('s5t'),cl((t-S[4]-.2)/.4));vis($('s5k'),cl((t-S[4])/.4));}
+ // --- 6
+ {const o=win(t,S[5],E[5]),l=loc(5);vis($('s6'),o);
+  cam('m6',1300-l*120,330,.62+.05*l,860);const r=$('m6route');r.style.strokeDasharray=`${30*(1-l*.6)} ${60+l*160}`;r.style.opacity=1-.6*l;
+  document.querySelectorAll('#m6cities .cd').forEach((g,i)=>g.style.opacity=1-cl((l-.2-i*.05)/.3)*.75);
+  const xs=[[300,880],[560,840],[760,900]];$('x6').innerHTML=xs.map(([x,y],i)=>{const p=back((l-.25-i*.1)/.12);return `<g transform="translate(${x},${y}) scale(${Math.max(0,p)})"><path d="M-34,-34 L34,34 M34,-34 L-34,34" stroke="#e04848" stroke-width="12" stroke-linecap="round"/></g>`}).join('');
+  vis($('s6b'),cl((t-S[5])/.3),`scale(${back((t-S[5])/.5)})`);vis($('s6t'),cl((t-S[5]-.3)/.4));}
+ // --- 7
+ {const o=cl((t-S[6])/.6),l=loc(6);vis($('s7'),o);const q=t-S[6];
+  $('t7img').style.transform=`translateY(${(1-back(q/1))*120}px) scale(${.92+.08*back(q/1)+l*.03})`;
+  $('t7ring').setAttribute('transform',`translate(505,900) rotate(${-t*14}) scale(${.6+.4*eout(q/1)})`);$('t7h').setAttribute('r',400+20*Math.sin(t*3));
+  vis($('s7t'),cl((q-.5)/.5),`translateY(${(1-eout((q-.5)/.7))*40}px)`);
+  $('handle').style.transform=`scale(${1+.25*eout((q-1)/.6)})`;$('handle').style.transformOrigin='505px 50%';}
+ // субтитры
+ const sb=T.subs.find(s=>t>=s[0]&&t<s[1]);const el=$('sub');
+ if(sb&&sb[2]){if(el.dataset.k!==sb[2]){el.innerHTML='<span>'+sb[2]+'</span>';el.dataset.k=sb[2]}const a=cl((t-sb[0])/.25)*cl((sb[1]-t)/.2);el.style.opacity=a;el.style.transform=`translateY(${(1-eout((t-sb[0])/.3))*18}px)`}else el.style.opacity=0;
+ $('handle').style.opacity=1;
+};
+window.showSafe=v=>$('safe').style.display=v?'block':'none';
+document.fonts.ready.then(()=>{window.ready=true;seek(+(new URLSearchParams(location.search).get('t')||0))});
+</script></body></html>
