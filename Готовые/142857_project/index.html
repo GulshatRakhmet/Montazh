@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>142857 — ең әдемі сан</title>
+<style>
+@font-face{font-family:C;src:url(fonts/comfortaa-700.ttf);font-weight:700}
+@font-face{font-family:C;src:url(fonts/comfortaa-400.ttf);font-weight:400}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:C;font-weight:700;color:#fff}
+canvas{position:absolute;left:0;top:0}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.a{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.num{display:inline-block;white-space:nowrap;line-height:1}
+.ch{display:inline-block;text-align:center}
+.dgw{width:.64em}.spw{width:.26em}.syw{width:.78em}.cmw{width:.3em}
+.gold{color:#FFD98A;text-shadow:0 .012em 0 #E8B45A,0 .024em 0 #D39C40,0 .036em 0 #B9822F,0 .048em 0 #9A6722,0 .06em 0 #7A4E17,0 .075em .03em rgba(0,0,0,.55),0 0 .22em rgba(255,186,80,.42)}
+.white{color:#FFFFFF;text-shadow:0 .012em 0 #D7DDF2,0 .024em 0 #B5BEDF,0 .036em 0 #949FC9,0 .048em 0 #737FAE,0 .06em 0 #535E8C,0 .075em .03em rgba(0,0,0,.55),0 0 .22em rgba(150,190,255,.30)}
+.flat{color:#fff;text-shadow:0 0 .3em rgba(140,180,255,.35)}
+.cyan{color:#8FEAFF;text-shadow:0 0 .25em rgba(80,210,255,.55)}
+.orange{color:#FFAE5C;text-shadow:0 .012em 0 #E88E3A,0 .024em 0 #CC7428,0 .036em 0 #A85A1A,0 .06em .03em rgba(0,0,0,.5),0 0 .3em rgba(255,140,60,.6)}
+.dim{color:rgba(225,232,255,.55)}
+.hl{text-shadow:0 .012em 0 #E8B45A,0 .024em 0 #D39C40,0 .036em 0 #B9822F,0 .048em 0 #9A6722,0 .06em 0 #7A4E17,0 0 .25em rgba(255,200,90,.95),0 0 .6em rgba(255,170,60,.6)!important;color:#FFF1C9!important}
+#sub{position:absolute;left:110px;width:820px;bottom:430px;text-align:center;font-size:56px;line-height:1.28;color:#fff;
+ text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 24px rgba(0,0,10,.7)}
+#sub .w{display:inline-block;margin:0 .13em}
+#sub .g{color:#FFD27A}
+#wm{position:absolute;top:238px;left:0;width:1080px;text-align:center;font-size:31px;color:rgba(255,255,255,.78);letter-spacing:.02em}
+.ig{display:inline-block;width:.9em;height:.9em;border:.09em solid currentColor;border-radius:.28em;position:relative;vertical-align:-.12em;margin-right:.35em;box-sizing:border-box}
+.ig:before{content:"";position:absolute;left:50%;top:50%;width:.36em;height:.36em;border:.08em solid currentColor;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box}
+.ig:after{content:"";position:absolute;right:.1em;top:.08em;width:.1em;height:.1em;background:currentColor;border-radius:50%}
+.lbl{font-size:40px;color:#9FB4FF;letter-spacing:.08em}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="cam"></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="wm"><span class="ig"></span>zhusupovna.g</div>
+<div id="sub"></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+"use strict";
+const A=TL.A, W=1080, H=1920;
+// ---------- утилиталар ----------
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const E={
+ lin:t=>t, out:t=>1-Math.pow(1-t,3), in:t=>t*t*t,
+ io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+ back:t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)},
+ el:t=>t===0?0:t===1?1:Math.pow(2,-9*t)*Math.sin((t*10-.75)*2.094)+1
+};
+const P=(t,a,d,e='out')=>E[e](cl((t-a)/d));          // анимация прогресі
+const pulse=(t,a,d)=>{const x=(t-a)/d;return x<0||x>1?0:Math.sin(Math.PI*x)};
+function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+// сан → әр таңба жеке span (tabular)
+function num(str,cls,size){
+ const el=document.createElement('div');el.className='num '+(cls||'');if(size)el.style.fontSize=size+'px';
+ for(const c of str){const s=document.createElement('span');s.textContent=c===' '?' ':c;
+  s.className='ch '+(/\d/.test(c)?'dgw':c===' '?'spw':c===','?'cmw':/[×÷=+−]/.test(c)?'syw':'');el.appendChild(s)}
+ return el}
+function put(el,x,y,s=1,op=1,extra=''){el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) ${extra}`;el.style.opacity=op}
+function add(sc,el){el.classList.add('a');sc.appendChild(el);return el}
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const DIG=['1','4','2','8','5','7'];
+// ---------- FX: жарқыл, бөлшектер ----------
+const BURSTS=[]; // {t,x,y,n,c,sp,sz}
+const FLASH=[];  // {t,d,a}
+function burst(t,x,y,o={}){BURSTS.push(Object.assign({t,x,y,n:46,c:'255,210,120',sp:620,sz:4,seed:Math.floor(t*1000)%9973+7},o))}
+// ---------- фон ----------
+const bg=document.getElementById('bg').getContext('2d');
+const fx=document.getElementById('fx').getContext('2d');
+const R0=rnd(42);
+const PART=[...Array(110)].map(()=>({x:R0()*W,y:R0()*H,z:.3+R0()*1.2,s:.6+R0()*2.2,ph:R0()*6.28,c:R0()<.6?'255,214,140':'140,225,255'}));
+const SYMS=['1/7','×','÷','x²','%','=','0,(142857)','7','a+b','∞','n·7','10ⁿ','◯','△','⬡','+','9','0,999…'];
+const FLOAT=[...Array(20)].map((_,i)=>({s:SYMS[i%SYMS.length],x:R0()*W,y:R0()*H,z:.4+R0()*.9,r:R0()*6.28,vr:(R0()-.5)*.15,sz:34+R0()*60,vy:6+R0()*14}));
+function bgDim(t){ // кейбір сахналарда фон тынышталады
+ return 1-.35*pulse(t,A.q-.2,A.d17-A.q+.4)-.3*P(t,A.cyc,1.5)}
+function drawBG(t,camS){
+ const g=bg.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#090C26');g.addColorStop(.45,'#0E0A2A');g.addColorStop(1,'#04040C');
+ bg.fillStyle=g;bg.fillRect(0,0,W,H);
+ const dim=bgDim(t);
+ const blobs=[[540+260*Math.sin(t*.11),620+200*Math.cos(t*.09),900,'74,38,150',.55],
+              [300+200*Math.cos(t*.07),1300+160*Math.sin(t*.1),820,'22,60,150',.5],
+              [850+150*Math.sin(t*.13+1),300+180*Math.sin(t*.08),650,'30,120,170',.22],
+              [540,860,520,'255,170,70',.07*(1+Math.sin(t*.6))]];
+ for(const [x,y,r,c,a] of blobs){const rg=bg.createRadialGradient(x,y,0,x,y,r);
+  rg.addColorStop(0,`rgba(${c},${a*dim})`);rg.addColorStop(1,`rgba(${c},0)`);bg.fillStyle=rg;bg.fillRect(0,0,W,H)}
+ // жұмсақ тор (перспектива)
+ bg.save();bg.globalAlpha=.07*dim;bg.strokeStyle='#7FA8FF';bg.lineWidth=1.2;
+ const hz=1500, off=(t*40)%80;
+ for(let i=0;i<14;i++){const yy=hz+Math.pow(i/13,1.8)*420+off*(i/13);if(yy>H)break;bg.beginPath();bg.moveTo(0,yy);bg.lineTo(W,yy);bg.stroke()}
+ for(let i=-8;i<=8;i++){bg.beginPath();bg.moveTo(540+i*40,hz);bg.lineTo(540+i*260,H);bg.stroke()}
+ bg.restore();
+ // қалқып жүрген формулалар (parallax)
+ const rush=pulse(t,A.kyzyk,1.6);
+ bg.textAlign='center';bg.textBaseline='middle';
+ for(const f of FLOAT){
+  let y=(f.y-t*f.vy*f.z)%H;if(y<0)y+=H;
+  let x=f.x, sc=1;
+  if(rush>0){const dx=x-540,dy=y-860;const k=1+rush*2.5*f.z;x=540+dx*k;y=860+dy*k;sc=1+rush*f.z}
+  bg.save();bg.translate(x,y);bg.rotate(f.r+t*f.vr);bg.font=`700 ${f.sz*f.z*sc}px C`;
+  bg.fillStyle=`rgba(170,190,255,${.075*f.z*dim})`;bg.fillText(f.s,0,0);bg.restore()}
+ // бөлшектер
+ for(const p of PART){
+  let y=(p.y-t*14*p.z)%H;if(y<0)y+=H;let x=p.x+Math.sin(t*.3+p.ph)*18*p.z;
+  let len=0;
+  if(rush>0){const dx=x-540,dy=y-860;const k=1+rush*1.8*p.z;len=rush*40*p.z;x=540+dx*k;y=860+dy*k}
+  const a=(.35+.35*Math.sin(t*1.7+p.ph))*dim;
+  bg.fillStyle=`rgba(${p.c},${a})`;bg.beginPath();bg.arc(x,y,p.s*p.z,0,6.28);bg.fill();
+  if(len>1){bg.strokeStyle=`rgba(${p.c},${a*.6})`;bg.lineWidth=p.s*p.z;bg.beginPath();bg.moveTo(x,y);
+   const dx=x-540,dy=y-860,dd=Math.hypot(dx,dy)+1;bg.lineTo(x-dx/dd*len,y-dy/dd*len);bg.stroke()}
+ }
+ // виньетка
+ const v=bg.createRadialGradient(540,900,500,540,900,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');
+ bg.fillStyle=v;bg.fillRect(0,0,W,H);
+}
+function drawFX(t){
+ fx.clearRect(0,0,W,H);
+ const oa=P(t,.0,.5)*(1-P(t,A.n1111-.4,.6));
+ if(oa>0){fx.textAlign='center';fx.textBaseline='middle';
+  for(let i=0;i<28;i++){const d=DIG[i%6],th=i/28*6.283+t*.55, y0=Math.sin(th);
+   const x=540+Math.cos(th)*440, y=800+y0*250, f=1+y0*.35;
+   fx.font=`700 ${Math.round(46*f)}px C`;
+   const g=i%6===0;fx.fillStyle=g?`rgba(255,214,130,${oa*(.35+.5*(y0+1)/2)})`:`rgba(170,225,255,${oa*(.2+.45*(y0+1)/2)})`;
+   fx.shadowColor=g?'rgba(255,180,80,.8)':'rgba(80,200,255,.6)';fx.shadowBlur=14;fx.fillText(d,x,y)}
+  fx.shadowBlur=0;
+  const rg=fx.createRadialGradient(540,800,0,540,800,520);rg.addColorStop(0,`rgba(255,190,100,${.10*oa})`);rg.addColorStop(1,'rgba(255,190,100,0)');fx.fillStyle=rg;fx.fillRect(0,0,W,H)}
+ for(const b of BURSTS){const u=t-b.t;if(u<0||u>1.6)continue;const r=rnd(b.seed);
+  for(let i=0;i<b.n;i++){const ang=r()*6.283,sp=b.sp*(.3+r()*.9),life=.8+r()*.8;if(u>life){r();continue}
+   const k=u/life, d=sp*(1-Math.pow(1-k,2.2))*.9;
+   const x=b.x+Math.cos(ang)*d, y=b.y+Math.sin(ang)*d+60*k*k, a=(1-k)*(.6+.4*Math.sin(u*30+i));
+   const s=b.sz*(.5+r()*1)*(1-k*.5);
+   const rg=fx.createRadialGradient(x,y,0,x,y,s*3);rg.addColorStop(0,`rgba(${b.c},${a})`);rg.addColorStop(1,`rgba(${b.c},0)`);
+   fx.fillStyle=rg;fx.fillRect(x-s*3,y-s*3,s*6,s*6)}}
+ for(const f of FLASH){const u=(t-f.t)/f.d;if(u<0||u>1)continue;const a=f.a*Math.pow(1-u,2);
+  const rg=fx.createRadialGradient(540,860,0,540,860,1100);rg.addColorStop(0,`rgba(255,236,200,${a})`);rg.addColorStop(1,`rgba(255,200,120,${a*.25})`);
+  fx.fillStyle=rg;fx.fillRect(0,0,W,H)}
+}
+// ---------- карусель (сақина) проекциясы ----------
+function ringXY(i,phi,cx,cy,R,tilt=0){ // tilt — X осі бойынша еңкею (градус)
+ const th=(-90+i*60+phi)*Math.PI/180, a=tilt*Math.PI/180;
+ const x=R*Math.cos(th), y0=R*Math.sin(th);
+ const y=y0*Math.cos(a), z=-y0*Math.sin(a);   // z>0 — көрерменге жақын
+ const f=1400/(1400-z);
+ return {x:cx+x*f,y:cy+y*f,s:f,z}}
+function svgRing(r,stroke,w,extra=''){
+ return $(`<svg width="${2*r+60}" height="${2*r+60}" style="overflow:visible"><circle cx="${r+30}" cy="${r+30}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${w}" ${extra}/></svg>`)}
+function inf(){ // шексіздік белгісі (SVG)
+ return $(`<svg width="260" height="130" viewBox="-130 -65 260 130" style="overflow:visible"><path d="M0,0 C30,-55 115,-55 115,0 C115,55 30,55 0,0 C-30,-55 -115,-55 -115,0 C-115,55 -30,55 0,0 Z" fill="none" stroke="#8FEAFF" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="filter:drop-shadow(0 0 10px rgba(80,210,255,.8))"/></svg>`)}
+
+// ================= САХНАЛАР =================
+const SC=[];
+function scene(id,s,e,build,update,o={}){SC.push(Object.assign({id,s,e,build,update,el:null,fi:.35,fo:.35},o))}
+
+// 1 — Кіріспе: ең әдемі сан, 1111 / 7777
+scene('intro',0,A.main+.25,sc=>{
+ sc.k=add(sc,$('<div class="lbl" style="font-size:42px">МАТЕМАТИКАДАҒЫ</div>'));
+ sc.t=add(sc,$('<div style="font-size:104px;letter-spacing:.04em" class="white">ЕҢ ӘДЕМІ САН</div>'));
+ sc.a=add(sc,num('1111','white',170)); sc.b=add(sc,num('7777','white',170));
+ sc.la=add(sc,$('<div style="width:520px;height:12px;border-radius:6px;background:linear-gradient(90deg,#FF9A4A,#FFC36B);box-shadow:0 0 20px rgba(255,140,60,.8)"></div>'));
+ sc.lb=add(sc,$('<div style="width:520px;height:12px;border-radius:6px;background:linear-gradient(90deg,#FF9A4A,#FFC36B);box-shadow:0 0 20px rgba(255,140,60,.8)"></div>'));
+ sc.tz=add(sc,num('142857','gold',210));
+ sc.orb=[];
+},(sc,t)=>{
+ // hook: тақырып бірден, айналасында цифрлар орбитасы (fx canvas-та)
+ const up=P(t,A.n1111-.3,.8,'io');
+ const ti=P(t,.05,.9,'back');
+ put(sc.t,540,lerp(800,420,up),lerp(.6,1,ti)*lerp(1,.62,up),P(t,.05,.5));
+ put(sc.k,540,lerp(690,345,up),lerp(1,.8,up),P(t,.3,.6)*(1-P(t,A.kyzyk-.2,.4)));
+ sc.t.style.opacity=P(t,.05,.5)*(1-P(t,A.kyzyk-.2,.4));
+ // 1111, 7777
+ const fa=P(t,A.n1111,.7,'back'), fb=P(t,A.n7777,.7,'back'), gone=P(t,A.emes+.35,.6,'in');
+ put(sc.a,540-gone*700,760,lerp(.5,1,fa)*(1-gone*.3),fa*(1-gone),`perspective(900px) rotateY(${(1-fa)*90+gone*-50}deg)`);
+ put(sc.b,540+gone*700,1000,lerp(.5,1,fb)*(1-gone*.3),fb*(1-gone),`perspective(900px) rotateY(${(1-fb)*-90+gone*50}deg)`);
+ const sa=P(t,A.emes-.25,.35),sb=P(t,A.emes-.05,.35);
+ put(sc.la,540-gone*700,760,1,(sa>0?1:0)*(1-gone),`rotate(-8deg) scaleX(${sa})`);
+ put(sc.lb,540+gone*700,1000,1,(sb>0?1:0)*(1-gone),`rotate(-8deg) scaleX(${sb})`);
+ // «бәрі әлдеқайда қызық» — камера алға, алтын жарық, бұлыңғыр 142857
+ const z=P(t,A.kyzyk,1.3,'io');
+ put(sc.tz,540,860,lerp(2.6,1,z),z*.55*(1-P(t,A.main-.1,.35)),'');
+ sc.tz.style.filter=`blur(${(1-z)*14+4}px)`;
+},{fi:.01});
+
+// 2–7 — Басты сан + карусель (×2 … ×7)
+function phiAt(t){
+ const K=[[0,0],[A.x2+.85,0],[A.x2res-.05,-120],[A.shenber+.1,-120],[A.shenber+1.6,-480],[A.x3+.1,-480],[A.x3res-.05,-780],
+  [A.x4+.1,-780],[A.x4res-.05,-960],[A.x5+.02,-960],[A.x5+.55,-1020],[A.x6+.02,-1020],[A.x6+.62,-1260],[A.ozger+.2,-1260]];
+ if(t<=A.ozger+.2){for(let i=0;i<K.length-1;i++){const[a,pa]=K[i],[b,pb]=K[i+1];if(t>=a&&t<=b)return lerp(pa,pb,E.io(b>a?(t-a)/(b-a):1))}return 0}
+ const pq=-1260-70*(A.qyzygy-A.ozger-.2);
+ if(t<A.qyzygy)return -1260-70*(t-A.ozger-.2);
+ const u=t-A.qyzygy;return pq-70*u-300*u*u;   // үдемелі айналу
+}
+const READS=[[2,2,'x2res',2.35],[3,1,'x3res',1.8],[4,4,'x4res',1.5],[5,5,'x5',.55,.6],[6,3,'x6',.55,.65]];
+scene('car',A.main,A.x7res+.45,sc=>{
+ sc.d=DIG.map((c,i)=>{const e=add(sc,num(c,i===0?'gold':'white'));e.style.fontSize='150px';return e});
+ sc.gh=[0,1].map(()=>DIG.map(c=>{const e=add(sc,num(c,'white'));e.style.fontSize='120px';return e}));
+ sc.arc=add(sc,svgRing(268,'url(#gg)',7,'pathLength="100" stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 298 298)"'));
+ sc.arc.insertAdjacentHTML('afterbegin','<defs><linearGradient id="gg"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#FF9F4A"/></linearGradient></defs>');
+ sc.arc.style.filter='drop-shadow(0 0 10px rgba(255,180,80,.8))';
+ sc.circ=add(sc,svgRing(268,'rgba(140,220,255,.35)',3,'stroke-dasharray="4 14"'));
+ sc.arrows=add(sc,$(`<svg width="760" height="760" viewBox="-380 -380 760 760" style="overflow:visible"><g fill="none" stroke="#8FEAFF" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(80,210,255,.9))">
+  <path d="M -230 -270 A 355 355 0 0 1 230 -270"/><path d="M 230 270 A 355 355 0 0 1 -230 270"/>
+  <path d="M 205 -295 L 232 -270 L 196 -258"/><path d="M -205 295 L -232 270 L -196 258"/></g></svg>`));
+ sc.mark=add(sc,$('<svg width="44" height="34"><path d="M4 4 L40 4 L22 30 Z" fill="#FFC864" style="filter:drop-shadow(0 0 8px rgba(255,190,90,.9))"/></svg>'));
+ sc.h1=add(sc,$('<div style="font-size:82px"></div>'));sc.h2=add(sc,$('<div style="font-size:104px"></div>'));
+ sc.tab=[1,2,3,4,5,6].map(m=>{const r=String(142857*m);const e=$(`<div style="font-size:72px"><span class="cyan" style="display:inline-block;width:2.2em;text-align:left">×${m}</span></div>`);
+  r.split('').forEach(c=>{const s=document.createElement('span');s.className='ch dgw '+(c==='1'?'gold':'flat');s.textContent=c;e.appendChild(s)});return add(sc,e)});
+ sc.curH='';
+},(sc,t)=>{
+ const cx=540,cy=965,R=262, rowY=900, rowFs=150, ringFs=124;
+ const phi=phiAt(t);
+ // режимдер
+ const toRing=i=>P(t,A.x2+.05+i*.07,.65,'io');
+ const tilt=62*P(t,A.ozger,.8,'io')*(1-P(t,A.qyzygy,.6,'io'));
+ const down=P(t,A.ozger,.8,'io')*(1-P(t,A.qyzygy,.6,'io'));
+ const rcy=cy+150*down, rs=1-.18*down;
+ const boom=P(t,A.x7res,.45,'out');
+ // ағымдағы оқу (×N)
+ let cur=null;
+ for(const r of READS){const ts=A[r[2]]+(r[4]||0);if(t>=A['x'+r[0]]-.02)cur={m:r[0],k:r[1],ts,dr:r[3]}}
+ const reading=(j)=>cur?cl((t-cur.ts)/cur.dr*6-j,0,1):0;
+ const spinSpeed=t>A.qyzygy?Math.abs(70+600*(t-A.qyzygy)):0;
+ for(let i=0;i<6;i++){
+  // 1) ұшып кіру (басты сан)
+  const fin=P(t,A.main+.15+i*.2,.9,'out');
+  const rr=rnd(i*31+5);const sx=540+(rr()-.5)*1400,sy=860+(rr()-.5)*1600,srot=(rr()-.5)*260;
+  const rowX=540+(i-2.5)*rowFs*.68;
+  let x=lerp(sx,rowX,fin),y=lerp(sy,rowY,fin),s=lerp(3.2,1,fin),op=fin,rot=(1-fin)*srot;
+  // орбита-камера (3D тербелу) — басты сан сахнасы
+  const sway=Math.sin((t-A.main)*1.3)*(1-toRing(0));
+  // 2) сақинаға көшу
+  const q=toRing(i);
+  const rp=ringXY(i,phi,cx,rcy,R*rs,tilt);
+  x=lerp(x,rp.x,q);y=lerp(y,rp.y,q);
+  const fs=lerp(rowFs,ringFs*rp.s*rs,q);
+  // оқу кезінде жарқырау
+  let hl=0;if(cur){const j=((i-cur.k)%6+6)%6;const rj=reading(j);hl=rj>0&&rj<1?1:0;if(rj>=1&&t<cur.ts+cur.dr+.5)hl=.0;if(rj>0)hl=Math.max(hl,pulse(t,cur.ts+cur.dr*j/6,.55))}
+  hl=Math.max(hl,pulse(t,A.cifr+(((i-2)%6+6)%6)*.28,.5), pulse(t,A.same,.9));
+  // жарылыс (×7)
+  if(boom>0){const dx=x-540,dy=y-cy;x=540+dx*(1+boom*2.2);y=cy+dy*(1+boom*2.2);op*=1-boom}
+  const el=sc.d[i];el.style.fontSize=fs.toFixed(1)+'px';
+  el.className='num a '+(i===0?'gold':'white')+(hl>.5?' hl':'');
+  put(el,x,y,1+.18*hl,op,`perspective(900px) rotateY(${rot+sway*22*(i-2.5)/3}deg) rotateX(${sway*-6}deg)`);
+  el.style.zIndex=Math.round(100+rp.z);
+  // қозғалыс ізі (жылдам айналу)
+  for(let g=0;g<2;g++){const ge=sc.gh[g][i];const ga=cl((spinSpeed-200)/600)*(g?.12:.25)*(1-boom);
+   if(ga<=0.01){ge.style.opacity=0;continue}
+   const gp=ringXY(i,phi+(g+1)*10*cl(spinSpeed/700,0,2.2),cx,rcy,R*rs,tilt);ge.style.fontSize=(ringFs*gp.s)+'px';put(ge,gp.x,gp.y,1,ga)}
+ }
+ // сақина сызығы, маркер, оқу доғасы
+ const ringOp=P(t,A.x2+.3,.6)*(1-down*.6)*(1-boom);
+ put(sc.circ,cx,rcy,rs,ringOp*.9,`perspective(1400px) rotateX(${tilt}deg) rotate(${phi*.25}deg)`);
+ put(sc.mark,cx,rcy-R*rs-88,1,ringOp*(1-down));
+ const arcP=cur?cl((t-cur.ts)/cur.dr):0, arcOp=cur?(1-P(t,cur.ts+cur.dr+.3,.5))*(t>=cur.ts?1:0):0;
+ sc.arc.querySelector('circle').setAttribute('stroke-dasharray',`${(arcP*100).toFixed(2)} 100`);
+ put(sc.arc,cx,rcy,1,arcOp*ringOp*(1-down));
+ const arw=P(t,A.shenber-.1,.5)*(1-P(t,A.ozger-.2,.4));
+ put(sc.arrows,cx,rcy,lerp(.8,1,arw),arw*.85,`rotate(${(t-A.shenber)*-40}deg)`);
+ // тақырып жолдары: 142 857 × N  /  = нәтиже
+ let h1='',h2='',h2n=0;
+ if(cur&&t<A.ozger-.1){h1=`142 857 × ${cur.m}`;const res=fmt(142857*cur.m);h2='= '+res;
+  const nd=Math.floor(cl((t-cur.ts)/cur.dr)*6+1e-6);let cnt=0;h2n=2;for(const c of res){if(c===' '){h2n++;continue}if(cnt<nd){cnt++;h2n++}else break}if(nd===0)h2n=0}
+ if(t>=A.qyzygy){h1=t>=A.x7-.05?'142 857 × 7':'';h2=''}
+ const key=h1+'|'+h2+'|'+h2n;
+ if(key!==sc.curH){sc.curH=key;sc.h1.innerHTML='';sc.h2.innerHTML='';
+  if(h1){const n=num(h1,'white');n.querySelectorAll('.ch').forEach((s,j)=>{if(j>=8)s.className+=' cyan'});sc.h1.appendChild(n)}
+  if(h2){const n=num(h2,'gold');n.querySelectorAll('.ch').forEach((s,j)=>{if(j>=h2n)s.style.opacity=0;if(j===0)s.className+=' cyan'});sc.h2.appendChild(n)}}
+ const hOp=P(t,A.x2-.1,.35)*(1-P(t,A.ozger-.2,.3))+(t>=A.x7-.1?P(t,A.x7-.1,.3)*(1-boom):0);
+ put(sc.h1,540,360,1,cl(hOp));put(sc.h2,540,482,1,cl(hOp)*(1-boom));
+ // кесте ×1…×6
+ sc.tab.forEach((e,r)=>{const a=P(t,A.ozger+.1+r*.17,.45,'back')*(1-P(t,A.qyzygy-.1,.35));put(e,540+(1-a)*-120,345+r*90,1,cl(a))});
+},{fi:.01,fo:.01});
+
+// 7 — 999 999
+scene('nines',A.x7res-.02,A.q,sc=>{
+ sc.h=add(sc,num('142 857 × 7 =','white',82));sc.h.querySelectorAll('.ch').forEach((s,j)=>{if(j>=8)s.className+=' cyan'});
+ sc.n=[...Array(6)].map(()=>add(sc,num('9','gold',196)));
+ sc.c=[...Array(6)].map((_,i)=>add(sc,$(`<div class="cyan" style="font-size:44px">${i+1}</div>`)));
+ burst(A.x7res+.05,540,860,{n:90,sp:900,sz:5});FLASH.push({t:A.x7res,d:.6,a:.75});
+},(sc,t)=>{
+ put(sc.h,540,360,1,1);
+ sc.n.forEach((e,i)=>{const a=P(t,A.x7res+i*.07,.55,'back');const b=pulse(t,A.six9+i*.16,.4);
+  e.className='num a gold'+(b>.4?' hl':'');put(e,540+(i-2.5)*150,860-b*40,lerp(2.4,1,a)+b*.12,cl(a*1.3))});
+ sc.c.forEach((e,i)=>{const a=P(t,A.six9+i*.16,.3,'back');put(e,540+(i-2.5)*150,1035,a,a)});
+},{fi:.01,fo:.25});
+
+// 8 — Мұның сыры неде?
+scene('q',A.q-.05,A.d17+.1,sc=>{sc.q=add(sc,$('<div class="gold" style="font-size:560px;font-weight:700">?</div>'))},(sc,t)=>{
+ const a=P(t,A.q,.5,'back');put(sc.q,540,840,lerp(.4,1,a)+.12*P(t,A.q+.4,1.2,'lin'),a);
+},{fi:.05,fo:.3});
+
+// 9 — 1 ÷ 7
+const TAPE=(s)=>{let x='0,';for(let i=0;i<5;i++)x+=s;return x+'…'};
+function tapeEl(s,goldGroups){const e=num(TAPE(s),'flat',76);[...e.children].forEach((c,j)=>{if(j>=2&&j<2+30){const g=Math.floor((j-2)/6);if(goldGroups&&g%2===0)c.className+=' gold'}});return e}
+scene('d17',A.d17,A.d27+.05,sc=>{
+ sc.h=add(sc,num('1 ÷ 7 =','white',96));sc.h.children[2].className+=' cyan';
+ sc.tape=add(sc,tapeEl('142857',true));
+ sc.rows=[[10,1,3],[30,4,2],[20,2,6],[60,8,4],[40,5,5],[50,7,1]].map(([a,q,r])=>{
+  const e=$(`<div style="font-size:50px" class="flat"><span class="dim">${a} ÷ 7 →</span> <span class="gold" style="font-size:60px">${q}</span> <span class="dim" style="font-size:36px">  қалдық ${r}</span></div>`);return add(sc,e)});
+ sc.box=add(sc,$('<div style="border:4px solid #FFC864;border-radius:22px;box-shadow:0 0 24px rgba(255,190,90,.8),inset 0 0 18px rgba(255,190,90,.35)"></div>'));
+ sc.inf=add(sc,inf());
+},(sc,t)=>{
+ put(sc.h,540,370,1,P(t,A.d17,.4));
+ sc.rows.forEach((e,i)=>{const a=P(t,A.d17+.25+i*.42,.4,'back');put(e,540,600+i*78,a,a*(1-P(t,A.same17-.3,.5)*.6))});
+ // лента: цифрлар бірте-бірте, сосын солға жылжиды
+ const ch=[...sc.tape.children];const shown=2+Math.floor(cl((t-A.rep)/2.2)*30);
+ ch.forEach((c,j)=>{c.style.opacity=j<2?P(t,A.rep-.2,.3):(j<shown?1:0)});ch[ch.length-1].style.opacity=t>A.rep+2.2?1:0;
+ const tw=sc.tape.offsetWidth;const slide=Math.max(-150,(t-A.rep)*-30);
+ const L=80+slide; put(sc.tape,L+tw/2,1110,1,1);
+ // алғашқы топ — алтын жақтау
+ const c8=ch[8], bx=L+c8.offsetLeft+3*c8.offsetWidth;
+ const ba=P(t,A.same17,.45,'back');sc.box.style.width=(6*76*.64+30)+'px';sc.box.style.height='108px';
+ put(sc.box,bx,1110,lerp(1.4,1,ba),ba);
+ const ia=P(t,A.same17+.4,1.2,'io');sc.inf.querySelector('path').setAttribute('stroke-dashoffset',(100-ia*100).toFixed(1));put(sc.inf,540,1260,1.3,ia>0?1:0);
+},{fi:.25,fo:.3});
+
+// 10 — 2 ÷ 7
+scene('d27',A.d27,A.d77+.05,sc=>{
+ sc.h=add(sc,num('2 ÷ 7 =','white',96));sc.h.children[2].className+=' cyan';
+ sc.t1=add(sc,tapeEl('142857',false));sc.t2=add(sc,tapeEl('285714',false));
+ sc.l1=add(sc,$('<div class="lbl">1 ÷ 7</div>'));sc.l2=add(sc,$('<div class="lbl">2 ÷ 7</div>'));
+ sc.links=[...Array(6)].map(()=>add(sc,$('<div style="width:6px;height:92px;border-radius:3px;background:linear-gradient(#8FEAFF,rgba(143,234,255,.1));box-shadow:0 0 12px rgba(80,210,255,.8)"></div>')));
+ [sc.t1,sc.t2].forEach(tp=>[...tp.children].forEach((c,j)=>{if(j>=2&&j<32){const d=c.textContent;c.className='ch dgw '+(d==='1'?'gold':'flat')}}));
+},(sc,t)=>{
+ put(sc.h,540,370,1,P(t,A.d27,.4));
+ const cw=sc.t1.children[2].offsetWidth, x0=110;     // x0 — бірінші цифрдың сол жақ шеті
+ const sh=P(t,A.other,.9,'io');      // 1/7 лентасын 2 цифрға солға жылжыту
+ const a2=P(t,A.d27+.6,.6);
+ const ch2=[...sc.t2.children];const sh2=2+Math.floor(cl((t-A.d27-.6)/1.6)*30);ch2.forEach((c,j)=>c.style.opacity=j<2?a2:(j<sh2?1:0));
+ const W1=sc.t1.offsetWidth,W2=sc.t2.offsetWidth,o=sc.t1.children[2].offsetLeft;
+ put(sc.t1,x0-o+W1/2-sh*2*cw,640,1,1);put(sc.t2,x0-o+W2/2,860,1,a2);
+ put(sc.l1,x0+sc.l1.offsetWidth/2,550,1,1);put(sc.l2,x0+sc.l2.offsetWidth/2,950,1,a2);
+ sc.links.forEach((e,j)=>{const a=P(t,A.other+.8+j*.12,.3);put(e,x0+cw*(j+.5),750,1,a)});
+},{fi:.25,fo:.3});
+
+// 11 — 7 ÷ 7 = 1
+scene('d77',A.d77,A.x8pre+.05,sc=>{
+ sc.h=add(sc,num('7 ÷ 7 =','white',96));sc.h.children[2].className+=' cyan';
+ sc.one=add(sc,num('1','gold',300));
+ sc.r1=add(sc,num('7 × 0,142857… =','flat',62));
+ sc.r2=add(sc,$('<div style="font-size:80px"></div>'));sc.r2.appendChild(num('0,999999… = 1','gold'));
+ [...sc.r2.firstChild.children].forEach((c,j)=>{if(j<2||j>8)c.className+=' flat'});
+},(sc,t)=>{
+ put(sc.h,540,370,1,P(t,A.d77,.4));
+ const a=P(t,A.one-.1,.6,'back'),m=P(t,A.six9b,.7,'io');
+ put(sc.one,540,lerp(800,560,m),lerp(.3,1,a)*lerp(1,.55,m),a);
+ put(sc.r1,540,850,1,P(t,A.six9b+.1,.4));
+ const b=P(t,A.six9b+.5,.5,'back');put(sc.r2,540,990,lerp(.7,1,b),b);
+},{fi:.25,fo:.3});
+
+// 12–13 — ×8 = 1 142 856, сиқыр бұзылған жоқ
+scene('x8',A.x8pre,A.round2+.05,sc=>{
+ sc.h=add(sc,num('142 857 × 8 =','white',82));sc.h.querySelectorAll('.ch').forEach((s,j)=>{if(j>=8)s.className+=' cyan'});
+ sc.rd=DIG.map((c,i)=>add(sc,num(c,i===0?'gold':'white',120)));
+ sc.circ=add(sc,svgRing(250,'rgba(140,220,255,.35)',3,'stroke-dasharray="4 14"'));
+ sc.res=['1','1','4','2','8','5','6'].map((c,i)=>add(sc,num(c,i===0?'orange':'white',150)));
+ sc.plus=add(sc,num('+','cyan',120));
+ sc.fin=add(sc,num('= 142 857','gold',130));sc.fin.children[0].className+=' cyan';
+ burst(A.res1+.25,540,1080,{n:60,sp:600});burst(A.x8res+.1,540,860,{n:40,sp:600,c:'255,170,90'});
+},(sc,t)=>{
+ put(sc.h,540,360,1,P(t,A.x8,.4)*(1-P(t,A.buz,.4)));
+ const ringOut=P(t,A.x8res-.1,.6,'in');
+ const ph=-(t-A.x8pre)*50-360*P(t,A.x8,1.1,'io');
+ sc.rd.forEach((e,i)=>{const p=ringXY(i,ph,540,880,250);const a=P(t,A.x8pre+i*.06,.5);put(e,lerp(p.x,540,ringOut),lerp(p.y,880,ringOut),1-ringOut*.5,a*(1-ringOut))});
+ put(sc.circ,540,880,1+ringOut*.4,P(t,A.x8pre,.5)*(1-ringOut)*.9);
+ // нәтиже
+ const gl=pulse(t,A.buz,.9);  // «бұзылған сияқты» — діріл
+ const lift=P(t,A.split1,.6,'io'), mv=P(t,A.add1,.8,'io');
+ sc.res.forEach((e,i)=>{const a=P(t,A.x8res+i*.06,.45,'back');const fs=150*.66;
+  let x=540+(i-3)*fs, y=860+(i%2?1:-1)*gl*8*Math.sin(t*60);
+  if(i===0){// бірінші «1» көтеріліп, оң жаққа барады
+   x=lerp(x,x+40,lift);y=lerp(y,640,lift);
+   x=lerp(x,540+3.3*fs,mv);y=lerp(y,860,mv)}
+  else x=lerp(x,x-fs*1.45,mv);
+  e.style.zIndex=i===0?5:1;
+  put(e,x,y,lerp(1.6,1,a)*(i===0?1+.15*pulse(t,A.x8res+.3,.6):1),cl(a))});
+ put(sc.plus,540+2.45*150*.66,860,1,P(t,A.add1+.4,.4));
+ const f=P(t,A.res1,.6,'back');put(sc.fin,540,1080,lerp(.6,1,f),f);
+},{fi:.25,fo:.3});
+
+// 14 — Екінші айналым
+scene('round2',A.round2,A.x9+.05,sc=>{
+ sc.d=DIG.map((c,i)=>add(sc,num(c,i===0?'gold':'white',124)));
+ sc.l=add(sc,$('<div class="cyan" style="font-size:66px;letter-spacing:.05em">2-айналым</div>'));
+ sc.circ=add(sc,svgRing(268,'rgba(140,220,255,.45)',4,''));
+},(sc,t)=>{
+ const u=P(t,A.round2,A.x9-A.round2-.3,'io');
+ const tilt=62*Math.sin(Math.PI*cl(u*1.15));
+ const ph=-720*u;
+ sc.d.forEach((e,i)=>{const p=ringXY(i,ph,540,860,268,tilt);put(e,p.x,p.y,p.s,P(t,A.round2+i*.05,.4));e.style.zIndex=Math.round(100+p.z)});
+ put(sc.circ,540,860,1,P(t,A.round2,.4)*.9,`perspective(1400px) rotateX(${tilt}deg)`);
+ put(sc.l,540,560,1,P(t,A.round2+.3,.4)*(1-P(t,A.x9-.6,.3)));
+},{fi:.25,fo:.3});
+
+// 15 — ×9, ×10
+scene('x910',A.x9,A.x14+.05,sc=>{
+ const mk=(s,col)=>{const e=num(s,'flat',62);[...e.children].forEach(c=>{if(/[×+=]/.test(c.textContent))c.className+=' cyan'});return e};
+ sc.a1=add(sc,mk('142 857 × 9 = 1 285 713'));sc.a2=add(sc,mk('1 + 285 713 = 285 714'));
+ sc.b1=add(sc,mk('142 857 × 10 = 1 428 570'));sc.b2=add(sc,mk('1 + 428 570 = 428 571'));
+ [sc.a2,sc.b2].forEach(e=>[...e.children].slice(-7).forEach(c=>c.className+=' gold'));
+ sc.ta=add(sc,$('<div class="lbl" style="font-size:38px">= 142 857 × 2</div>'));sc.tb=add(sc,$('<div class="lbl" style="font-size:38px">= 142 857 × 3</div>'));
+ sc.c1=add(sc,num('×11 → ×4','dim',48));sc.c2=add(sc,num('×12 → ×5','dim',48));sc.c3=add(sc,num('…','dim',60));
+ sc.r=DIG.map((c,i)=>add(sc,num(c,i===0?'gold':'white',40)));
+},(sc,t)=>{
+ const ap=(k,d=.45)=>P(t,k,d,'back');
+ put(sc.a1,540,400,lerp(.8,1,ap(A.x9)),ap(A.x9));put(sc.a2,540,500,1,P(t,A.x9+1.0,.4));put(sc.ta,540,575,1,P(t,A.x9+1.3,.4));
+ put(sc.b1,540,720,lerp(.8,1,ap(A.x10)),ap(A.x10));put(sc.b2,540,820,1,P(t,A.x10+1.0,.4));put(sc.tb,540,895,1,P(t,A.x10+1.3,.4));
+ put(sc.c1,540,1010,1,P(t,A.cont,.4)*.9);put(sc.c2,540,1075,1,P(t,A.cont+.3,.4)*.9);put(sc.c3,540,1135,1,P(t,A.cont+.6,.4));
+ sc.r.forEach((e,i)=>{const p=ringXY(i,-(t-A.x9)*60,540,1210,0);e.style.opacity=0});
+},{fi:.25,fo:.3});
+
+// 16 — ×14 = 1 999 998
+scene('x14',A.x14,A.sqpre+.05,sc=>{
+ sc.h=add(sc,num('142 857 × 14 =','white',82));sc.h.querySelectorAll('.ch').forEach((s,j)=>{if(j>=8)s.className+=' cyan'});
+ sc.r=add(sc,num('1 999 998','white',150));sc.r.children[0].className+=' orange';
+ sc.s=add(sc,num('1 + 999 998 =','flat',64));[...sc.s.children].forEach(c=>{if(/[+=]/.test(c.textContent))c.className+=' cyan'});
+ sc.n=[...Array(6)].map(()=>add(sc,num('9','gold',150)));
+ burst(A.x14res+1.5,540,1080,{n:50,sp:650});
+},(sc,t)=>{
+ put(sc.h,540,370,1,P(t,A.x14,.4));
+ const a=P(t,A.x14res,.5,'back');put(sc.r,540,610,lerp(1.5,1,a),cl(a));
+ put(sc.s,540,850,1,P(t,A.x14res+.7,.4));
+ sc.n.forEach((e,i)=>{const b=P(t,A.x14res+1.2+i*.08,.45,'back');const p=pulse(t,A.x14res+1.9+i*.1,.35);
+  e.className='num a gold'+(p>.4?' hl':'');put(e,540+(i-2.5)*120,1060-p*25,lerp(2,1,b),cl(b))});
+},{fi:.25,fo:.3});
+
+// 17 — 142857 × 142857
+scene('sq',A.sqpre,A.big+.05,sc=>{
+ sc.l=add(sc,num('142 857','gold',96));sc.r=add(sc,num('142 857','gold',96));sc.x=add(sc,num('×','cyan',96));
+ sc.t=add(sc,$('<div class="lbl" style="font-size:44px">ӨЗІНЕ КӨБЕЙТУ</div>'));
+},(sc,t)=>{
+ const a=P(t,A.sqpre,.9,'out'), c=P(t,A.sq,1.0,'io'), z=P(t,A.sq+.6,A.big-A.sq,'lin');
+ put(sc.t,540,420,1,P(t,A.sqpre+.3,.5));
+ const s=1+.12*z;
+ put(sc.l,lerp(lerp(-300,300,a),540-190*s,c),lerp(720,860,c),lerp(1,.7,c)*s,a,`perspective(900px) rotateY(${(1-a)*50}deg)`);
+ put(sc.r,lerp(lerp(1380,780,a),540+190*s,c),lerp(1000,860,c),lerp(1,.7,c)*s,a,`perspective(900px) rotateY(${(1-a)*-50}deg)`);
+ put(sc.x,540,860,P(t,A.sq+.3,.5,'back')*s,P(t,A.sq+.3,.3));
+},{fi:.25,fo:.3});
+
+// 18–20 — 20 408 122 449 → екі бөлік → қосу
+scene('big',A.big,A.cyc+.05,sc=>{
+ sc.f=add(sc,num('142 857 × 142 857 =','white',60));[...sc.f.children].forEach(c=>{if(/[×=]/.test(c.textContent))c.className+=' cyan'});
+ const G=['20','408','122','449'];
+ sc.g=G.map(s=>add(sc,num(s,'white',112)));
+ sc.plus=add(sc,num('+','cyan',112));sc.line=add(sc,$('<div style="width:620px;height:7px;border-radius:4px;background:linear-gradient(90deg,rgba(143,234,255,0),#8FEAFF,rgba(143,234,255,0));box-shadow:0 0 14px rgba(80,210,255,.8)"></div>'));
+ sc.res=add(sc,num('142 857','gold',170));
+ burst(A.sumres+.05,540,1170,{n:120,sp:1000,sz:5});burst(A.sumres+.35,540,1170,{n:60,sp:700,c:'143,234,255'});FLASH.push({t:A.sumres,d:.7,a:.55});
+},(sc,t)=>{
+ const fs=112, cw=fs*.64, sp=fs*.26;
+ // бастапқы орындар: 20 408 122 449 бір жолда
+ const widths=[2,3,3,3].map(n=>n*cw), gaps=sp;
+ const tot=widths.reduce((a,b)=>a+b)+3*gaps;let x=540-tot/2;const X0=widths.map(w=>{const c=x+w/2;x+=w+gaps;return c});
+ const fa=P(t,A.split-.2,.6,'io');
+ put(sc.f,540,lerp(380,330,fa),lerp(1,.85,fa),P(t,A.big,.5)*(1-P(t,A.sum-.2,.5)));
+ const rev=[A.p1,A.p2,A.p3,A.p4];
+ // бөлу: «20 408» жоғары-солға, «122 449» төмен-оңға; кейін бағанға қосу
+ const sA=P(t,A.split+.3,.9,'io'), col=P(t,A.sum,.9,'io');
+ const right=765;       // қосу бағанының оң шеті
+ const k=.8,cc=cw*k,ss=sp*k;
+ const tgt=[ // [бөлінген күйі, бағандағы күйі]
+  [[330-1.5*cw-sp/2,560],[right-3*cc-ss-cc,620]],[[330+cw+sp/2,560],[right-1.5*cc,620]],
+  [[640-1.5*cw-sp/2,880],[right-3*cc-ss-1.5*cc,770]],[[640+1.5*cw+sp/2,880],[right-1.5*cc,770]]];
+ sc.g.forEach((e,i)=>{const a=P(t,rev[i]-.05,.6,'back');
+  let x=X0[i],y=760;x=lerp(x,tgt[i][0][0],sA);y=lerp(y,tgt[i][0][1],sA);x=lerp(x,tgt[i][1][0],col);y=lerp(y,tgt[i][1][1],col);
+  const hl=(i<2?pulse(t,A.pa,1.4):pulse(t,A.pb,1.4));
+  e.className='num a '+(hl>.4?'gold':'white');
+  put(e,x,y,(1+.08*hl)*lerp(1,.8,col),cl(a),`perspective(800px) rotateX(${(1-cl(a))*80}deg)`)});
+ const pa=P(t,A.pa-.1,.5,'back');
+ put(sc.plus,lerp(520,right-6*cc-ss-.9*cc,col),lerp(720,770,col),pa*lerp(1,.8,col),cl(pa));
+ put(sc.line,right-3.3*cc,875,P(t,A.sum+.6,.5,'io'),P(t,A.sum+.6,.3),'');
+ const r=P(t,A.sumres,.7,'back');put(sc.res,540,1060,lerp(.4,1,r)+.04*Math.sin((t-A.sumres)*3),cl(r));
+ sc.res.className='num a gold'+(pulse(t,A.sumres,1.2)>.3?' hl':'');
+},{fi:.25,fo:.35});
+
+// 21 — Циклдік сандар
+scene('cyc',A.cyc,A.cta+.05,sc=>{
+ sc.d=DIG.map((c,i)=>add(sc,num(c,i===0?'gold':'white',118)));
+ sc.c=add(sc,svgRing(262,'#8FEAFF',4,'pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 292 292)"'));sc.c.style.filter='drop-shadow(0 0 10px rgba(80,210,255,.8))';
+ sc.t=add(sc,$('<div class="white" style="font-size:72px;letter-spacing:.1em">ЦИКЛДІК САНДАР</div>'));
+},(sc,t)=>{
+ const ph=-(t-A.cyc)*45;
+ const m=P(t,A.cyc,1.0,'io');
+ sc.d.forEach((e,i)=>{const p=ringXY(i,ph,540,800,262);const rx=540+(i-2.5)*118*.68;put(e,lerp(rx,p.x,m),lerp(1060,p.y,m),1,1)});
+ sc.c.querySelector('circle').setAttribute('stroke-dasharray',`${(P(t,A.cyc+.3,1.2,'io')*100).toFixed(1)} 100`);put(sc.c,540,800,1,1);
+ const w=P(t,A.cycword,.6,'back');put(sc.t,540,1180,lerp(.7,1,w),cl(w),'');sc.t.style.letterSpacing=lerp(.4,.1,cl(w))+'em';
+},{fi:.35,fo:.35});
+
+// 22 — Финал
+scene('cta',A.cta,A.total+1,sc=>{
+ sc.d=DIG.map((c,i)=>add(sc,num(c,'gold',140)));
+ sc.ig=add(sc,$('<div class="flat" style="font-size:72px"><span class="ig" style="color:#FFD27A"></span>zhusupovna.g</div>'));
+ sc.tg=add(sc,$('<div class="cyan" style="font-size:44px;letter-spacing:.03em">Мектепте көрсетпейтін математика</div>'));
+ sc.c=add(sc,svgRing(330,'rgba(255,210,130,.25)',3,'stroke-dasharray="3 12"'));
+},(sc,t)=>{
+ const spin=P(t,A.total-1.9,1.2,'io');
+ sc.d.forEach((e,i)=>{const a=P(t,A.cta+i*.05,.6,'back');const sp=cl(spin*1.6-i*.12);
+  const p=ringXY(i,-360*E.io(sp),540,660,0);
+  put(e,540+(i-2.5)*140*.68,660-Math.sin(Math.PI*sp)*60,lerp(.6,1,a),cl(a),`perspective(800px) rotateY(${360*E.io(sp)}deg)`)});
+ put(sc.c,540,660,1+.03*Math.sin(t),P(t,A.cta,.6),`rotate(${t*8}deg)`);
+ const b=P(t,A.cta+.4,.6,'back');put(sc.ig,540,900,lerp(.7,1,b),cl(b));
+ put(sc.tg,540,1000,1,P(t,A.cta+.8,.6));
+},{fi:.35,fo:.01});
+
+// ---------- субтитрлер ----------
+const SUBS=TL.SUB.map(s=>{const toks=[];s.t.replace(/\{([^}]+)\}|(\S+)/g,(m,g,w)=>{toks.push(g?{w:g,g:1}:{w,g:0})});
+ // «{..}.» сияқты тыныс белгілерін санға жапсыру
+ const out=[];for(const k of toks){if(!k.g&&/^[.,!?:—]+$/.test(k.w)&&out.length&&out[out.length-1].g){out[out.length-1].tail=k.w}else out.push(k)}
+ const tot=out.reduce((a,k)=>a+k.w.length+1,0);let acc=0;
+ out.forEach(k=>{k.t=s.s+.05+(acc/tot)*(s.e-s.s)*.8;acc+=k.w.length+1});return Object.assign({},s,{tok:out})});
+const subEl=document.getElementById('sub');let subKey='';
+function drawSub(t){
+ const s=SUBS.find(s=>t>=s.s&&t<s.e+.12);
+ const k=s?s.s:-1;
+ if(k!==subKey){subKey=k;subEl.innerHTML=s?s.tok.map(x=>`<span class="w${x.g?' g':''}">${x.w.replace(/ /g,' ')}${x.tail?`<span style="color:#fff">${x.tail}</span>`:''}</span>`).join(' '):''}
+ if(!s)return;
+ const ws=subEl.children;s.tok.forEach((x,i)=>{const a=P(t,x.t,.2);ws[i].style.opacity=a;ws[i].style.transform=`translateY(${(1-a)*14}px)`});
+ subEl.style.opacity=1-P(t,s.e-.02,.12);
+}
+// ---------- негізгі render(t) ----------
+const cam=document.getElementById('cam');
+function render(t){
+ // камера: баяу «дем алу» + сахна басындағы жұмсақ zoom-in
+ let z=1+.012*Math.sin(t*.5);
+ for(const s of SC){if(t>=s.s&&t<s.s+1.2&&s.id!=='car'&&s.id!=='intro')z*=1+.04*(1-E.out(cl((t-s.s)/1.2)))}
+ z*=1+.05*pulse(t,A.x7res,.6)+.04*pulse(t,A.sumres,.7);
+ cam.style.transform=`scale(${z})`;
+ drawBG(t,z);
+ for(const s of SC){
+  const vis=t>=s.s-.001&&t<s.e+s.fo;
+  if(vis&&!s.el){s.el=document.createElement('div');s.el.className='sc';cam.appendChild(s.el);s.build(s.el)}
+  if(!s.el)continue;
+  s.el.style.display=vis?'block':'none';if(!vis)continue;
+  const op=cl((t-s.s)/s.fi)*(1-cl((t-s.e)/s.fo));
+  s.el.style.opacity=op;
+  s.update(s.el,t);
+ }
+ drawFX(t);drawSub(t);
+ document.getElementById('wm').style.opacity=.78*(1-P(t,A.cta,.4));
+}
+window.render=render;window.DUR=A.total;
+// барлық сахнаны алдын ала құру (BURSTS тізімі толық болуы үшін)
+for(const s of SC){s.el=document.createElement('div');s.el.className='sc';cam.appendChild(s.el);s.build(s.el)}
+window.READY=document.fonts.ready.then(()=>{render(0);return true});
+</script></body></html>
