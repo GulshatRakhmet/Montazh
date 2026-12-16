@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:C;src:url(fonts/comfortaa-700.ttf);font-weight:700}
+@font-face{font-family:G;src:url(fonts/geologica-800.ttf);font-weight:800}
+body{margin:0}#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:C;font-weight:700;color:#fff;
+background:radial-gradient(circle at 540px 960px,rgba(255,170,70,.16),rgba(0,0,0,0) 520px),radial-gradient(circle at 760px 520px,rgba(74,38,150,.75),rgba(0,0,0,0) 800px),radial-gradient(circle at 280px 1400px,rgba(22,60,150,.6),rgba(0,0,0,0) 800px),linear-gradient(#090C26,#0E0A2A 45%,#04040C)}
+.c{position:absolute;left:0;width:1080px;text-align:center}
+.gold{color:#FFD98A;text-shadow:0 2px 0 #E8B45A,0 4px 0 #D39C40,0 6px 0 #B9822F,0 8px 0 #9A6722,0 10px 0 #7A4E17,0 14px 8px rgba(0,0,0,.55),0 0 50px rgba(255,186,80,.55)}
+canvas{position:absolute;left:0;top:0}
+</style></head><body><div id="s"><canvas id="cv" width="1080" height="1920"></canvas>
+<div class="c" style="top:420px;font-size:50px;letter-spacing:.12em;color:#8FEAFF;text-shadow:0 0 20px rgba(80,210,255,.6)">МАТЕМАТИКАДАҒЫ</div>
+<div class="c" style="top:495px;font-family:G;font-weight:800;font-size:118px;letter-spacing:.02em;text-shadow:0 0 40px rgba(150,190,255,.45)">ЕҢ ӘДЕМІ САН</div>
+<div class="c gold" style="top:855px;font-size:210px;letter-spacing:.02em">142857</div>
+<div class="c" style="top:1360px;font-size:60px;color:#fff">142857 <span style="color:#8FEAFF">×</span> 7 <span style="color:#8FEAFF">=</span> <span style="color:#FFD27A">?</span></div>
+<div class="c" style="top:1500px;font-size:36px;color:rgba(255,255,255,.75)">@zhusupovna.g</div>
+</div><script>
+document.fonts.load('700 54px C').then(()=>{
+const x=document.getElementById('cv').getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<140;i++){const px=r()*1080,py=r()*1920,R=r()*2.4+.4;x.fillStyle=`rgba(${r()<.6?'255,214,140':'140,225,255'},${.2+r()*.5})`;x.beginPath();x.arc(px,py,R,0,7);x.fill()}
+x.strokeStyle='rgba(143,234,255,.9)';x.lineWidth=5;x.shadowColor='rgba(80,210,255,.9)';x.shadowBlur=20;
+x.beginPath();x.arc(540,960,330,-2.5,-.64);x.stroke();x.beginPath();x.arc(540,960,330,.64,2.5);x.stroke();
+x.shadowBlur=0;x.setLineDash([4,14]);x.strokeStyle='rgba(255,210,130,.45)';x.lineWidth=3;x.beginPath();x.arc(540,960,280,0,7);x.stroke();
+x.setLineDash([]);x.font='700 54px C';x.textAlign='center';x.textBaseline='middle';
+'142857'.split('').forEach((d,i)=>{const a=-Math.PI/2+i*Math.PI/3;x.fillStyle=i==0?'rgba(255,210,120,.75)':'rgba(200,220,255,.55)';x.fillText(d,540+Math.cos(a)*280,960+Math.sin(a)*300)});
+window.OK=1});
+</script></body></html>
