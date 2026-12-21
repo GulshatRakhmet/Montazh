@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Бөлшектермен амалдар — интерактивті сабақ</title>
-<meta name="claude:search" content="Аралас сандар мен жай бөлшектерді қосу, азайту, көбейту және бөлу тақырыбына интерактивті математика сабағы. Оқушы аты-жөнін жазып, бөлшек, аралас сан немесе натурал сан ұяшықтарына жауап енгізеді. Соңында 10 күрделі үй жұмысы және сабақ баллы шығады; мұғалім кім аяқтағанын көреді. Онлайн тест, жұмыс дәптері сияқты.">
+<meta name="claude:search" content="Аралас сандар мен жай бөлшектерді қосу, азайту, көбейту және бөлу тақырыбына интерактивті математика сабағы. Оқушы аты-жөнін жазып, бөлшек, аралас сан немесе натурал сан ұяшықтарына жауап енгізеді. Соңында 10 күрделі есеп және сабақ баллы шығады; мұғалім кім аяқтағанын көреді. Онлайн тест, жұмыс дәптері сияқты.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ th{color:var(--mute);font-weight:800}
     </div></section>
 
     <section class="hw"><div class="wrap">
-      <div class="sec-h"><h2>Үй жұмысы</h2><span>10 күрделірек есеп</span></div>
+      <div class="sec-h"><h2>Енді күрделі есептерге көшейік</h2><span>10 күрделірек есеп</span></div>
       <div id="hwtasks"></div>
     </div></section>
 
@@ -119,7 +119,7 @@ th{color:var(--mute);font-weight:800}
 
   <section id="teacher" hidden><div class="wrap">
     <div class="sec-h"><h2>Мұғалім панелі</h2><span id="tsum"></span></div>
-    <table class="stack"><thead><tr><th>Оқушы</th><th>Сынып</th><th>Сабақ</th><th>Үй жұмысы</th><th>Балл</th><th>Күйі</th></tr></thead><tbody id="tbody"></tbody></table>
+    <table class="stack"><thead><tr><th>Оқушы</th><th>Сынып</th><th>Сабақ</th><th>Күрделі есептер</th><th>Балл</th><th>Күйі</th></tr></thead><tbody id="tbody"></tbody></table>
     <p class="note" id="tempty">Әзірге ешкім кірген жоқ.</p>
   </div></section>
 </main>
@@ -225,7 +225,7 @@ function counts(){
 function top(){
   const c=counts();
   $("who").textContent=S.name+(S.cls?" · "+S.cls:"");
-  $("cnt").textContent=`Сабақ: ${c.done}/10 · Үй: ${c.hd}/10`;
+  $("cnt").textContent=`Сабақ: ${c.done}/10 · Күрделі: ${c.hd}/10`;
   $("prog").style.width=((c.done+c.hd)/20*100)+"%";
 }
 function save(remote){
@@ -256,7 +256,7 @@ function result(){
   const c=counts();
   $("mName").textContent=S.name+(S.cls?" · "+S.cls:"");
   $("mScore").textContent=S.score;
-  $("mDetail").textContent=`Сабақтағы есептер: ${c.ok}/10 дұрыс · Үй жұмысы: ${c.hok}/10 дұрыс`;
+  $("mDetail").textContent=`Сабақтағы есептер: ${c.ok}/10 дұрыс · Күрделі есептер: ${c.hok}/10 дұрыс`;
   $("mDate").textContent=new Date(S.finAt||Date.now()).toLocaleString("kk-KZ");
   $("overlay").hidden=false;$("mClose").focus();
 }
