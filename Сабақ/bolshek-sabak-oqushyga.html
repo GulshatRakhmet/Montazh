@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бөлшектермен амалдар — интерактивті сабақ</title>
+<meta name="claude:search" content="Аралас сандар мен жай бөлшектерді қосу, азайту, көбейту және бөлу тақырыбына интерактивті математика сабағы. Оқушы аты-жөнін жазып, бөлшек, аралас сан немесе натурал сан ұяшықтарына жауап енгізеді. Соңында 10 күрделі есеп және сабақ баллы шығады; Онлайн тест, жұмыс дәптері сияқты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ec,#14182b);--card:light-dark(#ffffff,#1e2440);--ink:light-dark(#1d2033,#f1f2fa);--mute:light-dark(#5d6178,#a9adc6);
+--main:light-dark(#2f5bea,#7b9bff);--main2:light-dark(#e9efff,#26305a);--acc:#ff7a1a;--ok:light-dark(#11865a,#46d39a);--okbg:light-dark(#e3f7ee,#173a2e);
+--bad:light-dark(#d12f3d,#ff7480);--badbg:light-dark(#fde8ea,#45202a);--line:light-dark(#e4e0d6,#323a60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:0 20px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--main);color:#fff}.btn.alt{background:var(--acc)}.btn.ghost{background:var(--main2);color:var(--main)}
+button:disabled{opacity:.5;cursor:default}
+input{font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--main);color:#fff;padding:28px 0 34px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:900;max-width:16em}
+.hero p{margin:10px 0 0;opacity:.92;max-width:38em}
+.hero svg{position:absolute;right:-20px;top:-10px;width:300px;opacity:.18;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px}
+.chip{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 14px;font-weight:800}
+.prog{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+section{padding:26px 0}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:clamp(24px,4.5vw,32px);font-weight:900}
+.sec-h span{color:var(--mute)}
+.task{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.task.ok{border-color:var(--ok);background:var(--okbg)}.task.bad{border-color:var(--bad);background:var(--badbg)}
+.tn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--main2);color:var(--main);font-weight:900;margin-right:8px;flex:none}
+.q{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:20px;font-weight:600}
+.txt{font-size:17px;font-weight:600;margin:0 0 8px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px;font-size:.9em}
+.fr b:first-child{border-bottom:2px solid currentColor;padding:0 3px}.fr b{font-weight:800}
+.mx{display:inline-flex;align-items:center;gap:2px}
+.ans{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ans .lbl{color:var(--mute);font-size:14px;font-weight:700;width:100%}
+.inp{display:inline-flex;align-items:center;gap:6px}
+.inp input{width:64px;text-align:center;padding:6px 4px}
+.inp .whole{width:70px;height:56px;font-size:22px}
+.stackf{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.stackf hr{width:100%;border:0;border-top:3px solid var(--ink);margin:0}
+.fb{margin-top:10px;font-weight:800}.ok .fb{color:var(--ok)}.bad .fb{color:var(--bad)}.fb.warn{color:var(--acc)}
+.hw{background:light-dark(#fff1e3,#2a2338)}
+.hw .task{border-style:dashed}
+.finish{text-align:center;padding:30px 0 60px}
+.overlay{position:fixed;inset:0;background:rgba(10,14,30,.6);display:grid;place-items:center;padding:16px;z-index:9}
+.overlay[hidden]{display:none}
+.modal{background:var(--card);border-radius:24px;padding:28px 22px;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.score{font-size:clamp(56px,16vw,90px);font-weight:900;color:var(--main);line-height:1}
+.modal h2{font-size:28px;font-weight:900;margin:6px 0 6px}
+.modal .bye{background:var(--main2);border-radius:14px;padding:14px;margin:16px 0 4px;font-weight:800}
+.start{max-width:460px;margin:30px auto;background:var(--card);border-radius:24px;padding:26px 22px;border:2px solid var(--line)}
+.start label{display:block;font-weight:800;margin:14px 0 6px}
+.start input{width:100%}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+#teacher{background:var(--card);border-top:4px solid var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:800}
+.done{color:var(--ok);font-weight:900}.wait{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="#fff" stroke-width="10"/><path d="M100 10v180M10 100h180M36 36l128 128" stroke="#fff" stroke-width="8"/><path d="M100 100L100 10A90 90 0 0 1 190 100Z" fill="#fff"/></svg>
+  <div class="wrap">
+    <h1>Аралас сандар мен жай бөлшектерге амалдар</h1>
+    <p>Қосу, азайту, көбейту, бөлу. Әр есептің жауабын ұяшыққа жазып, «Тексеру» батырмасын басыңыз. Жауапты қысқартылған түрде жазыңыз.</p>
+    <div class="bar" id="topbar" hidden>
+      <span class="chip" id="who"></span>
+      <span class="chip" id="cnt">0 / 10</span>
+    </div>
+    <div class="prog" id="progw" hidden><i id="prog"></i></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <form class="start" id="startForm">
+      <h2>Сабаққа кіру</h2>
+      <label for="fname">Аты-жөніңіз</label>
+      <input id="fname" autocomplete="off" placeholder="Мысалы: Әлиева Айгерім" required>
+      <label for="cls">Сынып</label>
+      <input id="cls" autocomplete="off" placeholder="Мысалы: 6 «А»">
+      <p style="margin:18px 0 0"><button class="btn" type="submit" style="width:100%">Сабақты бастау</button></p>
+      <p class="note" id="syncNote">Сабақ соңында бағаңызды скриншоттап группаға жіберіңіз.</p>
+    </form>
+  </div>
+
+  <div id="lesson" hidden>
+    <section><div class="wrap">
+      <div class="sec-h"><h2>Сабақтағы тапсырмалар</h2><span>10 есеп · әрқайсысы 1 балл</span></div>
+      <div id="tasks"></div>
+    </div></section>
+
+    <section class="hw"><div class="wrap">
+      <div class="sec-h"><h2>Енді күрделі есептерге көшейік</h2><span>10 күрделірек есеп</span></div>
+      <div id="hwtasks"></div>
+    </div></section>
+
+    <div class="wrap finish">
+      <button class="btn alt" id="finishBtn" style="font-size:20px;min-height:58px;padding:0 34px">Сабақты аяқтау</button>
+      <p class="note">Аяқтағаннан кейін жауаптарды өзгертуге болмайды.</p>
+    </div>
+  </div>
+
+
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div id="mName" style="font-weight:800;color:var(--mute)"></div>
+    <h2 id="mTitle">Сіздің бағаңыз</h2>
+    <div class="score"><span id="mScore">0</span> балл</div>
+    <div id="mDetail" style="margin-top:8px;font-weight:700"></div>
+    <div class="bye">Сабақ аяқталды, сау болыңыздар!<br>Бағаларыңызды скриншоттап группаға жіберіңіз.</div>
+    <div class="note" id="mDate"></div>
+    <p style="margin:16px 0 0"><button class="btn ghost" id="mClose">Жабу</button></p>
+  </div>
+</div>
+
+<script>
+{
+// [type, expression or text, answer [whole, num, den]]
+const T=[
+ {q:"2/7 + 3/7",t:"f",a:[0,5,7]},
+ {q:"5/6 − 1/4",t:"f",a:[0,7,12]},
+ {q:"2 1/3 + 1 1/2",t:"m",a:[3,5,6]},
+ {q:"4 1/5 − 2 3/5",t:"m",a:[1,3,5]},
+ {q:"3/4 · 8/9",t:"f",a:[0,2,3]},
+ {q:"1 1/2 · 2 2/3",t:"n",a:[4,0,1]},
+ {q:"5/8 : 5/12",t:"m",a:[1,1,2]},
+ {q:"3 3/4 : 1 1/4",t:"n",a:[3,0,1]},
+ {q:"6 − 2 5/8",t:"m",a:[3,3,8]},
+ {txt:"Бірінші себетте 2 1/4 кг алма, екіншісінде 1 2/3 кг алма бар. Екі себетте барлығы неше кг алма бар?",t:"m",a:[3,11,12]}
+];
+const H=[
+ {q:"(2 1/2 + 1 3/4) · 4/17",t:"n",a:[1,0,1]},
+ {q:"3 1/3 : (5/6 − 1/2)",t:"n",a:[10,0,1]},
+ {q:"(1 2/5 − 3/4) · 2 6/7",t:"m",a:[1,6,7]},
+ {q:"4 1/2 : 1 1/8 − 2 2/3",t:"m",a:[1,1,3]},
+ {q:"5/6 · 3/10 + 7/12",t:"f",a:[0,5,6]},
+ {q:"(3 3/5 − 1 7/10) : 1 9/10",t:"n",a:[1,0,1]},
+ {q:"2 1/4 · 1 1/3 + 5/6 : 1 2/3",t:"m",a:[3,1,2]},
+ {txt:"Велосипедші 1 сағатта 12 3/4 км жүреді. Ол 2 2/3 сағатта неше км жүреді?",t:"n",a:[34,0,1]},
+ {txt:"Бірінші құбыр 1 сағатта бассейннің 3/8 бөлігін, екіншісі 1/4 бөлігін толтырады. Екі құбыр бірге 1 1/3 сағатта бассейннің қандай бөлігін толтырады?",t:"f",a:[0,5,6]},
+ {q:"(7/9 + 1 1/6) : (2 1/3 − 1 5/9)",t:"m",a:[2,1,2]}
+];
+const TL={n:"Натурал сан",f:"Жай бөлшек",m:"Аралас сан"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const frac=(n,d)=>`<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+const fmt=s=>s.replace(/(\d+) (\d+)\/(\d+)/g,(m,w,n,d)=>`<span class="mx">${w}${frac(n,d)}</span>`).replace(/(\d+)\/(\d+)/g,(m,n,d)=>frac(n,d));
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+
+const KEY="bolshek-sabak-v1";
+let S={name:"",cls:"",res:{},fin:false,score:0,hw:0,at:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+const hot=window.claude?.hot;
+
+function inputHtml(id,t){
+  const f=`<span class="stackf"><input id="${id}n" inputmode="numeric" aria-label="Алымы"><hr><input id="${id}d" inputmode="numeric" aria-label="Бөлімі"></span>`;
+  if(t==="n")return `<span class="inp"><input class="whole" id="${id}w" inputmode="numeric" aria-label="Натурал сан"></span>`;
+  if(t==="f")return `<span class="inp">${f}</span>`;
+  return `<span class="inp"><input class="whole" id="${id}w" inputmode="numeric" aria-label="Бүтін бөлігі">${f}</span>`;
+}
+function card(p,i,pre){
+  const id=pre+i;
+  const body=p.txt?`<p class="txt">${fmt(p.txt)}</p>`:`<div class="q">${fmt(p.q)} = ?</div>`;
+  return `<div class="task" id="c${id}"><div style="display:flex;gap:6px;align-items:flex-start"><span class="tn">${i+1}</span><div style="flex:1">${body}
+  <div class="ans"><span class="lbl">Жауабы — ${TL[p.t]}</span>${inputHtml(id,p.t)}<button class="btn" data-k="${id}">Тексеру</button></div>
+  <div class="fb" id="f${id}"></div></div></div></div>`;
+}
+$("tasks").innerHTML=T.map((p,i)=>card(p,i,"t")).join("");
+$("hwtasks").innerHTML=H.map((p,i)=>card(p,i,"h")).join("");
+const prob=k=>(k[0]==="t"?T:H)[+k.slice(1)];
+const num=v=>/^\d+$/.test(v.trim())?parseInt(v,10):NaN;
+
+function check(k){
+  if(S.fin)return;
+  const p=prob(k),t=p.t,[aw,an,ad]=p.a;
+  const w=t==="f"?0:num($(k+"w").value), n=t==="n"?0:num($(k+"n").value), d=t==="n"?1:num($(k+"d").value);
+  const fb=$("f"+k);fb.className="fb";
+  if([w,n,d].some(isNaN)||d===0){fb.className="fb warn";fb.textContent="Барлық ұяшықты сандармен толтырыңыз.";return}
+  const val=(w*d+n)/d, exp=(aw*ad+an)/ad, eq=Math.abs(val-exp)<1e-9;
+  if(eq){
+    if(t!=="n"&&gcd(n,d)!==1){fb.className="fb warn";fb.textContent="Мәні дұрыс, бірақ бөлшекті қысқартыңыз.";return}
+    if(t==="m"&&(n>=d||n===0)){fb.className="fb warn";fb.textContent="Мәні дұрыс, бірақ бөлшек бөлігі дұрыс бөлшек болуы керек.";return}
+  }
+  S.res[k]={v:[w,n,d],ok:eq};
+  save(true);paint(k);
+}
+function show(a,t){return t==="n"?String(a[0]):t==="f"?`${a[1]}/${a[2]}`:`${a[0]} ${a[1]}/${a[2]}`}
+function paint(k){
+  const r=S.res[k],c=$("c"+k),p=prob(k);if(!r)return;
+  const [w,n,d]=r.v;
+  if(p.t!=="f")$(k+"w").value=w; if(p.t!=="n"){$(k+"n").value=n;$(k+"d").value=d}
+  c.querySelectorAll("input,button").forEach(e=>e.disabled=true);
+  c.classList.add(r.ok?"ok":"bad");
+  const fb=$("f"+k);fb.className="fb";
+  fb.innerHTML=r.ok?"Дұрыс! ✓":`Қате. Дұрыс жауабы: ${fmt(show(p.a,p.t))}`;
+}
+function counts(){
+  let done=0,ok=0,hd=0,hok=0;
+  for(const [k,r] of Object.entries(S.res)){if(k[0]==="t"){done++;if(r.ok)ok++}else{hd++;if(r.ok)hok++}}
+  return {done,ok,hd,hok};
+}
+function top(){
+  const c=counts();
+  $("who").textContent=S.name+(S.cls?" · "+S.cls:"");
+  $("cnt").textContent=`Сабақ: ${c.done}/10 · Күрделі: ${c.hd}/10`;
+  $("prog").style.width=((c.done+c.hd)/20*100)+"%";
+}
+function save(remote){
+  S.at=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  top();
+  if(remote)push();
+}
+hot?.snapshot(()=>S);
+
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)check(b.dataset.k)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".task input")){e.preventDefault();const b=e.target.closest(".task").querySelector("button[data-k]");b&&check(b.dataset.k)}});
+
+function enter(){
+  $("startForm").hidden=true;$("lesson").hidden=false;$("topbar").hidden=false;$("progw").hidden=false;
+  Object.keys(S.res).forEach(paint);top();
+  if(S.fin){$("finishBtn").disabled=true;lockAll()}
+}
+function lockAll(){document.querySelectorAll("#lesson input,#lesson button[data-k]").forEach(e=>e.disabled=true)}
+$("startForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("fname").value.trim();if(n.length<2){$("fname").focus();return}
+  S.name=n.slice(0,80);S.cls=$("cls").value.trim().slice(0,30);
+  save(true);enter();
+});
+
+function result(){
+  const c=counts();
+  $("mName").textContent=S.name+(S.cls?" · "+S.cls:"");
+  $("mScore").textContent=S.score;
+  $("mDetail").textContent=`Сабақтағы есептер: ${c.ok}/10 дұрыс · Күрделі есептер: ${c.hok}/10 дұрыс`;
+  $("mDate").textContent=new Date(S.finAt||Date.now()).toLocaleString("kk-KZ");
+  $("overlay").hidden=false;$("mClose").focus();
+}
+$("finishBtn").addEventListener("click",()=>{
+  if(S.fin){result();return}
+  const c=counts();
+  S.fin=true;S.score=c.ok;S.hw=c.hok;S.finAt=Date.now();
+  save(true);lockAll();result();
+});
+$("mClose").addEventListener("click",()=>{$("overlay").hidden=true});
+
+function push(){}
+function boot(d){
+  if(d&&d.name)S=Object.assign(S,d);
+  if(S.name){$("fname").value=S.name;$("cls").value=S.cls;enter()}
+}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
