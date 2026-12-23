@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><style>
 @font-face{font-family:M;src:url(../../.claude/skills/montazh-pro/fonts/Montserrat-Black.ttf)}
-body{margin:0;background:#0f0}svg{display:block}text{font-family:M}</style><div id=r></div><script>
+body{margin:0;background:#0f0}svg{display:block}text{font-family:M;stroke:#10131b;stroke-width:12;paint-order:stroke;stroke-linejoin:round}</style><div id=r></div><script>
 // frame(t): t in seconds, 0..30. Gauge greens are kept away from the #00FF00 key colour.
 const S=[[255,45,61],[255,122,26],[255,201,40],[165,215,50],[40,190,130]];
 function col(p){let x=Math.min(3.9999,Math.max(0,p/25)),i=x|0,f=x-i;return`rgb(${S[i].map((a,k)=>Math.round(a+(S[i+1][k]-a)*f))})`}
@@ -10,11 +10,11 @@ function needle(t){let n=.5*Math.sin(t*39)+.35*Math.sin(t*57+1)+.25*Math.sin(t*2
  let amp=t<.8?0:t<22.5?1.5:t<27?.8:0,edge=t<22.5?Math.min(1,Math.max(0,(t-.8)/.6)):Math.min(1,Math.max(0,(27-t)/.15));
  return Math.max(0,Math.min(t<27?99.7:100,base(t)+n*amp*edge))}
 const cx=1050,cy=540,pt=(r,p)=>{let a=Math.PI*(p/100);return[cx-r*Math.sin(a),cy+r*Math.cos(a)]};
-function frame(t){let p=Math.round(base(t)),v=needle(t),N=50,o='<rect x="530" y="25" width="860" height="1030" rx="70" fill="#10131b"/>';
- for(let i=0;i<N;i++){let a=i*100/N+.28,b=(i+1)*100/N-.28,[x,y]=pt(370,a),[X,Y]=pt(370,b);
+function frame(t){let p=Math.round(base(t)),v=needle(t),N=40,o='';
+ for(let i=0;i<N;i++){let a=i*100/N+.42,b=(i+1)*100/N-.42,[x,y]=pt(370,a),[X,Y]=pt(370,b);
   o+=`<path d="M${x} ${y}A370 370 0 0 1 ${X} ${Y}" stroke="${(i+.5)*100/N<=v?col((a+b)/2):'#2a3040'}" stroke-width="90" fill="none"/>`}
- for(let q of[0,25,50,75,100]){let[x,y]=pt(462,q);o+=`<text x="${x}" y="${y+13}" font-size="36" text-anchor="middle" fill="${p>=q?'#fff':'#7b8499'}">${q}</text>`}
- let[x,y]=pt(303,v),[X,Y]=pt(215,v);o+=`<path d="M${X} ${Y}L${x} ${y}" stroke="#fff" stroke-width="20" stroke-linecap="round"/>`;
+ for(let q of[0,25,50,75,100]){let[x,y]=pt(462,q);o+=`<text x="${x}" y="${y+13}" font-size="36" text-anchor="middle" fill="${p>=q?'#fff':'#aab2c4'}">${q}</text>`}
+ let[x,y]=pt(303,v),[X,Y]=pt(215,v);o+=`<path d="M${X} ${Y}L${x} ${y}" stroke="#10131b" stroke-width="34" stroke-linecap="round"/><path d="M${X} ${Y}L${x} ${y}" stroke="#fff" stroke-width="20" stroke-linecap="round"/>`;
  let d=t-27.25,s=d>0&&d<.6?1+.14*Math.sin(Math.PI*d/.6):1;
  o+=`<g transform="translate(1115 540) scale(${s})"><text y="57" font-size="160" text-anchor="middle" fill="${col(p)}">${p}%</text></g>`;
  return`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="#0f0"/>${o}</svg>`}
