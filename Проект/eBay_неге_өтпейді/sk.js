@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('requestfailed',r=>console.log('MISS',r.url()));await p.goto('file://'+__dirname+'/web/index.html');await p.evaluate(()=>ready);
+const [,,dir,k,n]=process.argv;const ts=await p.evaluate(()=>{const a=[];SC.forEach((s,i)=>{const e=Math.min(s.b,TOTAL),d=e-s.a;if(d>6.5)a.push(s.a+d*.52);a.push(e-(i==SC.length-1?1:.25))});return a});if(k==0)console.log('frames',ts.length,'total',await p.evaluate(()=>TOTAL));
+/*warm*/for(const w of[5,60,150]){await p.evaluate(t=>render(t),w);await p.screenshot()}
+for(let i=+k;i<ts.length;i+=+n){const t=ts[i];const r=await p.evaluate(t=>check(t),t);if(r.length)console.log(t.toFixed(1),JSON.stringify(r).slice(0,400));await p.screenshot({path:`${dir}/${t.toFixed(2).padStart(6,'0')}.png`})}await b.close()})()

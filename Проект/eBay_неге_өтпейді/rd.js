@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const {spawn}=require('child_process');const [k,n,A,Z,pre,W]=process.argv.slice(2).map((v,i)=>i==4?v:Number(v));
+(async()=>{const F0=Math.round(A*30),N=Math.round(Z*30)-F0,a=F0+Math.floor(N*k/n),z=F0+Math.floor(N*(k+1)/n);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/web/index.html');await p.evaluate(()=>ready);
+for(const w of[a/30,60,150,a/30]){await p.evaluate(t=>render(t),w);await p.screenshot()}
+const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-vf',`scale=${W}:-2:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p`,'-c:v','libx264','-preset','veryfast','-crf','16','-threads','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`${pre}${k}.mp4`],{stdio:['pipe','inherit','inherit']});
+for(let i=a;i<z;i++){await p.evaluate(t=>render(t),i/30+1e-4);const s=await p.screenshot({type:'jpeg',quality:96});if(!f.stdin.write(s))await new Promise(r=>f.stdin.once('drain',r));if((i-a)%300==0)console.log(k,i-a,z-a,Date.now()/1000|0)}
+f.stdin.end();await new Promise(r=>f.on('close',r));await b.close()})()
