@@ -1,0 +1,258 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(a/Montserrat-Medium.ttf)}@font-face{font-family:M;font-weight:700;src:url(a/Montserrat-Bold.ttf)}@font-face{font-family:M;font-weight:800;src:url(a/Montserrat-ExtraBold.ttf)}@font-face{font-family:M;font-weight:900;src:url(a/Montserrat-Black.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:M;font-weight:500;color:#fff;background:radial-gradient(900px 700px at 74% 16%,#214a32 0%,rgba(33,74,50,0) 70%),linear-gradient(165deg,#10402f 0%,#0d3024 38%,#0a2419 68%,#092118 100%)}
+.sc,.e{position:absolute}.sc{inset:0}.e{will-change:transform,opacity}
+.H{font-weight:800;line-height:1.12;letter-spacing:-.5px}.g{color:#E8BF67}.r{color:#F9766E}.gr{color:#8FDC94}.c{text-align:center}
+.card{background:#FCFAF5;border-radius:22px;color:#14251c;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.row{display:flex;align-items:center;gap:22px;padding:0 26px}.row b{font-weight:700;font-size:33px;line-height:1.15;display:block}.row i{font-style:normal;font-size:25px;color:#5e6d64;display:block;margin-top:4px;line-height:1.2}
+.ic{width:66px;height:66px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.ig{background:#E0F1E4;color:#1f7a45}.iy{background:#FAE9C6;color:#a06d10}.ir{background:#FDE0DD;color:#D93A2E}
+svg.l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:99px;font-weight:700;color:#fff;white-space:nowrap}
+.win{background:#fff;border-radius:22px;overflow:hidden;color:#191919;box-shadow:0 0 0 6px #050f0a,0 22px 50px rgba(0,0,0,.4)}
+.bar{height:74px;display:flex;align-items:center;gap:20px;padding:0 26px;border-bottom:2px solid #e8e8e8;font-size:25px;color:#666}
+.hl{border:7px solid #E4261C;border-radius:26px;box-shadow:0 0 0 8px rgba(228,38,28,.22)}
+.full{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+img{display:block}
+#pb{left:78px;top:222px;width:921px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}#pf{height:6px;border-radius:3px;background:#E8BF67}
+#ls,#ln{position:absolute;top:236px;font-size:25px;font-weight:700}#ls{left:78px;color:#A8C4B4}#ln{right:81px;color:#E8BF67}
+#cp{position:absolute;left:0;width:1080px;top:1312px;display:flex;justify-content:center;transform:translateY(-50%)}
+#cb{background:rgba(3,18,12,.88);border-radius:18px;padding:17px 30px;font-weight:700;font-size:44px;line-height:58px;text-align:center;white-space:nowrap}
+</style></head><body><div id="st"></div><div class="e" id="pb"><div id="pf"></div></div><div id="ls"></div><div id="ln">eBay-дағы нарушения</div><div id="cp"><div id="cb"></div></div>
+<script src="data.js"></script><script>
+const TOTAL=194.0,st=document.getElementById('st');window.TOTAL=TOTAL;
+const L=(n,s=38,w=2)=>`<svg class="l" viewBox="0 0 24 24" width="${s}" height="${s}" style="stroke-width:${w}">${IC[n]}</svg>`;
+let cur,SC=[],EL=[];
+function scene(a,b,lab){const d=document.createElement('div');d.className='sc';st.appendChild(d);cur={d,a,b,lab};SC.push(cur)}
+// t: көріну уақыты, fx: анимация, o: жоғалу, k: [[prop,t0,t1,from,to]]
+function E(x,y,w,h,html,t,fx='up',opt={}){const d=document.createElement('div');d.className='e '+(opt.c||'');d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}${opt.s||''}`;d.innerHTML=html;(opt.p||cur.d).appendChild(d);EL.push({d,t:t??cur.a,fx,o:opt.o,k:opt.k||[],sc:cur});return d}
+const T=(html,y=300,sz=70,t,o={})=>E(o.x??78,y,o.w??924,0,html,t,'up',{...o,c:'H '+(o.c||''),s:`font-size:${sz}px;`+(o.s||'')});
+const R=(y,icon,col,b,i,t,o={})=>E(o.x??78,y,o.w??921,o.h??118,`<div class="ic ${col}">${L(icon)}</div><div style="flex:1"><b style="${o.bs||''}">${b}</b>${i?`<i style="${o.is||''}">${i}</i>`:''}</div>${o.end?`<div class="ic ${o.end=='x'?'ir':'ig'}" style="width:54px;height:54px">${L(o.end,34,2.6)}</div>`:''}`,t,o.fx||'up',{...o,c:'card row'});
+const P=(x,y,w,h,txt,bg,t,sz=30,o={})=>E(x,y,w,h,`<div class="pill full" style="background:${bg};font-size:${sz}px;${o.is||''}">${txt}</div>`,t,o.fx||'pop',o);
+const AR=(x,y,s,col,t,rot=0,o={})=>E(x,y,s,s,`<svg class="l" viewBox="0 0 24 24" width="${s}" height="${s}" style="color:${col};stroke-width:2;transform:rotate(${rot}deg)">${IC['arrow-down']}</svg>`,t,'fade',o);
+const EB=h=>`<img src="a/EBay_logo.svg" style="height:${h}px">`;
+const G='#2E9A5B',RD='#D93A2E',GD='#E8BF67',CO='#F9766E';
+const foto=(src,w,h,r=14)=>`<img src="a/${src}" style="width:${w}px;height:${h}px;object-fit:cover;object-position:50% ${src=='tf.png'?82:50}%;border-radius:${r}px">`;
+const HL=(x,y,w,h,t,o={})=>E(x,y,w,h,'',t,'ring',{...o,c:'hl'});
+const CUR=(x0,y0,x1,y1,t,c,o={})=>E(0,0,70,70,`<svg viewBox="0 0 24 24" width="70" height="70"><path d="M4 3l7 17 2.6-7L21 10.500z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>`,t,'fade',{...o,k:[['x',t,c-.1,x0,x1],['y',t,c-.1,y0,y1],['s',c-.1,c,1,.8],['s',c,c+.15,.8,1]]});
+const chan=()=>`<svg viewBox="0 0 230 150" width="100%"><defs><mask id="w1"><rect width="230" height="150" fill="#fff"/><path d="M178 36A55 55 0 1 0 178 114" transform="translate(0 0)" fill="none" stroke="#000" stroke-width="27" stroke-dasharray="0 95 45 400"/></mask></defs><g fill="none" stroke="#FCFAF5" stroke-width="18"><path mask="url(#w1)" d="M52 36A55 55 0 1 1 52 114"/><path d="M178 36A55 55 0 1 0 178 114"/></g></svg>`;
+const DI=h=>`<img src="a/Dior_Logo.svg" style="height:${h}px;filter:brightness(0) invert(.98)">`;
+
+// 1 ── кіріспе
+scene(0,4.85,'');
+T('eBay-дағы<br>нарушения:',300,104,.15,{c:'c'});T('<span class="g">себептері және<br>алдын алу жолдары</span>',555,62,.75,{c:'c'});
+E(150,745,780,400,`<div class="bar">${EB(40)}<div style="flex:1;height:38px;border-radius:19px;border:2px solid #999;padding-left:16px;font-size:20px;line-height:34px">Search for anything</div></div><div style="display:flex;gap:20px;padding:26px">${'<div style="flex:1;height:150px;border-radius:14px;background:#eef0ee"></div>'.repeat(4)}</div><div style="display:flex;gap:20px;padding:0 26px">${'<div style="flex:1;height:18px;border-radius:9px;background:#e3e6e3"></div>'.repeat(4)}</div>`,1.0,'up',{c:'win'});
+E(215,880,650,150,`<div class="ic ir" style="width:88px;height:88px">${L('triangle-alert',56)}</div><div><b style="color:#D93A2E;font-size:29px">Warning</b><b style="font-size:33px;margin-top:6px">You violated eBay’s policies</b></div>`,2.3,'pop',{c:'card row',s:'box-shadow:0 14px 50px rgba(0,0,0,.45)'});
+// 2 ── почтаға хабар
+scene(4.85,12.27,'Кіріспе');
+T('eBay-да <span class="g">жұмыс бастадық</span>',300,60,4.95,{o:7.6});
+R(420,'user','ig','Сіздің аккаунт','eBay-ға тіркелдіңіз',5.1,{o:7.6});AR(500,555,78,GD,5.6,0,{o:7.6});
+R(650,'package','iy','Тауар салынды','жұмыс жасай бастадыңыз',5.75,{o:7.6,end:'check'});
+T('Почтаға <span class="g">хабарлама</span> келді',300,60,7.7);
+E(78,410,921,700,`<div class="bar" style="height:92px;font-size:32px;color:#222;font-weight:700"><span style="color:#D93A2E">${L('mail',46)}</span>Кіріс хаттар</div>`+[0,1,2].map(i=>`<div style="position:absolute;left:0;right:0;top:${285+i*135}px;height:135px;border-top:2px solid #eee;padding:34px 30px;display:flex;gap:24px"><div style="width:66px;height:66px;border-radius:50%;background:#e6eae7"></div><div><div style="width:${[330,260,300][i]}px;height:20px;background:#dde2de;border-radius:10px;margin-top:8px"></div><div style="width:${[560,610,480][i]}px;height:16px;background:#edf0ed;border-radius:8px;margin-top:16px"></div></div></div>`).join(''),7.8,'up',{c:'win'});
+E(98,518,881,160,`<div style="width:120px">${EB(46)}</div><div style="flex:1"><b style="font-size:32px;color:#D93A2E">Вы нарушили правила eBay</b><i>eBay · қазір</i></div><div style="width:22px;height:22px;border-radius:50%;background:#0968f6"></div>`,9.2,'pop',{c:'row',s:'background:#FFF3F1;border-radius:18px;border:3px solid #F4B7B1'});
+// 3 ── тіркелді
+scene(12.27,15.84,'Кіріспе');
+T('Белгілі бір тауарға<br><span class="r">нарушение тіркеледі</span>',300,64);
+E(78,480,921,627,`<img src="a/foto1.jpg" style="width:921px">`,12.5,'up',{c:'win',k:[['s',13.2,15.8,1,1.03]]});HL(105,787,868,192,14.7);
+// 4 ── 3 себеп
+scene(15.84,20.35,'Нарушение себептері');
+T('Нарушение қандай<br><span class="g">жағдайларда келеді?</span>',300,68);
+R(520,'star','iy','Жаңа аккаунт + танымал брендтер','бірінші себеп',18.2,{h:140,bs:'font-size:32px'});R(690,'copy','iy','Бірдей фотолар','екінші себеп',18.7,{h:140});R(860,'scan-search','iy','eBay тексерісі','үшінші себеп',19.2,{h:140});
+// 5 ── 1-себеп
+scene(20.35,28.56,'1-себеп');
+P(78,300,190,58,'1-себеп','#D93A2E',20.45,29);T('Жаңа аккаунтқа <span class="g">танымал<br>брендтерді</span> бірден салу',375,56,20.6);
+R(545,'user','ig','Жаңа аккаунт','енді ғана ашылды',23.2,{x:250,w:580});
+E(78,745,280,180,`<div class="full">${DI(105)}</div>`,24.82,'pop');E(400,745,280,180,`<div class="full"><div style="width:215px">${chan()}</div></div>`,25.2,'pop');E(722,725,280,220,`<div class="full"><img src="a/gucci.png" style="height:215px"></div>`,25.62,'pop');
+E(78,995,921,150,`<div class="ic ir" style="width:84px;height:84px">${L('triangle-alert',52)}</div><div><b style="font-size:36px;line-height:1.25">Жаңа аккаунт + танымал брендтер<br><span style="color:#D93A2E">= нарушение қаупі</span></b></div>`,26.5,'up',{c:'card row'});
+// 6 ── біртіндеп
+scene(28.56,33.31,'1-себеп');
+T('Танымал <span class="gr">емес</span> брендтен<br><span class="g">біртіндеп</span> дамытамыз',300,62);
+[['Танымал емес','бастапқыда',250,'#1f6b45',29.3],['Біртіндеп','аккаунтты дамыту',400,'#2E8B57',31.9],['Танымал','брендтер',550,GD,32.5]].forEach(([a,b,h,c,t],i)=>E(78+i*307,1130-h,307,h,`<div style="background:${c};height:100%;border-radius:20px 20px 0 0;padding:28px 24px;color:${i==2?'#14251c':'#fff'}"><div style="font-weight:700;font-size:33px">${a}</div><div style="font-size:25px;margin-top:8px">${b}</div></div>`,t,'rise'));
+// 7 ── экологиялық өсу
+scene(33.31,36.34,'1-себеп');
+const leaf=(x,y,r,t,f)=>E(x,y,170,90,`<svg viewBox="0 0 170 90" width="170" style="transform:${f?'scaleX(-1)':''} rotate(${r}deg)"><path d="M0 70C30 5 110 0 165 20C130 80 50 95 0 70Z" fill="${f?'#6CC47A':'#8FDC94'}"/><path d="M0 70L130 32" stroke="#3f8f55" stroke-width="4"/></svg>`,t,'pop');
+E(390,1035,300,70,`<svg viewBox="0 0 300 70"><ellipse cx="150" cy="40" rx="150" ry="28" fill="#0a1a12"/><ellipse cx="150" cy="30" rx="125" ry="22" fill="#6d4730"/></svg>`,33.35,'fade');
+E(530,650,22,410,`<div style="height:100%;background:#58A968;border-radius:12px"></div>`,33.4,'rise');
+leaf(540,890,0,33.8);leaf(371,830,0,34.05,1);leaf(540,745,-6,34.3);leaf(371,690,-6,34.55,1);leaf(538,600,-14,34.8);
+T('<span class="g">Экологиялық</span> өсу',310,92,33.4,{c:'c'});T('стратегиясы бойынша жұмыс жасаймыз',435,36,34.2,{c:'c',s:'font-weight:500;color:#C9DACF;letter-spacing:0;'});
+// 8 ── бірден емес
+scene(36.34,38.99,'1-себеп');
+T('Бірден кірісудің<br><span class="g">қажеті жоқ</span>',330,84,36.4,{c:'c'});
+R(620,'user','ig','Жаңа аккаунт','',36.7,{x:250,w:580});AR(500,755,80,CO,37,0);R(855,'star','iy','Танымал брендтер','бірден бастамаймыз',37.1,{x:200,w:680,end:'x',h:130});
+// екі сатушы
+function seller(x,y,name,t,opt={}){return E(x,y,440,opt.h||560,`<div class="bar" style="height:70px;padding:0 20px;gap:14px"><span style="color:${opt.col||'#1f7a45'}">${L('user',36)}</span><span style="font-weight:700;color:#191919;font-size:27px">${name}</span></div><div style="padding:18px 20px"><div style="height:0"></div></div>`,t,'up',{c:'win',...opt})}
+const item=(x,y,src,t,ttl='Dior',fx='pop',w=400,h=283)=>E(x,y,w,h+110,foto(src,w,h)+`<div style="margin-top:14px;font-size:27px;font-weight:700;color:#191919">${ttl}</div><div style="margin-top:6px">${EB(30)}</div>`,t,fx);
+// 9 ── 2-себеп
+scene(38.99,44.43,'2-себеп');
+P(78,300,190,58,'2-себеп','#D93A2E',39.05,29);T('Бірдей фотоларды<br><span class="g">қайталап</span> орналастыру',375,64,39.2);
+seller(78,590,'1-сатушы',40,{h:530});seller(560,590,'2-сатушы',41.9,{h:530,col:'#a06d10'});
+item(98,680,'dior.png',41.3);item(580,680,'dior.png',42.4);
+E(395,770,290,96,`<div class="pill full" style="background:${RD};font-size:30px;box-shadow:0 0 0 8px #0d3024">${L('copy',36)}Same image</div>`,43.2,'pop');
+// 10 ── дұрысы
+scene(44.43,51.7,'2-себеп');
+T('Ең дұрысы — <span class="g">өз тауары</span>',300,62,44.5);T('нарушение келмеуі үшін',385,34,44.9,{s:'font-weight:500;color:#C9DACF;letter-spacing:0;'});
+R(480,'user','ig','Әр сатушы','өзінің тікелей жеке тауары',46.7,{h:130});AR(500,622,74,GD,48.2);
+R(708,'house','iy','Үйден түсірілген фото','фотоны сатушының өзі жасайды',49.95,{h:130,bs:''});AR(500,850,74,GD,50.7);
+E(78,936,921,170,`<div style="width:190px">${EB(72)}</div><div style="flex:1"><b style="font-size:36px">Өз тауарын салу</b></div><div class="ic ig">${L('check',42,3)}</div>`,50.9,'up',{c:'card row'});
+// 11 ── дайын фото
+scene(51.7,60.15,'2-себеп');
+T('Біз <span class="g">поставщик каналымен</span><br>жұмыс жасаймыз',300,58,51.8);
+R(475,'package','ir','Тауарды алдын ала','сатып алмаймыз',52.6,{h:125,end:'x',o:57.5});
+E(78,630,921,289,`<img src="a/cats.png" style="width:921px">`,53.6,'up',{c:'win',o:57.5});T('Поставщик каналы',950,36,53.9,{c:'c g',o:57.5});
+T('Каналдағы дайын фото',480,38,57.6,{c:'c g'});E(78,555,921,88,`<img src="a/strip.png" style="width:921px">`,57.65,'up',{c:'win'});AR(495,680,90,GD,58.3);
+E(240,795,600,340,`<div class="bar">${EB(40)}<span>Фото</span></div><div style="padding:24px;display:flex;gap:20px;align-items:center">${foto('cthumb.png',250,184)}<div style="flex:1"><div style="font-weight:700;font-size:32px">Cartier</div><div style="font-size:24px;color:#666;margin-top:8px">дайын фотомен<br>орналастырылды</div></div></div>`,58.7,'up',{c:'win'});
+// 12 ── қайталану
+scene(60.15,68.47,'2-себеп');
+T('<span class="g">Танымал</span> брендтің<br>бірдей фотосы қайталанса',300,58,61.5);
+[0,1,2].forEach(i=>E(78+i*317,510,287,330,`<div style="padding:16px">${foto('dior.png',255,190)}<div style="display:flex;gap:10px;align-items:center;margin-top:20px;font-weight:700;font-size:25px"><span style="color:#1f7a45">${L('user',32)}</span>${i+1}-сатушы</div></div>`,[60.3,63.9,64.6][i],'up',{c:'win'}));
+E(290,620,500,86,`<div class="pill full" style="background:${RD};font-size:32px;box-shadow:0 0 0 8px rgba(13,48,36,.9)">${L('copy',38)}Duplicate</div>`,65.2,'pop');
+E(78,910,921,190,`<div class="ic ir" style="width:96px;height:96px">${L('triangle-alert',60)}</div><div><b style="font-size:46px">Бірдей фото →<br><span style="color:#D93A2E">Нарушение қаупі</span></b></div>`,66.3,'pop',{c:'card row'});
+// 13 ── мысал
+scene(68.47,83.53,'2-себеп: мысал');
+T('Мысал: <span class="g">Dior</span> тауары',300,66,68.55);
+seller(78,430,'Бір адам',68.9,{h:530});seller(560,430,'Сіз',73.7,{h:530,col:'#a06d10'});
+item(98,520,'dior.png',70.75);E(98,520,400,283,foto('dior.png',400,283),76,'fade',{k:[['x',76.2,77.7,0,482],['s',76.2,76.9,1,1.08],['s',76.9,77.7,1.08,1]]});
+E(580,817,400,80,`<div style="font-size:27px;font-weight:700;color:#191919">Dior</div><div style="margin-top:6px">${EB(30)}</div>`,78.6,'fade');
+P(158,985,280,60,'1-ші болып салды',G,72,24,{is:'padding:0 24px'});P(640,985,280,60,'сол фотоны салды',RD,79.6,24);
+E(395,615,290,92,`<div class="pill full" style="background:${GD};color:#14251c;font-size:29px;box-shadow:0 0 0 8px #0d3024">${L('copy',36)}Бірдей фото</div>`,77.8,'pop',{o:82});
+E(560,430,440,530,`<div class="full" style="background:rgba(217,58,46,.88);border-radius:22px;flex-direction:column;gap:20px;font-weight:800;font-size:44px">${L('triangle-alert',130)}Нарушение</div>`,82.1,'pop');
+T('Бірдей фото <span class="g">→</span> <span class="r">Нарушение қаупі</span>',1080,46,82.3,{c:'c'});
+// 14 ── брондау
+scene(83.53,89.42,'Поставщик каналы');
+T('Танымал брендті<br><span class="g">брондаймыз</span>',300,70,83.6);
+const z=(t0,t1,p)=>[['s',t0,t1,1,p.s],['x',t0,t1,0,p.x],['y',t0,t1,0,p.y]];
+function cartier(t,zt,click,o={}){const w=E(78,o.y||510,914,544,'',t,'up',{c:'win'});const inn=E(0,0,914,544,`<img src="a/cartier.png">`,t,'none',{p:w,s:'transform-origin:71% 82%',k:[['s',zt,zt+.8,1,1.5],['x',zt,zt+.8,0,-150],['y',zt,zt+.8,0,-60]]});HL(403,381,497,136,zt+.5,{p:inn});CUR(500,560,700,455,zt+.3,click,{p:inn});return w}
+cartier(84.2,87.2,88.2);P(250,1090,580,72,'Танымал бренд — жеке саламыз',G,88.3,29);
+// 15 ── схема 6 қадам
+scene(89.42,99.66,'Брондау қадамдары');
+const steps=[['Поставщик каналы',89.5],['Забронировать',90.9],['eBay-ға салу',92],['Active',93.05],['Фотоотчет',94.9],['Нет наличия',97.55],['',99.7]];
+steps.slice(0,6).forEach(([n,t],i)=>{const x=78+(i%3)*311,y=296+Math.floor(i/3)*92;
+ E(x,y,298,76,`<div class="full" style="border-radius:18px;background:rgba(255,255,255,.09);color:#A8C4B4;font-weight:700;font-size:25px;gap:12px">${i+1}. ${n}</div>`,89.42,'fade');
+ E(x,y,298,76,`<div class="full" style="border-radius:18px;background:#1f6b45;color:#fff;font-weight:700;font-size:${i?25:23}px;white-space:nowrap;gap:8px">${L('check',i?30:24,3)}${n}</div>`,steps[i+1][1],'fade');
+ E(x,y,298,76,`<div class="full" style="border-radius:18px;background:${i==3?'#35B56A':i==5?CO:GD};color:#14251c;font-weight:700;font-size:25px">${i+1}. ${n}</div>`,t,'fade',{o:i<5?steps[i+1][1]:undefined})});
+const ST=(n,h,t,o)=>T(`<span class="g">${n}-қадам.</span> ${h}`,500,44,t,{o});
+ST(1,'Тауарды таңдау',89.5,90.8);E(78,620,921,289,`<img src="a/cats.png" style="width:921px">`,89.55,'up',{c:'win',o:90.8});HL(318,642,206,254,90,{o:90.8});
+ST(2,'«Забронировать» басу',90.9,91.95);{const w=E(78,600,914,544,'',90.9,'fade',{c:'win',o:91.95});const i=E(0,0,914,544,`<img src="a/cartier.png">`,90.9,'none',{p:w,s:'transform-origin:71% 82%',k:[['s',91,91.5,1,1.5],['x',91,91.5,0,-150],['y',91,91.5,0,-60]]});HL(403,381,497,136,91.2,{p:i});CUR(560,540,700,455,91,91.6,{p:i})}
+ST(3,'eBay-ға орналастыру',92,93);E(78,600,921,480,`<div class="bar" style="height:84px">${EB(46)}<span style="font-size:28px">Create your listing</span></div><div style="padding:26px"><img src="a/strip.png" style="width:869px;border-radius:12px"><div style="border:2px solid #aaa;border-radius:12px;margin-top:24px;padding:18px 22px;font-size:29px">Cartier</div><div class="pill" style="background:#0968f6;width:869px;height:84px;margin-top:28px;font-size:32px">List it</div></div>`,92,'up',{c:'win',o:93});CUR(700,1130,560,985,92.1,92.7,{o:93});
+const active=(t,o,y=600)=>{E(78,y,921,330,`<div class="bar" style="height:84px">${EB(46)}<span style="font-size:28px;font-weight:700;color:#191919;border-bottom:5px solid #191919;padding:20px 6px">Active (1)</span></div><div style="display:flex;gap:28px;align-items:center;padding:28px">${foto('cthumb.png',240,177)}<div><div style="font-size:36px;font-weight:700">Cartier</div><div style="font-size:26px;color:#666;margin-top:8px">eBay-да жарияланды</div></div></div>`,t,'up',{c:'win',o});P(690,y+165,260,84,`${L('circle-check',40)}Active`,G,t+.35,38,{o})};
+ST(4,'Тауар Active болды',93.05,94.85);active(93.05,94.85);E(680,755,280,104,'',93.7,'ring',{o:94.85,s:'border:6px solid #35B56A;border-radius:60px;box-shadow:0 0 0 10px rgba(53,181,106,.25)'});
+ST(5,'Скриншот жіберу',94.9,97.5);
+E(78,600,914,544,`<img src="a/cartier.png">`,94.95,'up',{c:'win',o:97.5});HL(481,981,497,136,95.4,{o:97.5});
+E(130,630,560,270,`<div style="font-size:26px;font-weight:700;padding:18px 22px;color:#1f7a45;display:flex;gap:12px;align-items:center">${L('camera',36)}Фотоотчет</div><div style="display:flex;gap:20px;align-items:center;padding:4px 22px">${foto('cthumb.png',200,148)}<div><div style="font-size:30px;font-weight:700">Cartier</div><div class="pill" style="background:${G};font-size:27px;padding:8px 22px;margin-top:12px">Active</div></div></div>`,96.35,'up',{c:'card',o:97.5,k:[['y',96.9,97.4,0,130],['x',96.9,97.4,0,190],['s',96.9,97.4,1,.75]]});
+ST(6,'Басқаларға — «Нет наличия»',97.55);
+E(78,600,921,450,`<div style="padding:34px;display:flex;gap:34px;align-items:center"><div style="filter:grayscale(1);opacity:.55">${foto('cthumb.png',330,243)}</div><div><div style="font-size:26px;color:#777;letter-spacing:3px">ОЧКИ</div><div style="font-size:48px;font-weight:700;margin:4px 0 110px">Cartier</div></div></div><div style="margin:0 34px;height:96px;border-radius:26px;background:#dcdcd8;color:#8b8b86;font-weight:700;font-size:32px;display:flex;gap:16px;align-items:center;justify-content:center">${L('lock',38)}Забронировано</div>`,97.6,'up',{c:'win'});
+E(476,775,440,90,`<div class="pill full" style="background:${RD};font-size:36px">${L('ban',42,2.4)}Нет наличия</div>`,98.55,'pop');
+T('басқа сатушылар осылай көреді',1080,34,98.7,{c:'c',s:'font-weight:500;color:#C9DACF;letter-spacing:0;'});
+// 16 ── не үшін
+scene(99.66,108.47,'Не үшін брондаймыз?');
+T('Бір танымал тауар —<br><span class="g">бір сатушы</span>',300,70,99.75);
+E(330,490,420,250,`<div style="display:flex;gap:22px;align-items:center;padding:24px">${foto('cthumb.png',190,140)}<div style="font-size:34px;font-weight:700">Cartier</div></div><div class="pill" style="background:${G};margin:0 24px;height:58px;font-size:26px;width:372px">${L('bookmark',30)}Забронирован</div>`,100.2,'up',{c:'win'});
+E(78,810,290,210,`<div class="full" style="flex-direction:column;gap:14px;font-weight:700;font-size:30px"><div class="ic ig" style="width:84px;height:84px">${L('user',50)}</div>Бір адам</div>`,101.3,'up',{c:'card'});
+[0,1].forEach(i=>E(394+i*316,810,290,210,`<div class="full" style="flex-direction:column;gap:14px;font-weight:700;font-size:30px;color:#8a948e"><div class="ic ir" style="width:84px;height:84px">${L('lock',48)}</div>Басқа сатушы</div>`,102+i*.3,'up',{c:'card',s:'opacity:.9'}));
+P(250,765,0,0,'',G,103);E(275,785,70,70,`<div class="ic" style="background:${G};color:#fff;border-radius:50%">${L('check',42,3)}</div>`,105.5,'pop');
+[0,1].forEach(i=>E(590+i*316,785,70,70,`<div class="ic" style="background:${RD};color:#fff;border-radius:50%">${L('x',42,3)}</div>`,106+i*.2,'pop'));
+T('Фото қайталанбайды <span class="g">→</span> <span class="gr">нарушение алмаймыз</span>',1070,36,103.4,{c:'c',s:'white-space:nowrap;'});
+// 17 ── салыстыру
+scene(108.47,115.94,'Брендтердің айырмашылығы');
+T('Танымал <span class="g">/</span> танымал емес',300,62,108.5);
+E(78,410,448,740,`<div style="background:${GD};height:96px;border-radius:22px 22px 0 0;font-weight:800;font-size:34px" class="full">Танымал</div>`,108.55,'up',{c:'card'});E(552,410,448,740,`<div style="background:#2E9A5B;color:#fff;height:96px;border-radius:22px 22px 0 0;font-weight:800;font-size:34px" class="full">Танымал емес</div>`,110.7,'up',{c:'card'});
+const mini=(x,y,icon,col,txt,t)=>E(x,y,400,120,`<div class="ic ${col}" style="width:58px;height:58px">${L(icon,36,2.4)}</div><div style="font-weight:700;font-size:27px;line-height:1.25;color:#14251c">${txt}</div>`,t,'up',{s:'display:flex;gap:18px;align-items:center'});
+E(200,528,204,150,foto('cthumb.png',204,150),108.7,'fade');mini(104,705,'copy','ir','Бірдей фотоны қайталамау',109.0);mini(104,845,'bookmark','iy','Каналда алдын ала брондау',109.4);mini(104,985,'user','iy','Бір тауарды бір сатушы салады',109.8);
+[0,1,2].forEach(i=>E(588+i*128,528,118,150,foto('tf.png',118,150),111+i*.35,'pop'));mini(578,705,'copy','ig','Бірдей фотоны қолдануға болады',112.8);mini(578,845,'shield-check','ig','Нарушение келмейді',114.9);
+// 18 ── eBay тексерісі
+scene(115.94,129.26,'3-себеп');
+P(78,300,190,58,'3-себеп','#D93A2E',116,29);T('eBay-дің өз <span class="g">тексерісі</span>',375,66,116.2);
+E(78,490,921,430,`<div class="bar" style="height:84px">${EB(46)}<span style="font-weight:700;color:#191919;font-size:30px">eBay Policy Review</span></div>`,118.2,'up',{c:'win'});
+[['cthumb.png','Cartier'],['dior.png','Dior'],['tf.png','TOM FORD']].forEach(([f,n],i)=>{E(108+i*297,600,267,290,foto(f,267,190)+`<div style="font-weight:700;font-size:28px;color:#191919;margin-top:16px">${n}</div>`,118.5+i*.2,'fade',i==1?{k:[['o',126.1,126.6,1,.25]]}:{});
+ if(i!=1)E(108+i*297+205,828,50,50,`<div class="ic ig" style="width:50px;height:50px">${L('check',32,3)}</div>`,123.2+i*.3,'pop')});
+E(84,580,8,336,`<div style="height:100%;background:#0968f6;box-shadow:0 0 40px 16px rgba(9,104,246,.35);border-radius:4px"></div>`,120.9,'fade',{o:126,k:[['x',121,123.4,0,900],['x',123.4,125.8,900,0]]});
+E(420,690,250,70,`<div class="pill full" style="background:${RD};font-size:30px">Өшірілді</div>`,126.4,'pop');
+E(140,945,800,110,`<div class="ic ir">${L('triangle-alert',42)}</div><b style="font-size:34px;color:#D93A2E">Вы нарушили правила eBay</b>`,125,'pop',{c:'card row',o:126.9});
+E(78,945,921,170,`<div class="ic ir" style="width:84px;height:84px">${L('shield-alert',52)}</div><div style="flex:1"><b style="font-size:34px;line-height:1.3">Кейбір тауарлар eBay тексерісі нәтижесінде <span style="color:#D93A2E">өшірілуі мүмкін</span></b></div>`,127,'up',{c:'card row'});
+// 19 ── сәйкес емес
+scene(129.26,136.03,'3-себеп');
+T('Аккаунтқа <span class="r">сәйкес емес</span><br>тауарлар',300,66,129.35);
+R(490,'user','ig','Сіздің аккаунтыңыз','',129.7,{x:200,w:680});AR(500,620,74,GD,130.1);
+[['cthumb.png','check'],['dior.png','x'],['tf.png','check']].forEach(([f,m],i)=>{E(78+i*317,715,287,260,`<div style="padding:16px">${foto(f,255,228)}</div>`,130.2+i*.15,'up',{c:'win'});E(78+i*317+230,690,72,72,`<div class="ic" style="border-radius:50%;color:#fff;background:${m=='x'?RD:G}">${L(m,42,3)}</div>`,131+i*.2,'pop')});
+E(78,1020,921,120,`<div class="ic ir">${L('scan-search',42)}</div><b style="font-size:34px">eBay проверкасы кезінде келеді</b>`,134.1,'up',{c:'card row'});
+// 20 ── не істейміз
+scene(136.03,138.41,'Не істейміз?');
+E(440,370,200,200,`<div class="full" style="border-radius:50%;background:#FDE0DD;color:#D93A2E">${L('triangle-alert',116)}</div>`,136.05,'pop');
+T('Нарушение келді.<br><span class="g">Не істейміз?</span>',640,88,136.2,{c:'c'});
+// 21 ── хат
+scene(138.41,141.91,'Не істейміз?');
+T('<span class="g">1-қадам.</span> Почтаға хабар келеді',300,50,138.45);
+{const w=E(78,400,921,760,'',138.6,'up',{c:'win'});E(0,0,921,869,`<img src="a/foto2.jpg" style="width:921px">`,138.6,'none',{p:w,s:'transform-origin:50% 45%',k:[['y',139.6,141.6,0,-105]]});}
+// 22 ── Active бөлімі
+const lst=(t,y,sel)=>E(78,y,921,560,`<div class="bar" style="height:88px">${EB(50)}<span style="font-size:30px;font-weight:700;color:#191919">Seller Hub</span></div><div style="position:absolute;left:0;top:88px;bottom:0;width:290px;background:#f6f7f6;padding:24px 0;font-size:29px;line-height:78px;color:#555">${['Overview','Orders','Active','Drafts'].map(n=>`<div style="padding-left:34px">${n}</div>`).join('')}</div>`,t,'up',{c:'win'});
+scene(141.91,144.02,'Не істейміз?');
+T('<span class="g">2-қадам.</span> eBay-ға кіру<br><span class="g">3-қадам.</span> <span class="gr">Active</span> бөлімі',300,56,141.95);
+lst(141.95,490);E(78,758,290,82,`<div style="background:#DDF3E4;border-left:9px solid ${G};height:100%;font-weight:700;font-size:31px;line-height:82px;padding-left:27px;color:#14723f">Active</div>`,143,'fade');
+CUR(560,1000,255,790,142.2,142.95);
+[['dior.png','Dior'],['cthumb.png','Cartier'],['tf.png','TOM FORD']].forEach(([f,n],i)=>E(400,600+i*146,570,130,`<div style="display:flex;gap:24px;align-items:center">${foto(f,150,118,10)}<div style="font-weight:700;font-size:30px;color:#191919">${n}</div></div>`,143.05+i*.12,'up'));
+// 23 ── қызыл ескерту
+scene(144.02,147.48,'Не істейміз?');
+T('<span class="g">4-қадам.</span> Қызыл ескертуді<br>табамыз',300,56,144.1);
+{const w=E(78,470,921,627,'',144.1,'up',{c:'win'});const i=E(0,0,921,627,`<img src="a/foto1.jpg" style="width:921px">`,144.1,'none',{p:w,s:'transform-origin:50% 78%',k:[['s',145.2,146.2,1,1.045]]});HL(28,310,868,190,145.4,{p:i});}
+// 24 ── алып тастау
+scene(147.48,153.6,'Не істейміз?');
+T('<span class="g">5-қадам.</span> Active-тен<br>алып тастаймыз',300,56,147.55);
+E(78,470,921,660,`<div class="bar" style="height:88px">${EB(50)}<span style="font-size:32px;font-weight:700;color:${G}">Active</span></div>`,147.6,'up',{c:'win'});
+const DW=E(78,558,921,240,'',147.6,'none',{s:'overflow:hidden'});E(20,22,881,200,`<div style="display:flex;gap:26px;align-items:center;padding:20px">${foto('dior.png',215,158)}<div><div style="font-size:33px;font-weight:700;color:#191919">Dior</div><div style="color:#D93A2E;font-weight:700;font-size:26px;margin-top:10px;display:flex;gap:10px;align-items:center">${L('triangle-alert',32)}Нарушение правил</div></div></div>`,147.75,'fade',{p:DW,s:'background:#FFF3F1;border:3px solid #F4B7B1;border-radius:18px',k:[['x',151.7,152.4,0,900]],});
+[['cthumb.png','Cartier'],['tf.png','TOM FORD']].forEach(([f,n],i)=>E(118,800+i*158,600,140,`<div style="display:flex;gap:26px;align-items:center">${foto(f,175,130,10)}<div style="font-weight:700;font-size:31px;color:#191919">${n}</div></div>`,147.85+i*.1,'fade',{k:[['y',152.2,152.8,0,-205]]}));
+E(560,745,400,220,`<div style="padding:10px 0;font-size:32px;font-weight:700;line-height:100px"><div style="padding-left:32px">Урегулировать</div><div style="padding-left:32px;border-top:2px solid #e6e6e6">Завершить</div></div>`,149.4,'pop',{c:'card',o:151.6});
+HL(568,752,384,102,149.65,{o:150.25});HL(568,855,384,102,150.3,{o:151.6});CUR(700,1080,820,900,149.7,150.95,{o:151.6});
+P(250,1025,580,76,`${L('circle-check',40)}Active-тен алынды`,G,152.5,32);
+// 25 ── тексерісте
+scene(153.6,159.41,'Аккаунт жағдайы');
+T('Нарушениеден <span class="g">кейін</span>',300,68,153.7);
+E(190,440,700,330,`<div class="full" style="flex-direction:column;gap:24px"><div class="ic iy" style="width:130px;height:130px;border-radius:50%">${L('scan-search',78)}</div><div style="font-weight:800;font-size:48px">Account Under Review</div></div>`,154.6,'pop',{c:'card'});
+[['cthumb.png'],['dior.png'],['tf.png']].forEach(([f],i)=>E(190+i*245,820,210,155,foto(f,210,155),156.7+i*.25,'up',{}));
+P(120,1015,840,80,`${L('search',38)}Қандай тауар салсаңыз да — проверкада`,GD,158.2,28,{is:'color:#14251c'});
+// 26 ── 1-нұсқа
+scene(159.41,166.77,'Аккаунт жағдайы');
+P(78,300,220,60,'1-нұсқа',G,159.5,31);T('Мүмкіндік болса —<br><span class="g">ұзақ үзіліс</span>',380,68,159.7);
+[0,1].forEach(m=>{E(78+m*475,570,446,400,`<div style="background:${GD};border-radius:22px 22px 0 0;height:76px;font-weight:800;font-size:34px" class="full">${m+1}-ай</div>`,162.3+m*.3,'up',{c:'card'});
+ for(let i=0;i<30;i++)E(78+m*475+30+(i%6)*66,668+Math.floor(i/6)*57,54,46,`<div style="background:#CFE6D6;border-radius:10px;height:100%"></div>`,163+m*.7+i*.022,'fade')});
+T('1–2 ай үзіліс жасау',1010,60,163.6,{c:'c g'});T('аккаунтқа тауар салмаймыз',1090,34,164.2,{c:'c',s:'font-weight:500;color:#C9DACF;letter-spacing:0;'});
+// 27 ── 2-нұсқа
+scene(166.77,176.09,'Аккаунт жағдайы');
+P(78,300,220,60,'2-нұсқа',G,166.85,31);T('Жұмысты тоқтатпасақ',380,64,167);
+R(500,'triangle-alert','ir','Нарушение келді','аккаунт проверкада',169,{h:125});AR(500,640,74,GD,171);
+E(78,730,921,250,`<div style="display:flex;gap:22px;padding:28px;align-items:center">${foto('tf.png',150,194)}${foto('tf.png',150,194)}<div style="flex:1"><b style="font-size:38px;font-weight:700;line-height:1.2;display:block">Танымал емес брендтер</b><div style="font-size:26px;color:#5e6d64;margin-top:10px">осы тауарларды саламыз</div></div></div>`,171.6,'up',{c:'card'});
+T('<span class="gr">Танымал емес брендтермен</span><br>жұмысты жалғастыру',1020,48,173.2,{c:'c'});
+// 28 ── блок
+scene(176.09,181.5,'Аккаунтты сақтау');
+T('Қайталанған<br><span class="r">нарушения</span>',300,80,176.15,{c:'c'});
+[0,1,2].forEach(i=>E(78+i*317,525,287,190,`<div class="full" style="flex-direction:column;gap:14px;font-weight:700;font-size:29px"><div class="ic ir" style="width:80px;height:80px">${L('triangle-alert',50)}</div>Нарушение</div>`,176.5+i*.45,'pop',{c:'card'}));
+AR(490,745,96,CO,178.3);E(78,865,921,240,`<div class="full" style="gap:34px;background:${RD};border-radius:22px;font-weight:800;font-size:50px;line-height:1.2">${L('ban',120,2)}<div>Аккаунттың<br>блокталу қаупі</div></div>`,178.6,'pop');
+// 29 ── қорытынды
+scene(181.5,TOTAL+1,'Қорытынды');
+T('eBay-да нарушение<br><span class="g">алмау үшін:</span>',285,62,181.6);
+['Жаңа аккаунтта бірден танымал брендтерден <u>бастамау</u>','Бірдей фотоларды қайталап орналастырудан сақтану','Танымал брендтерді поставщик каналында алдын ала брондау','eBay-дан келген ескертулерді бақылау','Нарушение келген тауарды Active бөлімінен алып тастау','Аккаунтты асықпай, жүйелі дамыту'].forEach((s,i)=>E(78,450+i*122,921,108,`<div class="ic" style="background:${GD};border-radius:50%;font-weight:800;font-size:32px;width:62px;height:62px;color:#14251c">${i+1}</div><b style="font-size:30px;line-height:1.25;flex:1">${s.replace(/<\/?u>/g,'')}</b><div class="ic ig" style="width:50px;height:50px">${L('check',32,3)}</div>`,182+i*.85,'up',{c:'card row'}));
+E(78,1215,921,170,`<div class="full H c" style="font-size:41px;line-height:1.3;white-space:nowrap"><div>Ең бастысы — <span class="g">eBay ережелерін сақтау</span><br>және аккаунтты дұрыс дамыту!</div></div>`,187.6,'up');
+
+const ez=p=>1-Math.pow(1-p,3),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const cb=document.getElementById('cb');let last=-1;
+function render(t){
+ SC.forEach((s,i)=>{const on=t>=s.a-1e-6&&t<s.b;s.d.style.display=on?'':'none';s.d.style.opacity=i==SC.length-1?cl((TOTAL-t)/.6):cl((s.b-t)/.16)});
+ const sc=SC.find(s=>t>=s.a-1e-6&&t<s.b);
+ document.getElementById('ls').textContent=sc.lab;['ls','ln','pb'].forEach(i=>document.getElementById(i).style.opacity=sc===SC[0]?0:1);
+ document.getElementById('pf').style.width=cl(t/TOTAL)*100+'%';
+ for(const e of EL){if(e.sc!==sc)continue;const d=e.d,dur=e.fx=='rise'?.6:.42,q=cl((t-e.t)/dur),p=ez(q);let o=cl((t-e.t)/.22),x=0,y=0,s=1;
+  if(e.fx=='none')o=1;if(e.fx=='up')y=(1-p)*46;if(e.fx=='pop'){const c=1.5;s=q<=0?.6:.6+.4*(1+(c+1)*Math.pow(q-1,3)+c*Math.pow(q-1,2))}if(e.fx=='ring')s=1.25-.25*p;
+  d.style.clipPath=e.fx=='rise'?`inset(${(1-p)*100}% 0 0 0)`:'';
+  if(e.o!==undefined)o*=cl((e.o-t)/.14);
+  const v={};for(const[k,a,b,f,g]of e.k){if(t>=a||!(k in v))v[k]=f+(g-f)*io(cl((t-a)/(b-a)))}
+  if('x'in v)x+=v.x;if('y'in v)y+=v.y;if('s'in v)s*=v.s;if('o'in v)o*=v.o;
+  d.style.opacity=o;d.style.visibility=o<=0?'hidden':'';d.style.transform=`translate(${x}px,${y}px) scale(${s})`}
+ const c=CAP.caps.find(c=>t>=c.s-.04&&t<c.e-.04);document.getElementById('cp').style.display=c?'':'none';
+ if(c){if(last!==c.i){last=c.i;cb.innerHTML=c.rows.map(r=>r.map(w=>`<span data-t="${w[1]}">${w[0]}</span>`).join(' ')).join('<br>');cb.style.fontSize='44px';const f=cb.offsetWidth;if(f>800)cb.style.fontSize=Math.floor(44*800/f)+'px'}
+  const sp=[...cb.querySelectorAll('span')];let a=-1;sp.forEach((e,i)=>{if(+e.dataset.t<=t+.05)a=i});sp.forEach((e,i)=>e.style.color=i==a?'#FBD774':i<a?'#fff':'#8b9a92')}
+}
+window.render=render;window.SC=SC;window.EL=EL;window.ready=document.fonts.ready.then(()=>Promise.all(['500','700','800','900'].map(w=>document.fonts.load(w+' 20px M','Әқ')))).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0))));
+// текст сыймай қалса көрсету
+window.check=t=>{render(t);const bad=[];const sc=SC.find(s=>t>=s.a&&t<s.b);const cap=document.getElementById('cp').style.display==='none'?null:cb.getBoundingClientRect();for(const e of EL){if(e.sc!==sc||+e.d.style.opacity<.5||e.k.length)continue;const r=e.d.getBoundingClientRect();if(e.d.scrollWidth>e.d.clientWidth+3&&!e.d.classList.contains('win'))bad.push(['wide',e.d.innerText.slice(0,40),e.d.scrollWidth-e.d.clientWidth]);if(e.d.style.height&&e.d.scrollHeight>e.d.clientHeight+3&&!e.d.classList.contains('win'))bad.push(['tall',e.d.innerText.slice(0,40),e.d.scrollHeight-e.d.clientHeight]);if(cap&&r.bottom>cap.top&&r.height&&e.d.offsetParent===sc.d)bad.push(['cap',e.d.innerText.slice(0,40),r.bottom-cap.top])}return bad}
+</script></body></html>
