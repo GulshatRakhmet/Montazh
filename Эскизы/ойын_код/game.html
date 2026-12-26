@@ -13,8 +13,8 @@ function txt(s,x,y,z,c,w=900){g.font=`${w} ${z}px M`;g.textAlign='center';g.fill
 function glow(x,y,r,c,a){if(a<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.save();g.globalAlpha=a;g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);g.restore()}
 // levels: start, fit, swing period, y, colour
 const LV=[{s:0,f:6,e:8.4,T:2.4,y:1045,c:O,h:['Фигура контурға дәл келгенде','ВИДЕОНЫ ТОҚТАТ!'],a:['Үшбұрыш','Бұрыштарының қосындысы – 180°']},
-{s:8.4,f:13.4,e:15.8,T:1.9,y:800,c:B,h:['Енді жылдамырақ!','ШАРШЫНЫ ҰСТА!'],a:['Шаршы','4 қабырғасы тең, 4 бұрышы – 90°']},
-{s:15.8,f:20.8,e:23.2,T:1.5,y:562,c:Y,h:['Соңғысы – ең жылдамы!','ЖҰЛДЫЗДЫ ҰСТА!'],a:['Шырша жанды!','Жұлдыздың 5 ұшы, әрқайсысы – 36°']}],DUR=28.5;
+{s:8.4,f:13.4,e:15.8,T:2.0,y:800,c:B,h:['Енді жылдамырақ!','ШАРШЫНЫ ҰСТА!'],a:['Шаршы','4 қабырғасы тең, 4 бұрышы – 90°']},
+{s:15.8,f:20.8,e:23.2,T:1.6,y:562,c:Y,h:['Соңғысы – ең жылдамы!','ЖҰЛДЫЗДЫ ҰСТА!'],a:['Шырша жанды!','Жұлдыздың 5 ұшы, әрқайсысы – 36°']}],DUR=28.5;
 const shp=i=>{const n=[3,4,10][i],r=[112,112,112][i];return[...Array(n)].map((_,k)=>{const a=(i==1?-PI/4:-PI/2)+k*2*PI/n,q=i==2&&k%2?r*.382:r;return[Math.cos(a)*q,Math.sin(a)*q]})};
 const SH=[0,1,2].map(shp);
 const TI=[[560,740,14,150],[705,935,75,240],[895,1150,130,330],[1105,1400,190,415]];
@@ -103,7 +103,7 @@ function draw(t){const S=lev(t),w=S/3,li=t<8.4?0:t<15.8?1:2,l=LV[li],fit=t>=l.f,
  // cold vignette
  if(w<1){const q=g.createRadialGradient(CX,950,380,CX,950,1150);q.addColorStop(0,'rgba(8,16,30,0)');q.addColorStop(1,'rgba(8,16,30,.75)');g.globalAlpha=1-w;g.fillStyle=q;g.fillRect(0,0,W,H);g.globalAlpha=1}
  const jy=fin||t>LV[2].f?cl((t-LV[2].f)/.3):fit?cl((t-l.f)/.2)*(1-io((t-l.f-1.5)/.6)):0,m=cl(Math.max(S/3*1.05-.05,jy));
- animals(t,t>LV[2].f?1:Math.max(jy,[0,.55,.8][li]*io((t-LV[Math.max(0,li-1)].f))*(li?1:0)),jy,fin?CX:P.x,P.y);
+ animals(t,t>LV[2].f?1:Math.max(jy,.55*io(t-LV[0].f)+.3*io(t-LV[1].f)),jy,fin?CX:P.x,P.y);
  // text panel
  const NY=LV[2].e+2.8,T=t>NY?['Жаңа 2027 жыл','ҚҰТТЫ БОЛСЫН!']:fin?['Неше рет дәл тоқтаттың?','ПІКІРГЕ ЖАЗ!']:fit?l.a:l.h,ts=t>NY?NY:fin?LV[2].e:fit?l.f:l.s,k=ts==0?1:back((t-ts)/.35);
  txt('МАТЕМАТИКА · ОЙЛАН',CX-160,248,28,'#8fd0e8');txt('@zhusupovna.g',CX+215,248,30,'#fff',700);g.save();g.translate(CX,332);g.scale(k,k);g.fillStyle='rgba(17,34,48,.9)';g.beginPath();g.roundRect(-452,-68,904,136,30);g.fill();g.strokeStyle=fin||fit?Y:l.c;g.lineWidth=5;g.stroke();
