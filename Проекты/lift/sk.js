@@ -1,0 +1,6 @@
+// node sk.js <width> <outdir> <part> <parts> [shot names] : 3 stills per shot
+const {chromium}=require('playwright'),fs=require('fs');const[w,out,k,n,only]=process.argv.slice(2);
+(async()=>{fs.mkdirSync(out,{recursive:true});const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage();
+p.on('console',m=>{if(m.type()=='error'||/ERROR|THREE/.test(m.text()))console.log(m.text().slice(0,600))});p.on('pageerror',e=>{console.log('PE',e.message,(e.stack||'').slice(0,400));process.exit(2)});
+await p.goto('http://127.0.0.1:8777/index2.html?w='+w);await p.waitForFunction('window.ready',null,{timeout:40000});const S=await p.evaluate(()=>window.shots);if(k==0){fs.writeFileSync('shots.json',JSON.stringify(S))}if(k==0&&!only)console.log(S.map(s=>s[0]+' '+s[1].toFixed(2)+'-'+s[2].toFixed(2)).join('\n'));
+for(let i=0;i<S.length;i++){if(i%n!=k||(only&&!only.split(',').includes(S[i][0])))continue;const[nm,a,b]=S[i];for(const[j,f]of[.2,.55,.9].entries()){const d=await p.evaluate(t=>window.frame(t),a+(b-a)*f);fs.writeFileSync(`${out}/${String(i).padStart(2,'0')}_${nm}_${j}.jpg`,Buffer.from(d.split(',')[1],'base64'))}}await br.close()})()
