@@ -73,8 +73,8 @@ def avatar(fr,t):
     f=min(int(t*30),len(env)-1);b=0
     for k in(1.6,4.9,8.1,11.4,14.0,18.3,21.9,25.1,27.3,30.4,33.0):
         b=max(b,1-abs(t-k)/.09)
-    im=getface(env[f]*36,max(0,b))
-    nod=env[max(0,f-2)]*5;ang=1.6*np.sin(t*1.7)+.9*np.sin(t*2.9+1);br=4*np.sin(t*2.2)
+    im=getface(env[f]*46,max(0,b))
+    nod=env[max(0,f-2)]*9;ang=1.6*np.sin(t*1.7)+.9*np.sin(t*2.9+1);br=4*np.sin(t*2.2)
     hh,ww=im.shape[:2];kx=((hh-yy)/hh)**2
     mx=(xx-ang*14*kx).astype(np.float32);my=(yy+(ang*.02)*(xx-ww/2)*kx+(nod+br)*kx).astype(np.float32)
     im=cv2.remap(im,mx,my,cv2.INTER_LINEAR,borderValue=(0,0,0,0))
