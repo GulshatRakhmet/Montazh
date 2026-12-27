@@ -1,0 +1,24 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/bad-script": "^6.0.1",
+    "@fontsource/caveat": "^6.0.1",
+    "@fontsource/great-vibes": "^6.0.2",
+    "@fontsource/lobster": "^6.0.1",
+    "@fontsource/marck-script": "^6.0.0",
+    "@fontsource/pacifico": "^6.0.1",
+    "@fontsource/playwrite-us-trad": "^6.0.0",
+    "@fontsource/rubik": "^6.0.0",
+    "@fontsource/unbounded": "^6.0.1",
+    "three": "^0.170.0"
+  }
+}
