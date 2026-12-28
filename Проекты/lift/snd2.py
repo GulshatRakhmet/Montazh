@@ -70,7 +70,7 @@ ticks(S['up20'][0]+.15,O(34.45),1,20);bell(O(34.45));ticks(S['ride2'][0]+.02,S['
 def steps(n,hzs,s0=0):
     a,b=S[n];t=a+.08
     while t<b-.1: put(fx,pl(150,.07,45)+.25*nz(.07,3)*np.exp(-u(.07)*60),t,.17);t+=hzs
-steps('exit',.24);steps('stairs',.166);steps('enter',.26);steps('home',.24);steps('stairs2',.166);steps('bye',.28)
+steps('exit',.24);steps('enter',.26);steps('home',.24);steps('bye',.28)
 for n in('exit','guard','rain','quiz','night','umb','laugh','sunny'): whoosh(S[n][0])
 def noise_bed(a,b,g,lo): 
     d=b-a;e=np.clip(u(d)/.4,0,1)*np.clip((d-u(d))/.4,0,1);put(fx,nz(d,lo)*e,a,g,.2);put(fx,nz(d,lo)*e,a,g,-.2)
@@ -79,11 +79,30 @@ th=u(1.8);put(fx,nz(1.8,160)*np.exp(-th*2.2)*np.clip(th/.03,0,1),O(23.75),1.0)
 for t in(20.3,20.8,21.3): put(fx,pl(110,.12,28),O(t),.35)
 click(O(37.8));pop(O(39.2),.13);put(fx,pl(300,.35,8,.8),O(32.5),.12);click(O(61.4));whoosh(O(63.2),.14,1.2)
 pop(O(66.33),.12);click(O(70.75));put(fx,pl(180,.4,8,.9),O(76.6),.16);put(fx,pl(150,.5,8,.9),O(76.95),.16);click(O(79.9));pop(O(87.25),.17);click(O(92.7));bell(O(92.75),.2)
-for j in range(9): put(fx,pl(700-j*45,.06,40,.3),O(100.55)+.12+j*.05,.10)
+HIT=O(100.42)
+for f,k,g in((620,22,.5),(1430,30,.3),(2380,40,.18),(210,18,.4)): put(fx,pl(f,.3,k,.1),HIT,g)          # ceramic knock
+for f,k,g in((560,26,.35),(1300,34,.2)): put(fx,pl(f,.25,k,.1),HIT+.38,g)
+sp_=nz(.5,3)*np.exp(-u(.5)*8)*np.clip(u(.5)/.02,0,1);put(fx,sp_,HIT+.08,.35)
+for j in range(14): put(fx,pl(rng.uniform(420,1100),.05,55,.2),HIT+.12+rng.uniform(0,.6),.13)
+# recorded CC0 sounds (freesound 859265 laugh, 584913 stairs)
+def load(n):
+    ff('-i',f'laugh/{n}.mp3','-ac','1','-ar',str(sr),'-c:a','pcm_s16le',f'laugh/{n}.wav');return rd(f'laugh/{n}.wav')[:,0]
+real=np.zeros((N,2));L=load('859265')
+def cut(x,a,b,f=.04): y=x[int(a*sr):int(b*sr)].copy();k=int(f*sr);y[:k]*=np.linspace(0,1,k);y[-k:]*=np.linspace(1,0,k);return y/np.sqrt((y[abs(y)>.05*abs(y).max()]**2).mean())
+G=O(99.45);put(real,cut(L,7.8,10.7),O(98.25),1.0);put(real,cut(L,14.75,18.6),HIT-.95,.8);put(real,cut(L,.15,2.35),O(106.2),.55)
+st_=load('584913');e_=np.convolve(abs(st_),np.ones(960)/960,'same');pk_=[];z=e_[:int(44*sr)].copy()
+while len(pk_)<14: i=int(z.argmax());pk_.append(i);z[max(0,i-int(.4*sr)):i+int(.4*sr)]=0
+grains=[]
+for i in pk_:
+    y=st_[max(0,i-int(.05*sr)):i+int(.19*sr)].copy();n=len(y);y*=np.clip(np.arange(n)/480,0,1)*np.clip((n-np.arange(n))/(.08*sr),0,1);grains.append(y/abs(y).max())
+stp=np.zeros((N,2))
+for n in('stairs','stairs2'):
+    a_,b_=S[n];k=0
+    while (t:=a_+(k+.5)*.34/1.3)<b_-.05: y=grains[k%14];put(stp,y,t-.05,1.0 if k%2 else .85,.12 if k%2 else -.12);k+=1
 pop(O(110.25)+.15,.16)
 lv=lambda y:np.sqrt((y**2).mean());e=np.convolve(np.abs(V).mean(1),np.ones(4800)/4800,'same');vr=np.sqrt((V[e>.02]**2).mean());duck=(1-.42*np.clip(e/.06,0,1))[:,None]
 fxr=lambda y:np.sqrt((y[np.abs(y).max(1)>1e-3]**2).mean())
 m=mus/fxr(mus)*vr*10**(-15/20)*duck;f=fx/fxr(fx)*vr*10**(-19/20);k=tk/fxr(tk)*vr*10**(-10/20)
-o=V+m+f+k;o*=np.clip((D-np.arange(N)/sr)/.25,0,1)[:,None];pk=abs(o).max();o=np.where(abs(o)>.8,np.sign(o)*(.8+.17*np.tanh((abs(o)-.8)/.17)),o)
+rl=real*vr*10**(-11/20)*(1+.9*(1-np.clip(e/.04,0,1)))[:,None];ss=stp/fxr(stp)*vr*10**(-12/20);print('laugh %.1f steps %.1f'%(20*np.log10(fxr(rl)/vr),20*np.log10(fxr(ss)/vr)));o=V+m+f+k+rl+ss;o*=np.clip((D-np.arange(N)/sr)/.25,0,1)[:,None];pk=abs(o).max();o=np.where(abs(o)>.8,np.sign(o)*(.8+.17*np.tanh((abs(o)-.8)/.17)),o)
 print('peak %.2f'%pk,'fx vs voice %.1f dB'%(20*np.log10(fxr(f)/vr)),'music %.1f'%(20*np.log10(fxr(m)/vr)),'voice in timer hole %.4f'%abs(V[int((T0+.4)*sr):int((T1)*sr)]).max())
 q=wave.open('mixF.wav','wb');q.setnchannels(2);q.setsampwidth(2);q.setframerate(sr);q.writeframes((o*32767).astype(np.int16).tobytes());q.close()

@@ -10,6 +10,7 @@ segs=[];t=.06
 BIG=(14.9,21.9,36.1,45.1,50.4,56.6,64.5,88.8,96.0,101.7,108.6)
 for a,b in sp:
     if a>55 and a<56: tm=t+.05;t+=10.35          # her voice stops for the 10 s timer
+    if 99.2<a<99.6: t+=1.15   # LAUGH beat
     segs.append([round(a,3),round(b,3),round(t,3)]);t+=(b-a)/TM+GAP
     if any(abs(b-x)<.55 for x in BIG): t+=.13
 def m(r):
