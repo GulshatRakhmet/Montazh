@@ -1,0 +1,32 @@
+<canvas id=c></canvas><script type="importmap">{"imports":{"three":"/three/build/three.module.js","A/":"/three/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three'; import {RoomEnvironment} from 'A/environments/RoomEnvironment.js'; import {RoundedBoxGeometry} from 'A/geometries/RoundedBoxGeometry.js';
+const R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const env=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture;
+const scene=()=>{const s=new T.Scene();s.environment=env;const l=new T.DirectionalLight(0xfff1dd,2.2);l.position.set(-3,6,6);s.add(l);const k=new T.DirectionalLight(0xffb0a0,.8);k.position.set(5,1,3);s.add(k);return s};
+const gold=new T.MeshStandardMaterial({color:0xffb92e,metalness:.92,roughness:.27}),gold2=new T.MeshStandardMaterial({color:0xe07f08,metalness:.88,roughness:.45}),gl0=new T.MeshStandardMaterial({color:0xffe9a8,metalness:.35,roughness:.3,emissive:0x6b4300,emissiveIntensity:.5});
+function coin(){const g=new T.Group();const add=(geo,m,x=0,y=0,z=0,rx=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.x=rx;g.add(o)};
+ add(new T.CylinderGeometry(.93,.93,.16,72),gold2,0,0,0,Math.PI/2);add(new T.TorusGeometry(.92,.1,20,72),gold);
+ for(const s of[1,-1]){const z=.1*s;add(new T.BoxGeometry(.86,.13,.09),gl0,0,.46,z);add(new T.BoxGeometry(.86,.13,.09),gl0,0,.22,z);add(new T.BoxGeometry(.17,.78,.09),gl0,0,-.16,z)}return g}
+const size=(w,h)=>{R.setSize(w,h,false)};
+window.shots=async(kind)=>{const out=[];
+ if(kind=='coin'){size(360,360);const s=scene(),g=coin(),o=new T.Group();o.add(g);o.rotation.x=.22;s.add(o);const cam=new T.PerspectiveCamera(24,1,.1,50);cam.position.z=5.4;for(let i=0;i<48;i++){g.rotation.y=i/48*2*Math.PI;R.render(s,cam);out.push(c.toDataURL())}}
+ if(kind=='jar'){size(640,760);let seed=7;const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const s=scene();const cam=new T.PerspectiveCamera(22,640/760,.1,50);cam.position.set(0,2.6,9.2);cam.lookAt(0,1.42,0);
+  const pts=[[0,0],[1.1,0],[1.24,.08],[1.28,.25],[1.28,2.1],[1.24,2.35],[1.02,2.62],[.98,2.7],[.98,2.95]].map(p=>new T.Vector2(...p));const geo=new T.LatheGeometry(new T.SplineCurve(pts).getPoints(70),96);
+  const gl=(side,o)=>new T.ShaderMaterial({transparent:true,depthWrite:false,side,uniforms:{k:{value:o}},vertexShader:'varying vec3 n,v;varying vec3 p;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-q.xyz;p=position;gl_Position=projectionMatrix*q;}',fragmentShader:'varying vec3 n,v,p;uniform float k;void main(){vec3 N=normalize(n);float f=1.-abs(dot(N,normalize(v)));float e=pow(f,2.6);float h=smoothstep(.05,.0,abs(N.x+.62))*smoothstep(.2,.6,p.y)*smoothstep(2.4,2.,p.y);float h2=smoothstep(.02,.0,abs(N.x-.74))*smoothstep(.3,.6,p.y)*smoothstep(2.2,2.,p.y);vec3 c=mix(vec3(.93,.95,.98),vec3(.50,.56,.66),e);float al=k*(.12+.85*e);c=mix(c,vec3(1.),max(h,h2));gl_FragColor=vec4(c,max(al,max(h*.85,h2*.6)*k));}'});
+  const back=new T.Mesh(geo,gl(T.BackSide,.6));back.renderOrder=0;s.add(back);
+  const cs=[];const N=230;for(let i=0;i<N;i++){const g=coin();g.scale.setScalar(.3);const a=rnd()*6.283,r=Math.sqrt(rnd())*.88;const h=.12+i/N*2.25+rnd()*.05;g.position.set(Math.cos(a)*r,h,Math.sin(a)*r);g.rotation.set(-Math.PI/2+(rnd()-.5)*1.1,(rnd()-.5)*1.1,rnd()*6);s.add(g);cs.push(g)}
+  const front=new T.Mesh(geo,gl(T.FrontSide,1));front.renderOrder=5;s.add(front);
+  const rim=new T.Mesh(new T.TorusGeometry(.99,.055,16,90),new T.MeshPhysicalMaterial({color:0xc9d3e0,transparent:true,opacity:.75,roughness:.1,clearcoat:1}));rim.rotation.x=Math.PI/2;rim.position.y=2.95;rim.renderOrder=6;s.add(rim);
+  for(let k=0;k<=24;k++){cs.forEach((g,i)=>g.visible=i<k/24*N);R.render(s,cam);out.push(c.toDataURL())}}
+ if(kind=='gift'){size(700,700);const s=scene();const cam=new T.PerspectiveCamera(24,1,.1,50);cam.position.set(0,3.4,9);cam.lookAt(0,1.1,0);
+  const red=new T.MeshPhysicalMaterial({color:0x9c0603,roughness:.5,clearcoat:.3,envMapIntensity:.55}),w=new T.MeshPhysicalMaterial({color:0xfff3e6,roughness:.35,clearcoat:.4});
+  const body=new T.Group(),lid=new T.Group();const m=(g,a,b,d,mat,y,x=0,z=0)=>{const o=new T.Mesh(new RoundedBoxGeometry(a,b,d,5,.06),mat);o.position.set(x,y,z);g.add(o);return o};
+  m(body,2,1.6,2,red,.8);m(body,.34,1.61,2.04,w,.8);m(body,2.04,1.61,.34,w,.8);m(body,1.86,.03,1.86,new T.MeshStandardMaterial({color:0xffc24a,emissive:0xffb020,emissiveIntensity:.9}),1.615);m(lid,2.2,.42,2.2,red,1.75);m(lid,.36,.44,2.24,w,1.75);m(lid,2.24,.44,.36,w,1.75);
+  for(const q of[-1,1]){const t=new T.Mesh(new T.TorusGeometry(.34,.1,16,50),w);t.scale.set(1.25,.85,1.3);t.position.set(q*.38,2.22,0);t.rotation.z=q*.45;lid.add(t)}
+  const kn=new T.Mesh(new T.SphereGeometry(.17,24,24),w);kn.position.set(0,2.05,.05);lid.add(kn);
+  const r=new T.Group();r.rotation.y=.55;r.add(body,lid);s.add(r);
+  for(const [b,l] of[[1,1],[1,0],[0,1]]){body.visible=!!b;lid.visible=!!l;R.render(s,cam);out.push(c.toDataURL())}}
+ return out};window.ready=1;
+</script>
