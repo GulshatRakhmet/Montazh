@@ -78,10 +78,13 @@ music,sfx=music[:N],sfx[:N]
 act=np.abs(v)>.01; vr=np.sqrt((v[act]**2).mean()); v=v*(.16/vr); a=np.abs(v); lim=np.minimum(1,.85/np.maximum(a,1e-9)); 
 from scipy.ndimage import minimum_filter1d,uniform_filter1d
 v=v*uniform_filter1d(minimum_filter1d(lim,480),480)
-wt=int(T0*SR); w=v[:wt]; rev=fftconvolve(w,ir)[:wt]; v[:wt]=w+.10*rev*np.linspace(1,0,wt)**.3
+# студиялық жұмсақ реверб (стерео), дауыстың өзі ортада
+def room(k):
+    r=np.random.default_rng(k); q=flt(r.standard_normal(int(.7*SR))*np.exp(-T(.7)*8),[250,6000],'band'); q/=np.sqrt((q**2).sum()); return np.r_[np.zeros(int(.018*SR)),q]
+amt=np.where(np.arange(N)<T0*SR,.13,.075); amt=uniform_filter1d(amt,int(.2*SR)); wet=np.stack([fftconvolve(v*amt,room(k))[:N] for k in(5,6)],1)
 env=uniform_filter1d((np.abs(v)>.012).astype(float),int(.25*SR)); env=np.minimum(1,env*2.5); env=uniform_filter1d(env,int(.12*SR))
 mg=(1-.62*env)[:,None]; sg=(1-.30*env)[:,None]
-mus=music*mg*.80; sf=sfx*sg*.95; x=v[:,None]+mus+sf
+mus=music*mg*.80; sf=sfx*sg*.95; x=v[:,None]+wet+mus+sf
 fd=int(.35*SR); x[-fd:]*=np.linspace(1,0,fd)[:,None]
 x=np.tanh(x*1.05)/1.05*.97
 sp=env>.9; db=lambda q:20*np.log10(np.sqrt((q**2).mean())+1e-9)
